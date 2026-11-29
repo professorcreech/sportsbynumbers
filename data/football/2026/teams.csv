@@ -1,14 +1,14 @@
 team_id,conf,name,abbr,short,div,color
 2636,American,UTSA Roadrunners,UTSA,UTSA,FBS,0c2340
-235,American,Memphis Tigers,MEM,Memphis,FBS,004991
-151,American,East Carolina Pirates,ECU,East Carolina,FBS,582c83
 249,American,North Texas Mean Green,UNT,North Texas,FBS,068f33
+235,American,Memphis Tigers,MEM,Memphis,FBS,004991
 2226,American,Florida Atlantic Owls,FAU,FAU,FBS,003366
+151,American,East Carolina Pirates,ECU,East Carolina,FBS,582c83
 202,American,Tulsa Golden Hurricane,TLSA,Tulsa,FBS,003595
-2655,American,Tulane Green Wave,TULN,Tulane,FBS,006747
-5,American,UAB Blazers,UAB,UAB,FBS,1a5632
 58,American,South Florida Bulls,USF,South Florida,FBS,006747
 349,American,Army Black Knights,ARMY,Army,FBS,000000
+5,American,UAB Blazers,UAB,UAB,FBS,1a5632
+2655,American,Tulane Green Wave,TULN,Tulane,FBS,006747
 2426,American,Navy Midshipmen,NAVY,Navy,FBS,00225b
 218,American,Temple Owls,TEM,Temple,FBS,a41e35
 242,American,Rice Owls,RICE,Rice,FBS,00205b
@@ -17,17 +17,17 @@ team_id,conf,name,abbr,short,div,color
 154,acc,Wake Forest Demon Deacons,WAKE,Wake Forest,FBS,ceb888
 97,acc,Louisville Cardinals,LOU,Louisville,FBS,c9001f
 228,acc,Clemson Tigers,CLEM,Clemson,FBS,f56600
-2567,acc,SMU Mustangs,SMU,SMU,FBS,a80000
-150,acc,Duke Blue Devils,DUKE,Duke,FBS,00539b
 24,acc,Stanford Cardinal,STAN,Stanford,FBS,8c1515
+2567,acc,SMU Mustangs,SMU,SMU,FBS,a80000
 258,acc,Virginia Cavaliers,UVA,Virginia,FBS,232d4b
+150,acc,Duke Blue Devils,DUKE,Duke,FBS,00539b
+153,acc,North Carolina Tar Heels,UNC,North Carolina,FBS,7bafd4
 221,acc,Pittsburgh Panthers,PITT,Pitt,FBS,003594
 259,acc,Virginia Tech Hokies,VT,Virginia Tech,FBS,6a2c3e
-103,acc,Boston College Eagles,BC,Boston College,FBS,8c2232
-152,acc,NC State Wolfpack,NCSU,NC State,FBS,cc0000
-183,acc,Syracuse Orange,SYR,Syracuse,FBS,000e54
-153,acc,North Carolina Tar Heels,UNC,North Carolina,FBS,7bafd4
 52,acc,Florida State Seminoles,FSU,Florida St,FBS,782f40
+103,acc,Boston College Eagles,BC,Boston College,FBS,8c2232
+183,acc,Syracuse Orange,SYR,Syracuse,FBS,000e54
+152,acc,NC State Wolfpack,NCSU,NC State,FBS,cc0000
 25,acc,California Golden Bears,CAL,California,FBS,041e42
 59,acc,Georgia Tech Yellow Jackets,GT,Georgia Tech,FBS,b3a369
 254,big12,Utah Utes,UTAH,Utah,FBS,be0000
@@ -39,39 +39,39 @@ team_id,conf,name,abbr,short,div,color
 239,big12,Baylor Bears,BAY,Baylor,FBS,154734
 9,big12,Arizona State Sun Devils,ASU,Arizona St,FBS,ffc627
 2116,big12,UCF Knights,UCF,UCF,FBS,000000
-2132,big12,Cincinnati Bearcats,CIN,Cincinnati,FBS,000000
 66,big12,Iowa State Cyclones,ISU,Iowa State,FBS,ae192d
+2132,big12,Cincinnati Bearcats,CIN,Cincinnati,FBS,000000
+38,big12,Colorado Buffaloes,COLO,Colorado,FBS,cfb87c
 2628,big12,TCU Horned Frogs,TCU,TCU,FBS,4d1979
 277,big12,West Virginia Mountaineers,WVU,West Virginia,FBS,eaaa00
-38,big12,Colorado Buffaloes,COLO,Colorado,FBS,cfb87c
 2305,big12,Kansas Jayhawks,KU,Kansas,FBS,0051ba
 2306,big12,Kansas State Wildcats,KSU,Kansas St,FBS,330a57
-26,big10,UCLA Bruins,UCLA,UCLA,FBS,2774ae
-2294,big10,Iowa Hawkeyes,IOWA,Iowa,FBS,231f20
 84,big10,Indiana Hoosiers,IU,Indiana,FBS,970310
-2483,big10,Oregon Ducks,ORE,Oregon,FBS,00934b
+2294,big10,Iowa Hawkeyes,IOWA,Iowa,FBS,231f20
+26,big10,UCLA Bruins,UCLA,UCLA,FBS,2774ae
 30,big10,USC Trojans,USC,USC,FBS,9d2235
+2483,big10,Oregon Ducks,ORE,Oregon,FBS,00934b
 275,big10,Wisconsin Badgers,WIS,Wisconsin,FBS,a00000
 194,big10,Ohio State Buckeyes,OSU,Ohio State,FBS,ba0c2f
 264,big10,Washington Huskies,WASH,Washington,FBS,33006f
-158,big10,Nebraska Cornhuskers,NEB,Nebraska,FBS,e31937
-356,big10,Illinois Fighting Illini,ILL,Illinois,FBS,ff5f05
-130,big10,Michigan Wolverines,MICH,Michigan,FBS,00274c
 77,big10,Northwestern Wildcats,NU,Northwestern,FBS,492f92
 213,big10,Penn State Nittany Lions,PSU,Penn State,FBS,061440
+158,big10,Nebraska Cornhuskers,NEB,Nebraska,FBS,e31937
+356,big10,Illinois Fighting Illini,ILL,Illinois,FBS,ff5f05
 135,big10,Minnesota Golden Gophers,MINN,Minnesota,FBS,5e0a2f
+130,big10,Michigan Wolverines,MICH,Michigan,FBS,00274c
+127,big10,Michigan State Spartans,MSU,Michigan St,FBS,173f35
 120,big10,Maryland Terrapins,MD,Maryland,FBS,ce1126
 164,big10,Rutgers Scarlet Knights,RUTG,Rutgers,FBS,ce0e2d
 2509,big10,Purdue Boilermakers,PUR,Purdue,FBS,ceb888
-127,big10,Michigan State Spartans,MSU,Michigan St,FBS,173f35
 2335,usa,Liberty Flames,LIB,Liberty,FBS,0a254e
 55,usa,Jacksonville State Gamecocks,JXST,Jax State,FBS,cc0000
 2393,usa,Middle Tennessee Blue Raiders,MTSU,MTSU,FBS,036eb7
-48,usa,Delaware Blue Hens,DEL,Delaware,FBS,00539f
 338,usa,Kennesaw State Owls,KENN,Kennesaw St,FBS,fdbb30
+48,usa,Delaware Blue Hens,DEL,Delaware,FBS,00539f
+2229,usa,Florida International Panthers,FIU,FIU,FBS,091f3f
 98,usa,Western Kentucky Hilltoppers,WKU,Western KY,FBS,e13a3e
 2623,usa,Missouri State Bears,MOST,Missouri St,FBS,5e0009
-2229,usa,Florida International Panthers,FIU,FIU,FBS,091f3f
 166,usa,New Mexico State Aggies,NMSU,New Mexico St,FBS,7e141b
 2534,usa,Sam Houston Bearkats,SHSU,Sam Houston,FBS,f56423
 87,ind,Notre Dame Fighting Irish,ND,Notre Dame,FBS,062340
@@ -85,44 +85,44 @@ team_id,conf,name,abbr,short,div,color
 113,midam,Massachusetts Minutemen,MASS,UMass,FBS,881c1c
 2199,midam,Eastern Michigan Eagles,EMU,E Michigan,FBS,006938
 189,midam,Bowling Green Falcons,BGSU,Bowling Green,FBS,fd5000
-2050,midam,Ball State Cardinals,BALL,Ball State,FBS,ba0c2f
 2309,midam,Kent State Golden Flashes,KENT,Kent State,FBS,002664
-16,midam,Sacramento State Hornets,SAC,Sacramento St,FBS,00573C
+2050,midam,Ball State Cardinals,BALL,Ball State,FBS,ba0c2f
 2006,midam,Akron Zips,AKR,Akron,FBS,041e42
+16,midam,Sacramento State Hornets,SAC,Sacramento St,FBS,00573C
 167,mwest,New Mexico Lobos,UNM,New Mexico,FBS,ba0c2f
 2449,mwest,North Dakota State Bison,NDSU,N Dakota St,FBS,01402A
 2005,mwest,Air Force Falcons,AF,Air Force,FBS,003594
-2751,mwest,Wyoming Cowboys,WYO,Wyoming,FBS,492f24
 2439,mwest,UNLV Rebels,UNLV,UNLV,FBS,cf0a2c
+2751,mwest,Wyoming Cowboys,WYO,Wyoming,FBS,492f24
 2440,mwest,Nevada Wolf Pack,NEV,Nevada,FBS,041e42
 23,mwest,San José State Spartans,SJSU,San José St,FBS,0038a8
 62,mwest,Hawai'i Rainbow Warriors,HAW,Hawai'i,FBS,005737
-2638,mwest,UTEP Miners,UTEP,UTEP,FBS,ff8200
 2459,mwest,Northern Illinois Huskies,NIU,N Illinois,FBS,c8102e
+2638,mwest,UTEP Miners,UTEP,UTEP,FBS,ff8200
 68,pac12,Boise State Broncos,BOIS,Boise St,FBS,0033a0
 326,pac12,Texas State Bobcats,TXST,Texas St,FBS,501214
-21,pac12,San Diego State Aztecs,SDSU,San Diego St,FBS,a6192e
 204,pac12,Oregon State Beavers,ORST,Oregon St,FBS,dc4405
+21,pac12,San Diego State Aztecs,SDSU,San Diego St,FBS,a6192e
 278,pac12,Fresno State Bulldogs,FRES,Fresno St,FBS,b1102b
 328,pac12,Utah State Aggies,USU,Utah State,FBS,0f2439
-36,pac12,Colorado State Rams,CSU,Colorado St,FBS,004c23
 265,pac12,Washington State Cougars,WSU,Washington St,FBS,a60f2d
+36,pac12,Colorado State Rams,CSU,Colorado St,FBS,004c23
 61,sec,Georgia Bulldogs,UGA,Georgia,FBS,ba0c2f
 251,sec,Texas Longhorns,TEX,Texas,FBS,af5c37
 2633,sec,Tennessee Volunteers,TENN,Tennessee,FBS,ff8200
 333,sec,Alabama Crimson Tide,ALA,Alabama,FBS,9e1b32
+201,sec,Oklahoma Sooners,OU,Oklahoma,FBS,990000
 57,sec,Florida Gators,FLA,Florida,FBS,0021a5
 145,sec,Ole Miss Rebels,MISS,Ole Miss,FBS,13294b
-201,sec,Oklahoma Sooners,OU,Oklahoma,FBS,990000
-96,sec,Kentucky Wildcats,UK,Kentucky,FBS,0033a0
 2,sec,Auburn Tigers,AUB,Auburn,FBS,002b5c
+96,sec,Kentucky Wildcats,UK,Kentucky,FBS,0033a0
+99,sec,LSU Tigers,LSU,LSU,FBS,461d76
 142,sec,Missouri Tigers,MIZ,Missouri,FBS,f1b82d
 2579,sec,South Carolina Gamecocks,SC,South Carolina,FBS,73000a
-99,sec,LSU Tigers,LSU,LSU,FBS,461d76
 344,sec,Mississippi State Bulldogs,MSST,Mississippi St,FBS,5d1725
 8,sec,Arkansas Razorbacks,ARK,Arkansas,FBS,a32136
-238,sec,Vanderbilt Commodores,VAN,Vanderbilt,FBS,000000
 245,sec,Texas A&M Aggies,TA&M,Texas A&M,FBS,500000
+238,sec,Vanderbilt Commodores,VAN,Vanderbilt,FBS,000000
 256,belt,James Madison Dukes,JMU,James Madison,FBS,450084
 290,belt,Georgia Southern Eagles,GASO,GA Southern,FBS,041e42
 2026,belt,App State Mountaineers,APP,App State,FBS,000000
@@ -134,8 +134,8 @@ team_id,conf,name,abbr,short,div,color
 309,belt,Louisiana Ragin' Cajuns,UL,Louisiana,FBS,ce181e
 6,belt,South Alabama Jaguars,USA,South Alabama,FBS,00205b
 2032,belt,Arkansas State Red Wolves,ARST,Arkansas St,FBS,cc092f
-2653,belt,Troy Trojans,TROY,Troy,FBS,862633
 2572,belt,Southern Miss Golden Eagles,USM,Southern Miss,FBS,ffc72c
+2653,belt,Troy Trojans,TROY,Troy,FBS,862633
 2433,belt,UL Monroe Warhawks,ULM,UL Monroe,FBS,840029
 147,bsky,Montana State Bobcats,MTST,Montana St,FCS,00205c
 2464,bsky,Northern Arizona Lumberjacks,NAU,N Arizona,FCS,003976
@@ -152,8 +152,8 @@ team_id,conf,name,abbr,short,div,color
 3101,bsky,Utah Tech Trailblazers,UTU,Utah Tech,FCS,000000
 2405,caa,Monmouth Hawks,MONM,Monmouth,FCS,051844
 2803,caa,Bryant Bulldogs,BRY,Bryant,FCS,000000
-399,caa,UAlbany Great Danes,UALB,UAlbany,FCS,3D2777
 2097,caa,Campbell Fighting Camels,CAM,Campbell,FCS,000000
+399,caa,UAlbany Great Danes,UALB,UAlbany,FCS,3D2777
 2210,caa,Elon Phoenix,ELON,Elon,FCS,020303
 2619,caa,Stony Brook Seawolves,STBK,Stony Brook,FCS,990000
 2529,caa,Sacred Heart Pioneers,SHU,Sacred Heart,FCS,a40012
