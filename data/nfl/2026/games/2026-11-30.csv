@@ -1,0 +1,2 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401873094,2026-11-30,2026-12-01T01:15Z,12,2,True,False,False,27,29,Buccaneers,Panthers,20,38,,Tampa,FL,False,,,,,Clete Blakeman|Kent Payne|Jonah Monroe|Karina Tovar|Scott Walker|Andy Warner|Glen Fucik,Clete Blakeman,60985
