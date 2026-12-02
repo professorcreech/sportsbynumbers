@@ -1,0 +1,9 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,line_provider,line_details,line_spread,line_total,line_home_ml,line_away_ml,line_home_fav,officials,attendance,indoor
+401910068,2026-12-01,False,False,True,5,11,107,124,2026-12-02T00:00Z,31|32|28|16,20|35|38|31,DraftKings,CLE -1.5,-1.5,234.5,-122.0,103.0,True,Marat Kogut|Brett Nansel|Gediminas Petraitis,19432,
+401910069,2026-12-01,False,False,True,20,29,103,97,2026-12-02T00:00Z,30|22|28|23,25|33|27|12,DraftKings,PHI -3.5,-3.5,225.5,-166.0,140.0,True,Eric Dalen|Mitchell Ervin|Matt Myers,21022,
+401910070,2026-12-01,False,False,True,14,1,105,100,2026-12-02T00:30Z,31|24|25|25,21|34|21|24,DraftKings,MIA -3.5,-3.5,235.5,-146.0,123.0,True,Josh Tiven|Ashley Moyer-Gleich|Chelisa Painter,19727,
+401910071,2026-12-01,False,False,True,4,18,123,117,2026-12-02T01:00Z,36|26|24|37,31|37|22|27,DraftKings,NY -8.5,8.5,220.5,261.0,-324.0,False,Nick Buchert|Simone Jelks|Robert Hussey,18127,
+401910072,2026-12-01,False,False,True,10,28,119,114,2026-12-02T01:30Z,32|26|32|29,33|27|23|31,DraftKings,HOU -5.5,-5.5,214.5,-217.0,180.0,True,Tyler Ford|JD Ralls|Sha'Rae Mitchell,18055,
+401910073,2026-12-01,False,False,True,21,12,94,104,2026-12-02T02:00Z,22|22|28|22,33|22|28|21,DraftKings,PHX -6.5,-6.5,222.5,-249.0,205.0,True,Bill Kennedy|Mark Lindsay|Jenna Reneau,17071,
+401910075,2026-12-01,False,False,True,9,26,110,114,2026-12-02T03:00Z,34|26|14|36,18|29|27|40,DraftKings,GS -4.5,-4.5,216.5,-191.0,160.0,True,Curtis Blair|Kevin Cutler|Jenna Schroeder,18064,
+401910074,2026-12-01,False,False,True,22,16,104,113,2026-12-02T04:00Z,29|30|27|18,21|38|28|26,DraftKings,POR -4.5,-4.5,220.5,-179.0,150.0,True,Kevin Scott|John Butler|Pat O'Connell,19599,
