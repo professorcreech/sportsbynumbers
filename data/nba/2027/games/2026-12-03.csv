@@ -1,0 +1,4 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,line_provider,line_details,line_spread,line_total,line_home_ml,line_away_ml,line_home_fav,officials,attendance,indoor
+401910086,2026-12-03,False,False,True,14,27,125,121,2026-12-04T00:30Z,28|23|32|42,25|37|26|33,DraftKings,MIA -10.5,-10.5,231.5,-423.0,331.0,True,Brian Forte|Mark Lindsay|Sha'Rae Mitchell,19765,
+401910087,2026-12-03,False,False,True,4,5,104,116,2026-12-04T01:00Z,23|31|24|26,26|32|27|31,DraftKings,CLE -4.5,4.5,236.5,157.0,-188.0,False,Zach Zarba|Brent Barnaky|Gina Catanzariti,18568,
+401910089,2026-12-03,False,False,True,22,26,118,109,2026-12-04T03:00Z,13|40|33|32,23|29|24|33,DraftKings,POR -10.5,-10.5,226.5,-423.0,331.0,True,Jacyn Goble|Phenizee Ransom|Mousa Dagher,19367,
