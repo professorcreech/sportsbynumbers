@@ -1,0 +1,3 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,line_provider,line_details,line_spread,line_total,line_home_ml,line_away_ml,line_home_fav,officials,attendance,indoor
+401909450,2026-12-04,False,False,True,1,20,107,98,2026-12-05T00:00Z,28|23|26|30,28|31|23|16,Draft Kings,PHI -1.5,1.5,226.5,-103.0,-115.0,False,Kevin Cutler|CJ Washington|Tyler Ford,17756,
+401909451,2026-12-04,False,False,True,6,24,122,129,2026-12-05T02:30Z,33|15|38|36,34|29|37|29,Draft Kings,SA -8.5,8.5,224.5,263.0,-327.0,False,Scott Foster|Sean Corbin|Brandon Adair,20077,

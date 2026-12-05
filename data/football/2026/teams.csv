@@ -33,13 +33,13 @@ team_id,conf,name,abbr,short,div,color
 254,big12,Utah Utes,UTAH,Utah,FBS,be0000
 2641,big12,Texas Tech Red Raiders,TTU,Texas Tech,FBS,da291c
 252,big12,BYU Cougars,BYU,BYU,FBS,0047ba
-248,big12,Houston Cougars,HOU,Houston,FBS,c8102e
 12,big12,Arizona Wildcats,ARIZ,Arizona,FBS,cc0033
+248,big12,Houston Cougars,HOU,Houston,FBS,c8102e
 197,big12,Oklahoma State Cowboys,OKST,Oklahoma St,FBS,fe5c00
-239,big12,Baylor Bears,BAY,Baylor,FBS,154734
 9,big12,Arizona State Sun Devils,ASU,Arizona St,FBS,ffc627
-2116,big12,UCF Knights,UCF,UCF,FBS,000000
+239,big12,Baylor Bears,BAY,Baylor,FBS,154734
 66,big12,Iowa State Cyclones,ISU,Iowa State,FBS,ae192d
+2116,big12,UCF Knights,UCF,UCF,FBS,000000
 2132,big12,Cincinnati Bearcats,CIN,Cincinnati,FBS,000000
 38,big12,Colorado Buffaloes,COLO,Colorado,FBS,cfb87c
 2628,big12,TCU Horned Frogs,TCU,TCU,FBS,4d1979
@@ -102,8 +102,8 @@ team_id,conf,name,abbr,short,div,color
 68,pac12,Boise State Broncos,BOIS,Boise St,FBS,0033a0
 326,pac12,Texas State Bobcats,TXST,Texas St,FBS,501214
 204,pac12,Oregon State Beavers,ORST,Oregon St,FBS,dc4405
-21,pac12,San Diego State Aztecs,SDSU,San Diego St,FBS,a6192e
 278,pac12,Fresno State Bulldogs,FRES,Fresno St,FBS,b1102b
+21,pac12,San Diego State Aztecs,SDSU,San Diego St,FBS,a6192e
 328,pac12,Utah State Aggies,USU,Utah State,FBS,0f2439
 265,pac12,Washington State Cougars,WSU,Washington St,FBS,a60f2d
 36,pac12,Colorado State Rams,CSU,Colorado St,FBS,004c23
@@ -130,8 +130,8 @@ team_id,conf,name,abbr,short,div,color
 2247,belt,Georgia State Panthers,GAST,Georgia St,FBS,0039a6
 324,belt,Coastal Carolina Chanticleers,CCU,Coastal,FBS,006f71
 295,belt,Old Dominion Monarchs,ODU,Old Dominion,FBS,003768
-2348,belt,Louisiana Tech Bulldogs,LT,Louisiana Tech,FBS,003087
 309,belt,Louisiana Ragin' Cajuns,UL,Louisiana,FBS,ce181e
+2348,belt,Louisiana Tech Bulldogs,LT,Louisiana Tech,FBS,003087
 6,belt,South Alabama Jaguars,USA,South Alabama,FBS,00205b
 2032,belt,Arkansas State Red Wolves,ARST,Arkansas St,FBS,cc092f
 2572,belt,Southern Miss Golden Eagles,USM,Southern Miss,FBS,ffc72c

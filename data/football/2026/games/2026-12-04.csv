@@ -1,0 +1,6 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401869533,2026-12-04,2026-12-05T01:00Z,14,2,True,True,False,254,2641,Utah,Texas Tech,34,33,Edward Jones Big 12 Championship,Arlington,TX,True,,,,,,,63416
+401869535,2026-12-04,2026-12-04T23:00Z,14,2,True,False,False,2335,55,Liberty,Jax State,17,20,Conference USA Championship,Lynchburg,VA,False,,,,,,,17051
+401869546,2026-12-04,2026-12-05T00:00Z,14,2,True,False,False,290,2348,GA Southern,Louisiana Tech,41,17,Sun Belt Championship,Statesboro,GA,False,,,,,,,26236
+401869542,2026-12-04,2026-12-05T01:00Z,14,2,True,False,False,68,21,Boise St,San Diego St,28,17,Pac-12 Championship,Boise,ID,False,,,,,,,34460
+401874049,2026-12-04,2026-12-05T02:00Z,14,2,True,False,False,167,2449,New Mexico,N Dakota St,30,27,Mountain West Championship,Albuquerque,NM,False,,,,,,,31155
