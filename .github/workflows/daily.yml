@@ -136,6 +136,10 @@ jobs:
             echo "NFL is out of season; keeping last ratings."
           fi
 
+      - name: Game-time weather (past games)
+        continue-on-error: true   # a weather problem must never block the update
+        run: python -m tools.weather
+
       - name: Prediction record
         continue-on-error: true   # grading must never block the update
         run: python -m tools.ledger
