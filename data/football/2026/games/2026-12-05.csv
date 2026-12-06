@@ -1,0 +1,15 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401869545,2026-12-05,2026-12-05T21:00Z,14,2,True,True,False,61,251,Georgia,Texas,34,17,SEC Championship,Atlanta,GA,True,,,,,,,78443
+401858318,2026-12-05,2026-12-05T17:00Z,14,2,True,True,False,2390,154,Miami,Wake Forest,31,34,ACC Championship,Charlotte,NC,False,,,,,,,50328
+401869534,2026-12-05,2026-12-06T01:00Z,14,2,True,True,False,84,26,Indiana,UCLA,31,21,Big Ten Championship,Indianapolis,IN,True,,,,,,,68032
+401869536,2026-12-05,2026-12-05T17:00Z,14,2,True,True,False,2084,2649,Buffalo,Toledo,16,17,MAC Championship,Detroit,MI,True,,,,,,,21285
+401869532,2026-12-05,2026-12-06T01:00Z,14,2,True,False,False,2636,249,UTSA,North Texas,39,38,American Championship,San Antonio,TX,True,,,,,,,27725
+401934104,2026-12-05,2026-12-05T17:00Z,14,2,True,False,False,2382,155,Mercer,North Dakota,55,14,FCS Championship - Second Round,Macon,GA,False,,,,,,,3803
+401934110,2026-12-05,2026-12-05T17:00Z,14,2,True,False,False,2754,2635,Youngstown St,Tennessee Tech,38,35,FCS Championship - Second Round,Youngstown,OH,False,,,,,,,6486
+401872642,2026-12-05,2026-12-05T19:00Z,14,2,True,False,False,2504,2010,Prairie View,Alabama A&M,59,57,SWAC Championship,Prairie View,TX,False,,,,,,,14485
+401934108,2026-12-05,2026-12-05T19:00Z,14,2,True,False,False,2320,2046,Lamar,Austin Peay,37,43,FCS Championship - Second Round,Beaumont,TX,False,,,,,,,7122
+401934109,2026-12-05,2026-12-05T19:00Z,14,2,True,False,False,2617,2329,SF Austin,Lehigh,52,7,FCS Championship - Second Round,Nacogdoches,TX,False,,,,,,,7685
+401934105,2026-12-05,2026-12-05T20:00Z,14,2,True,False,False,147,108,Montana St,Harvard,48,19,FCS Championship - Second Round,Bozeman,MT,False,,,,,,,21417
+401934107,2026-12-05,2026-12-05T20:00Z,14,2,True,False,False,2571,2692,S Dakota St,Weber St,62,27,FCS Championship - Second Round,Brookings,SD,False,,,,,,,7719
+401934106,2026-12-05,2026-12-05T21:00Z,14,2,True,False,False,2627,149,Tarleton St,Montana,49,14,FCS Championship - Second Round,Stephenville,TX,False,,,,,,,20242
+401934103,2026-12-05,2026-12-06T03:00Z,14,2,True,False,False,233,2464,South Dakota,N Arizona,35,28,FCS Championship - Second Round,Vermillion,SD,True,,,,,,,6588
