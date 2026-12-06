@@ -1,43 +1,43 @@
 {
 "cfp": {
 "name": "Playoff Committee Rankings",
-"headline": "2026 NCAA Football Rankings - CFP Rankings Week 14",
-"date": "2026-12-01T08:00Z",
+"headline": "2026 NCAA Football Rankings - CFP Rankings Week 15",
+"date": "2026-12-06T08:00Z",
 "ranks": [
 {
 "rank": 1,
 "team_id": "61",
-"record": "11-1"
+"record": "12-1"
 },
 {
 "rank": 2,
 "team_id": "254",
-"record": "12-0"
+"record": "13-0"
 },
 {
 "rank": 3,
-"team_id": "251",
-"record": "10-2"
-},
-{
-"rank": 4,
 "team_id": "87",
 "record": "11-1"
 },
 {
+"rank": 4,
+"team_id": "154",
+"record": "12-1"
+},
+{
 "rank": 5,
+"team_id": "251",
+"record": "10-3"
+},
+{
+"rank": 6,
 "team_id": "2633",
 "record": "10-2"
 },
 {
-"rank": 6,
-"team_id": "2390",
-"record": "11-1"
-},
-{
 "rank": 7,
-"team_id": "154",
-"record": "11-1"
+"team_id": "2390",
+"record": "11-2"
 },
 {
 "rank": 8,
@@ -46,17 +46,17 @@
 },
 {
 "rank": 9,
-"team_id": "2641",
-"record": "11-1"
+"team_id": "84",
+"record": "11-2"
 },
 {
 "rank": 10,
-"team_id": "2294",
-"record": "10-2"
+"team_id": "2641",
+"record": "11-2"
 },
 {
 "rank": 11,
-"team_id": "84",
+"team_id": "2294",
 "record": "10-2"
 },
 {
@@ -71,13 +71,13 @@
 },
 {
 "rank": 14,
-"team_id": "26",
-"record": "10-2"
+"team_id": "201",
+"record": "8-4"
 },
 {
 "rank": 15,
-"team_id": "201",
-"record": "8-4"
+"team_id": "26",
+"record": "10-3"
 },
 {
 "rank": 16,
@@ -131,20 +131,20 @@
 }
 ]
 },
-"ap": {
-"name": "AP Top 25",
-"headline": "2026 NCAA Football Rankings - AP Poll Week 14",
-"date": "2026-11-29T08:00Z",
+"tournament": {
+"name": "College Football Playoff Seedings",
+"headline": "2026 NCAA Football Rankings - CFP Seedings Week 15",
+"date": "2026-12-06T08:00Z",
 "ranks": [
 {
 "rank": 1,
 "team_id": "61",
-"record": "11-1"
+"record": "12-1"
 },
 {
 "rank": 2,
 "team_id": "254",
-"record": "12-0"
+"record": "13-0"
 },
 {
 "rank": 3,
@@ -153,13 +153,13 @@
 },
 {
 "rank": 4,
-"team_id": "2390",
-"record": "11-1"
+"team_id": "154",
+"record": "12-1"
 },
 {
 "rank": 5,
 "team_id": "251",
-"record": "10-2"
+"record": "10-3"
 },
 {
 "rank": 6,
@@ -168,22 +168,89 @@
 },
 {
 "rank": 7,
-"team_id": "154",
-"record": "11-1"
+"team_id": "2390",
+"record": "11-2"
 },
 {
 "rank": 8,
-"team_id": "2641",
-"record": "11-1"
-},
-{
-"rank": 9,
 "team_id": "252",
 "record": "10-2"
 },
 {
-"rank": 10,
+"rank": 9,
 "team_id": "84",
+"record": "11-2"
+},
+{
+"rank": 10,
+"team_id": "2641",
+"record": "11-2"
+},
+{
+"rank": 11,
+"team_id": "2294",
+"record": "10-2"
+},
+{
+"rank": 12,
+"team_id": "68",
+"record": "11-2"
+}
+]
+},
+"ap": {
+"name": "AP Top 25",
+"headline": "2026 NCAA Football Rankings - AP Poll Week 15",
+"date": "2026-12-06T08:00Z",
+"ranks": [
+{
+"rank": 1,
+"team_id": "61",
+"record": "12-1"
+},
+{
+"rank": 2,
+"team_id": "254",
+"record": "13-0"
+},
+{
+"rank": 3,
+"team_id": "87",
+"record": "11-1"
+},
+{
+"rank": 4,
+"team_id": "154",
+"record": "12-1"
+},
+{
+"rank": 5,
+"team_id": "251",
+"record": "10-3"
+},
+{
+"rank": 6,
+"team_id": "2390",
+"record": "11-2"
+},
+{
+"rank": 7,
+"team_id": "2633",
+"record": "10-2"
+},
+{
+"rank": 8,
+"team_id": "84",
+"record": "11-2"
+},
+{
+"rank": 9,
+"team_id": "2641",
+"record": "11-2"
+},
+{
+"rank": 10,
+"team_id": "252",
 "record": "10-2"
 },
 {
@@ -209,7 +276,7 @@
 {
 "rank": 15,
 "team_id": "26",
-"record": "10-2"
+"record": "10-3"
 },
 {
 "rank": 16,
@@ -233,23 +300,23 @@
 },
 {
 "rank": 20,
-"team_id": "194",
-"record": "8-4"
-},
-{
-"rank": 21,
 "team_id": "2483",
 "record": "8-4"
 },
 {
+"rank": 21,
+"team_id": "68",
+"record": "11-2"
+},
+{
 "rank": 22,
-"team_id": "2335",
-"record": "11-1"
+"team_id": "194",
+"record": "8-4"
 },
 {
 "rank": 23,
-"team_id": "68",
-"record": "10-2"
+"team_id": "2",
+"record": "8-4"
 },
 {
 "rank": 24,
@@ -258,25 +325,25 @@
 },
 {
 "rank": 25,
-"team_id": "2",
-"record": "8-4"
+"team_id": "167",
+"record": "11-2"
 }
 ]
 },
 "usa": {
 "name": "AFCA Coaches Poll",
-"headline": "2026 NCAA Football Rankings - AFCA Coaches Poll Week 14",
-"date": "2026-11-29T08:00Z",
+"headline": "2026 NCAA Football Rankings - AFCA Coaches Poll Week 15",
+"date": "2026-12-06T08:00Z",
 "ranks": [
 {
 "rank": 1,
 "team_id": "61",
-"record": "11-1"
+"record": "12-1"
 },
 {
 "rank": 2,
 "team_id": "254",
-"record": "12-0"
+"record": "13-0"
 },
 {
 "rank": 3,
@@ -285,33 +352,33 @@
 },
 {
 "rank": 4,
-"team_id": "2390",
-"record": "11-1"
+"team_id": "154",
+"record": "12-1"
 },
 {
 "rank": 5,
-"team_id": "251",
-"record": "10-2"
-},
-{
-"rank": 6,
 "team_id": "2633",
 "record": "10-2"
 },
 {
+"rank": 6,
+"team_id": "2390",
+"record": "11-2"
+},
+{
 "rank": 7,
-"team_id": "154",
-"record": "11-1"
+"team_id": "84",
+"record": "11-2"
 },
 {
 "rank": 8,
-"team_id": "2641",
-"record": "11-1"
+"team_id": "251",
+"record": "10-3"
 },
 {
 "rank": 9,
-"team_id": "84",
-"record": "10-2"
+"team_id": "2641",
+"record": "11-2"
 },
 {
 "rank": 10,
@@ -336,7 +403,7 @@
 {
 "rank": 14,
 "team_id": "26",
-"record": "10-2"
+"record": "10-3"
 },
 {
 "rank": 15,
@@ -365,23 +432,23 @@
 },
 {
 "rank": 20,
-"team_id": "194",
-"record": "8-4"
-},
-{
-"rank": 21,
 "team_id": "2483",
 "record": "8-4"
 },
 {
-"rank": 22,
+"rank": 21,
 "team_id": "264",
+"record": "8-4"
+},
+{
+"rank": 22,
+"team_id": "194",
 "record": "8-4"
 },
 {
 "rank": 23,
 "team_id": "68",
-"record": "10-2"
+"record": "11-2"
 },
 {
 "rank": 24,
