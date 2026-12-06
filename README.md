@@ -49,6 +49,7 @@ Every page carries the Google tag right after `<head>`; copy it from `site/index
 | Should in-season player ratings start from last season? | (inline test, Nov 2026) | Yes: 80% carry-over beat the box-score prior at every shrinkage level |
 | Are win probabilities calibrated? | (inline test, 2025-26) | Actual margin = 0.96 × predicted on 1,480 held-out games |
 | What matters in the NCAA tournament beyond ratings? | `tournament_factors.py` | Distance from campus (yes, ~2 pts for 50 vs 1,000 miles); road/neutral form (no); tournament reputation (not reliably) |
+| Does rest matter (short weeks, byes)? | `rest_study.py` | Long rest after a bye: about +2.7 pts NFL (SE 1.0), +1.3 college (SE 0.5), growing with length of rest but uneven by season. Held-out test: MSE 169.4 to 169.0 (NFL), 252.0 to 251.8 (college), so not applied. NFL short weeks are almost all both-teams-short Thursdays; no team-level persistence |
 | Football prior and blowout damping | `football_backtest.py` | Carry 90% of last season, worth 3 games; damping margins hurt |
 | Bowl games: classifiers vs. ratings (after Delen, Cogdell & Kasap 2012) | `bowl_study.py` | All ~60% out of time; random forest 61.4%, ratings 59.6%; decision tree 56.7% |
 | NBA preseason prior | `preseason_study.py` (`SBN_LEAGUE=nba`) | Roster explains more than team results (0.25 program / 0.62 roster), worth 8 games |
