@@ -1,0 +1,8 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,line_provider,line_details,line_spread,line_total,line_home_ml,line_away_ml,line_home_fav,officials,attendance,indoor
+401937096,2026-12-06,False,False,True,10,21,121,110,2026-12-06T20:30Z,31|41|22|27,25|26|26|33,Draft Kings,HOU -9.5,-9.5,218.5,-410.0,322.0,True,Brian Forte|Nick Buchert|Dannica Baroody,18055,
+401937097,2026-12-06,False,False,True,26,15,136,109,2026-12-06T22:00Z,30|32|30|44,32|27|24|26,Draft Kings,UTAH -2.5,-2.5,229.5,-131.0,110.0,True,Eric Dalen|Scott Foster|Intae Hwang,17867,
+401937098,2026-12-06,False,False,True,5,19,105,118,2026-12-06T23:00Z,21|22|29|33,18|29|31|40,Draft Kings,CLE -1.5,-1.5,220.5,-121.0,102.0,True,Kevin Cutler|Tre Maddox|Simone Jelks,19432,
+401937099,2026-12-06,False,False,True,18,27,112,115,2026-12-06T23:00Z,25|31|27|29,29|26|32|28,Draft Kings,NY -9.5,-9.5,216.5,-382.0,303.0,True,Ray Acosta|Suyash Mehta|Ashley Moyer-Gleich,19812,
+401937100,2026-12-06,False,False,True,16,12,105,104,2026-12-07T00:00Z,25|25|30|25,21|23|33|27,Draft Kings,MIN -5.5,-5.5,219.5,-216.0,179.0,True,Jason Goldenberg|Matt Myers|Justin Van Duyne,14115,
+401937101,2026-12-06,False,False,True,25,13,113,117,2026-12-07T00:00Z,38|20|28|27,34|27|23|33,Draft Kings,OKC -1.5,-1.5,222.5,-122.0,103.0,True,Tyler Ford|John Conley|Mousa Dagher,18203,
+401937102,2026-12-06,False,False,True,7,23,115,102,2026-12-07T02:00Z,34|24|27|30,21|17|35|29,Draft Kings,DEN -14.5,-14.5,230.5,-880.0,599.0,True,Courtney Kirkland|Eric Lewis|Jenna Reneau,19520,
