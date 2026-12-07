@@ -255,3 +255,6 @@ details.more .table-box { border: 0; background: transparent; }
   .table-box table:not(.cmp) td:first-child, .table-box table:not(.cmp) th:first-child { position: sticky; left: 0; background: var(--panel); z-index: 1; box-shadow: 1px 0 0 var(--line); }
 }
 @media (max-width: 640px) { .stamp { margin-left: 0; width: 100%; font-size: 11px; } }
+
+/* 12-team bracket: rounds stack on phones instead of scrolling sideways */
+@media (max-width: 760px) { .bracket.stack { grid-auto-flow: row; grid-auto-columns: auto; overflow-x: visible; } .bracket.stack .col { flex-direction: column; justify-content: flex-start; } }

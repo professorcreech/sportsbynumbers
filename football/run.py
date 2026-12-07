@@ -15,7 +15,7 @@ from scipy.stats import norm
 
 from basketball.conferences import name as conf_name
 from basketball.run import _clean
-from . import config, playoff, scouting, teams
+from . import bracket, config, playoff, scouting, teams
 
 
 def _read(folder, pattern):
@@ -68,6 +68,34 @@ def _polls(season: int) -> dict:
         return {}
     return {"name": polls[pick].get("name"), "headline": polls[pick].get("headline"),
             "ranks": {r["team_id"]: r["rank"] for r in polls[pick]["ranks"]}}
+
+
+def _bracket(season: int, m: dict, games, res, po: dict) -> dict | None:
+    """Official field (or projection) with simulated round-by-round odds; also corrects the odds table once the field is set."""
+    field = bracket.official_field(config.DATA_DIR / str(season) / "rankings.json")
+    announced = field is not None
+    if not announced:
+        field = bracket.projected_field(res)
+    results = {}
+    st = pd.to_numeric(games.season_type, errors="coerce") if "season_type" in games else None
+    post = games[(st == 3) | games.get("note", pd.Series("", index=games.index)).fillna("").str.contains("College Football Playoff", case=False)] if st is not None else games.iloc[0:0]
+    for g in post.itertuples():
+        if str(g.home_id) in field and str(g.away_id) in field and g.home_pts != g.away_pts:
+            results[frozenset({str(g.home_id), str(g.away_id)})] = str(g.home_id) if g.home_pts > g.away_pts else str(g.away_id)
+    odds = bracket.simulate(m, field, results)
+    if announced:   # the field is set: the odds table should say so
+        rows = {r["id"]: r for r in po["teams"]}
+        for r in po["teams"]:
+            o = odds.get(r["id"])
+            r.update({"playoff": 1.0 if o else 0.0, "bye": 1.0 if o and o["seed"] <= 4 else 0.0,
+                      "quarter": o["qf"] if o else 0.0, "semi": o["sf"] if o else 0.0, "final": o["final"] if o else 0.0, "title": o["title"] if o else 0.0})
+        for t, o in odds.items():
+            if t not in rows:
+                po["teams"].append({"id": t, "playoff": 1.0, "bye": 1.0 if o["seed"] <= 4 else 0.0, "conf_champ": 0.0, "quarter": o["qf"],
+                                    "semi": o["sf"], "final": o["final"], "title": o["title"], "wins": 0.0, "losses": 0.0, "sor": 0.0})
+        po["announced"] = True
+    return {"announced": announced, "updated": po["updated"], "sims": 20000, "seeds": field,
+            "results": [{"a": sorted(k)[0], "b": sorted(k)[1], "w": w} for k, w in results.items()], "odds": odds}
 
 
 def build(season: int, schedule: list[dict]) -> None:
@@ -171,7 +199,13 @@ def build(season: int, schedule: list[dict]) -> None:
                              ("playoff", "bye", "conf_champ", "quarter", "semi", "final", "title")},
                              "wins": round(float(r.wins), 1), "losses": round(float(r.losses), 1), "sor": round(float(r.sor), 2)}
                             for r in keep.itertuples()]}
-    for name, obj in (("meta", meta), ("teams", out_t), ("games", up), ("teamstats", stats)) + ((("playoff", po),) if po else ()) + ((("situations", sit),) if sit else ()) + ((("roster", ros),) if ros else ()):
+    br = None
+    if not config.IS_NFL and po:
+        try:
+            br = _bracket(season, m, games, res, po)
+        except Exception as e:  # never block the ratings
+            print(f"bracket: skipped ({e})")
+    for name, obj in (("meta", meta), ("teams", out_t), ("games", up), ("teamstats", stats)) + ((("playoff", po),) if po else ()) + ((("bracket", br),) if br else ()) + ((("situations", sit),) if sit else ()) + ((("roster", ros),) if ros else ()):
         (out / f"{name}.json").write_text(json.dumps(_clean(obj), separators=(",", ":"), allow_nan=False))
     print(f"football: {len(games)} games, {len(t)} teams rated, {len(up)} upcoming")
 

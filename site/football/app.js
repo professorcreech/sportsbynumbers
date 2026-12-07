@@ -22,6 +22,7 @@
     const res = await Promise.all(names.map((n) => fetch("data/" + n + ".json").then((r) => { if (!r.ok) throw new Error(n); return r.json(); })));
     names.forEach((n, i) => (D[n] = res[i]));
     D.playoff = await fetch("data/playoff.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    D.bracket = await fetch("data/bracket.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.teams.forEach((t) => (teamById[t.id] = t));
     if (D.meta.league) LG = D.meta.league;
     $("#stamp").textContent = D.meta.season + " season · updated " + new Date(D.meta.updated).toLocaleDateString(undefined, { month: "short", day: "numeric" });
@@ -170,13 +171,19 @@
   }
 
   function playoff(main) {
-    const P = D.playoff;
+    const P = D.playoff, B = D.bracket;
     if (LG.nfl || !P) { main.innerHTML = '<div><h1>Playoff Odds</h1><p class="lede">Playoff odds will appear after the next daily update.</p></div>'; return; }
     const poll = P.polls || {};
-    main.innerHTML = '<div><h1>Playoff Odds</h1><p class="lede">Chances of making the 12-team College Football Playoff and advancing, from ' + P.sims.toLocaleString() +
-      " simulations of the rest of the season. Each one plays out the remaining schedule and conference title games, ranks teams by strength of record (how surprising their record would be for a top-25-caliber team against the same schedule) with a small credit for rating, then builds the field by the 2026 rules and plays the bracket.</p></div>" +
-      '<p class="note">An approximation of the committee, not a copy of it. ' + (poll.name ? "The " + esc(poll.name) + " rank is shown for comparison." : "") +
-      " Automatic bids go to the ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt, and Notre Dame if it ranks in the top 12; the top four get byes.</p><div id='po-t'></div>";
+    const set = !!(B && B.announced);
+    let view = !B || recall("sbn-fview") === "table" ? "table" : "bracket";   // bracket unless the visitor last chose the table
+    main.innerHTML = '<div><h1>' + (set ? "Playoff Bracket" : "Playoff Odds") + '</h1><p class="lede">' + (set
+        ? "The committee has set the 12-team field. Each game shows the ratings’ win chance (first round at the higher seed, later rounds at neutral sites), and the winner of every game is projected forward. The table has each team’s chance of reaching each round, from " + (B.sims || 20000).toLocaleString() + " simulations that carry the rating uncertainty and lock in real results as they happen."
+        : "Chances of making the 12-team College Football Playoff and advancing, from " + P.sims.toLocaleString() +
+      " simulations of the rest of the season. Each one plays out the remaining schedule and conference title games, ranks teams by strength of record (how surprising their record would be for a top-25-caliber team against the same schedule) with a small credit for rating, then builds the field by the 2026 rules and plays the bracket out.") + "</p>" +
+      (B ? '<div class="seg" id="f-v"><button type="button" data-v="bracket">Bracket</button><button type="button" data-v="table">' + (set ? "Odds table" : "Odds table") + "</button></div>" : "") +
+      '<div id="po-t"></div>' +
+      '<p class="note">' + (set ? "" : "An approximation of the committee, not a copy of it. ") + (!set && poll.name ? "The " + esc(poll.name) + " rank is shown for comparison." : "") +
+      (set ? "" : " Automatic bids go to the ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt, and Notre Dame if it ranks in the top 12; the top four get byes.") + "</p></div>";
     const p100 = (v) => (v >= 0.995 ? "✓" : v < 0.001 ? "–" : (v * 100).toFixed(v < 0.1 ? 1 : 0));
     const cols = [
       { key: "poll", label: poll.name && /playoff|cfp/i.test(poll.name) ? "CFP" : "AP", asc: true, val: (t) => (poll.ranks || {})[t.id] || null, html: (t) => (poll.ranks || {})[t.id] || "–" },
@@ -189,7 +196,57 @@
       { key: "final", label: "Title game", html: (t) => p100(t.final) },
       { key: "title", label: "Champion", html: (t) => p100(t.title) },
     ];
-    table($("#po-t"), cols, P.teams, "playoff");
+    const oddsCols = [
+      { key: "seed", label: "Seed", asc: true, html: (t) => t.seed },
+      { key: "team", label: "Team", left: true, cls: "name", html: (t) => teamLink(t.id), val: (t) => (teamById[t.id] || {}).short, asc: true },
+      { key: "qf", label: "To QF", html: (t) => p100(t.qf) },
+      { key: "sf", label: "To SF", html: (t) => p100(t.sf) },
+      { key: "final", label: "To final", html: (t) => p100(t.final) },
+      { key: "title", label: "Champ", html: (t) => "<b>" + p100(t.title) + "</b>" },
+    ];
+    const draw = () => {
+      store("sbn-fview", view);
+      document.querySelectorAll("#f-v button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
+      if (view === "bracket" && B) { bracketView($("#po-t"), B, oddsCols); return; }
+      if (set) table($("#po-t"), oddsCols, B.seeds.map((id) => Object.assign({ id }, B.odds[id])), "title");
+      else table($("#po-t"), cols, P.teams, "playoff");
+    };
+    document.querySelectorAll("#f-v button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; draw(); }));
+    draw();
+  }
+
+  // Bracket picture: each game goes to the team the ratings favor; the number beside each team is its win chance in that game.
+  function bracketView(el, B, oddsCols) {
+    const seedOf = Object.fromEntries(B.seeds.map((id, i) => [id, i + 1]));
+    const known = {};
+    (B.results || []).forEach((r) => (known[[r.a, r.b].sort().join("|")] = r.w));
+    const nm = (id) => (teamById[id] ? teamById[id].short : id);
+    const game = (a, b, home) => {                       // a is the higher seed; home = first round at its stadium
+      const w = known[[a, b].sort().join("|")];
+      let p = 0.5;
+      const pr = predict(a, b, !home);
+      if (pr) p = pr.home_win;
+      if (w) { p = w === a ? 1 : 0; }
+      return { a, b, p, w: w || (p >= 0.5 ? a : b), done: !!w };
+    };
+    const card = (g) => {
+      const row = (id, p) => '<div class="' + (g.w === id ? "w" : "l") + '"><span><span class="sd">' + seedOf[id] + "</span>" + esc(nm(id)) + '</span><span class="p">' + (g.done ? (g.w === id ? "W" : "") : Math.round(p * 100) + "%") + "</span></div>";
+      return '<a class="bgame" href="' + gameHref({ away: g.b, home: g.a, neutral: !g.home }) + '">' + row(g.a, g.p) + row(g.b, 1 - g.p) + "</a>";
+    };
+    const S = B.seeds;
+    const r1 = [[4, 11], [5, 10], [6, 9], [7, 8]].map(([h, l]) => Object.assign(game(S[h], S[l], true), { home: true }));
+    const qf = [0, 1, 2, 3].map((k) => game(S[k], r1[3 - k].w, false));
+    const sf = [game(qf[0].w, qf[3].w, false), game(qf[1].w, qf[2].w, false)];
+    const fin = game(sf[0].w, sf[1].w, false);
+    const hi = (x, y) => (seedOf[x] < seedOf[y] ? [x, y] : [y, x]);
+    // keep the higher seed on top in later rounds
+    [qf, sf, [fin]].flat().forEach((g) => { const [x, y] = hi(g.a, g.b); if (x !== g.a) { Object.assign(g, game(x, y, false)); } });
+    const col = (title, games) => '<div class="rd"><h3>' + title + '</h3><div class="col">' + games.map(card).join("") + "</div></div>";
+    el.innerHTML = '<div class="bracket stack">' + col("First round", r1) + col("Quarterfinals", qf) + col("Semifinals", sf) + col("Championship", [fin]) +
+      '<div class="rd"><h3>Champion</h3><div class="col"><div class="bgame"><div class="w"><span><span class="sd">' + seedOf[fin.w] + "</span>" + esc(nm(fin.w)) + "</span></div></div></div></div></div>" +
+      '<p class="note">Seeds 1–4 have a bye. ' + (B.announced ? "Official committee field." : "Projected field: the committee hasn’t announced it yet.") + " Quarterfinal, semifinal and title-game opponents are projected: the favorite is advanced in every earlier game. The win chance is a single-game number; the odds table below also accounts for who might meet whom, and for the ratings’ own uncertainty.</p>" +
+      '<h2 style="margin-top:18px">Odds of reaching each round</h2><div id="po-o"></div>';
+    table($("#po-o"), oddsCols, B.seeds.map((id) => Object.assign({ id }, B.odds[id])), "title");
   }
 
   function method(main) {
