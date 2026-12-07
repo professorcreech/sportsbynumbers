@@ -34,6 +34,7 @@ STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "C
           "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"}
 NFL_ROOFS = {("Detroit", "MI"), ("Minneapolis", "MN"), ("Indianapolis", "IN"), ("New Orleans", "LA"), ("Atlanta", "GA"), ("Houston", "TX"),
              ("Arlington", "TX"), ("Glendale", "AZ"), ("Inglewood", "CA"), ("Las Vegas", "NV")}
+MAX_SECONDS = 240   # wall-clock cap: weather must never hold up the site; leftover games wait for the next run
 BUDGET = 7000   # Open-Meteo's free tier is ~10,000 weighted calls a day; a call costs about days/28. Leftover games wait for the next run.
 COLS = ["game_id", "temp", "wind", "gust", "precip", "snow", "indoor"]
 _SESSION = requests.Session()
@@ -86,7 +87,10 @@ def run(league: str) -> None:
     outdoor = g[~g.indoor]
     coords: dict = {}
     spent = 0.0
+    t0 = time.time()
     for (city, state), grp in outdoor.groupby(["city", "state"]):
+        if time.time() - t0 > MAX_SECONDS:
+            break
         if (city, state) not in coords:
             coords[(city, state)] = locate(city, state)
             time.sleep(0.15)

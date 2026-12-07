@@ -137,6 +137,7 @@ jobs:
           fi
 
       - name: Game-time weather (past games)
+        timeout-minutes: 6
         continue-on-error: true   # a weather problem must never block the update
         run: python -m tools.weather
 
