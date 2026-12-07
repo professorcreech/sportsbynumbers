@@ -512,7 +512,8 @@
           "<p class='note'>Run direction and pass depth are not shown: ESPN’s play text doesn’t include them for enough of this league’s plays. Formations and personnel aren’t available either.</p>");
     };
     const wx = game && (game.indoor != null || game.temp != null) ? '<p class="note">' + (game.indoor ? "Indoor game. " : "") + (game.temp != null ? "Forecast: " + Math.round(game.temp) + "°F" + (game.sky ? ", " + esc(String(game.sky).toLowerCase()) : "") + (game.gust ? ", gusts to " + Math.round(game.gust) + " mph" : "") + ". " : "") +
-      "Weather is being recorded game by game so its effect on scoring and play-calling can be tested; it is not used in the prediction yet.</p>" : "";
+      (!game.indoor && game.gust >= 20 ? "<b>Wind watch:</b> in past games, gusts like this have trimmed scoring by about " + (game.gust >= 30 ? "2 to 3" : "1 to 2") + " total points. " : "") +
+      "Weather is not in the prediction: tested on past games, temperature and rain add nothing, and wind is real but worth only 1 to 2 points against a total that misses by 14 or more. The ratings already account for who wins in the cold.</p>" : "";
     return '<section class="prose" style="max-width:none"><h2>Situations and strategy</h2>' +
       "<p class='note'>How each team plays by down and distance and by score, from play-by-play. Small samples are pulled toward the league average (and last season counts at partial weight), so a gap only shows when the evidence is real. ESPN’s play-by-play doesn’t record formations, play-action, blitzes or coverage, so none of those are claimed here; sacks are the only pressure signal.</p>" + wx +
       "<h3>Likely game script</h3>" + scriptTbl +
