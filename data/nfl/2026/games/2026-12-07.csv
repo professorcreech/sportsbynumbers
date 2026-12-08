@@ -1,0 +1,2 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401873108,2026-12-07,2026-12-08T01:15Z,13,2,True,False,False,26,6,Seahawks,Cowboys,36,10,,Seattle,WA,False,,,,,Greg Meyer|David Meslow|Patrick Turner|Bryan Neale|Kevin Codey|Brad Rogers|Joe Blubaugh,Brad Rogers,68680
