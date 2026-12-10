@@ -1,0 +1,6 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor,line_provider,line_details,line_spread,line_total,line_home_ml,line_away_ml,line_home_fav
+401911316,2026-12-09,False,False,True,225,111242,91,59,2026-12-09T23:00Z,46|45,31|28,Tim Smith|Tiger Womack|Connor Mooney,451,,,,,,,,
+401923326,2026-12-09,False,False,True,2529,2349,62,63,2026-12-09T16:00Z,26|36,25|38,Nathan Farrell|Michael Nardone|Mike Evans,1876,,Draft Kings,UML -4.5,4.5,150.5,154.0,-185.0,False
+401925951,2026-12-09,False,False,True,2692,265,76,75,2026-12-09T19:00Z,42|34,31|44,Deron White|Matthew Rukasin|Wesley Ford,4182,,Draft Kings,WSU -8.5,8.5,159.5,320.0,-410.0,False
+401926230,2026-12-09,True,False,True,2172,2534,64,77,2026-12-09T21:00Z,33|31,34|43,Gerald Williams|Daniel Nguyen|Josh Floyd,0,,Draft Kings,SHSU -6.5,6.5,147.5,261.0,-326.0,False
+401919010,2026-12-09,False,False,True,2655,2176,78,46,2026-12-09T22:00Z,41|37,22|24,Bharat Ramnanan|R.B. Clyburn|Stephen Orkus Jr,906,,,,,,,,
