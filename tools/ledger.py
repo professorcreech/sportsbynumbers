@@ -175,13 +175,6 @@ def _core(led: pd.DataFrame) -> dict | None:
     d = {"n": int(len(g)), "hit": int(hit.sum()), "brier": round(float(((g.p_home - won) ** 2).mean()), 4),
          "mae": round(float((actual - g.margin).abs().mean()), 2), "home_rate": round(float(won.mean()), 3),
          "avg_conf": round(float(conf.mean()), 3)}
-    if "line_spread" in g and g.line_spread.notna().sum() >= 10:
-        m = g.dropna(subset=["line_spread"])
-        m = m[m.line_spread != 0]
-        d["market"] = {"n": int(len(m)), "model_hit": int(hit[m.index].sum()),
-                       "market_hit": int(((m.line_spread < 0).astype(int) == won[m.index]).sum()),
-                       "model_mae": round(float((actual[m.index] - m.margin).abs().mean()), 2),
-                       "market_mae": round(float((actual[m.index] + m.line_spread).abs().mean()), 2)}
     return d
 
 
@@ -228,13 +221,6 @@ def summarize(league: str, led: pd.DataFrame) -> dict | None:
            "home_rate": round(float((g.actual > 0).mean()), 3),
            "fav_n": int((g.conf >= 0.7).sum()), "fav_hit": int(g[g.conf >= 0.7].hit.sum()),
            "bins": bins, "weekly": weekly}
-    if "line_spread" in g and g.line_spread.notna().sum() >= 10:
-        m = g.dropna(subset=["line_spread"])
-        m = m[m.line_spread != 0]
-        mk = (m.line_spread < 0).astype(int)
-        out["market"] = {"n": int(len(m)), "model_hit": int(m.hit.sum()), "market_hit": int((mk == m.won).sum()),
-                         "model_mae": round(float((m.actual - m.margin).abs().mean()), 2),
-                         "market_mae": round(float((m.actual + m.line_spread).abs().mean()), 2)}
     site = ROOT / "site" / league / "data" / "teams.json"
     try:
         tj = json.loads(site.read_text())

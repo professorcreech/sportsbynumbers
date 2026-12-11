@@ -9,7 +9,7 @@
   /* Method-tab text, shared by every sport. */
   window.SBN_recordMethod = function () {
     return "<h2>Track record</h2><p>Every morning the update saves the prediction for each game starting in the next 36 hours and refreshes it until the game starts, so the number kept is the last one made before the game, with injuries and rest applied. When the final score arrives the game is graded. “Picks right” counts the side given more than 50%. The Brier score is the average of (stated chance − what happened)², where what happened is 1 for a home win and 0 for a loss; 0 is perfect and 0.25 is what always saying 50% earns. The calibration table groups games by the model’s confidence and checks whether that share of them came true. Days before the ledger existed were rebuilt from the site’s published history, using only what was published before each game.</p>" +
-      "<p><b>Team gaps.</b> A team’s average result minus its prediction is pulled toward zero by an amount set by how much real team-to-team spread the data show beyond luck (empirical Bayes). Where none shows, the page says so rather than ranking noise. In past seasons’ replays (each day refit on only the games before it) a team’s gap persisted within a season but not from one season to the next, so it is read as a team improving or declining during the year or luck, not a lasting knack. Betting lines appear only as a yardstick for these scores and are never an input to any prediction.</p>";
+      "<p><b>Team gaps.</b> A team’s average result minus its prediction is pulled toward zero by an amount set by how much real team-to-team spread the data show beyond luck (empirical Bayes). Where none shows, the page says so rather than ranking noise. In past seasons’ replays (each day refit on only the games before it) a team’s gap persisted within a season but not from one season to the next, so it is read as a team improving or declining during the year or luck, not a lasting knack.</p>";
   };
 
   window.SBN_record = async function (main, teamById) {
@@ -39,14 +39,13 @@
       "“Avg. result vs. prediction” is how many points better (+) or worse (−) a team has finished than the model expected, pulled toward zero in proportion to how little of it can be told apart from luck (the real spread between teams is about " + R.team_tau.toFixed(1) + " points; a single team’s average is uncertain by far more with this few games)." :
       "So far no team’s gap versus its prediction can be told apart from luck: with this few games per team, the differences between teams are what chance alone would produce. Rankings of ‘over-’ and ‘under-performers’ would only list noise, so none are shown.") + persistTxt + "</p>" +
       (real ? '<p><label>Show: <select id="rec-sort">' + Object.entries(SORTS).map(([k, v]) => '<option value="' + k + '">' + v[0] + "</option>").join("") + '</select></label></p><div id="rec-teams"></div>' : "");
-    const pickRate = R.hit / R.n, mk = R.market;
+    const pickRate = R.hit / R.n;
     main.innerHTML = "<h1>Track record</h1><p class='lede'>Every prediction is saved before the game starts and graded once the final score is in, so this is the model’s real record, not a re-fit after the fact. " +
       esc(R.name) + " since " + dateStr(R.first) + ": " + R.n + " games graded so far.</p>" +
       '<dl class="kv"><div><dt>Picks right</dt><dd>' + R.hit + "/" + R.n + '<span class="rk">' + pc(pickRate, 1) + "</span></dd></div>" +
       "<div><dt>Favorites ≥70%</dt><dd>" + R.fav_hit + "/" + R.fav_n + '<span class="rk">' + (R.fav_n ? pc(R.fav_hit / R.fav_n, 0) : "–") + "</span></dd></div>" +
       "<div><dt>Avg. miss</dt><dd>" + R.mae.toFixed(1) + '<span class="rk">points</span></dd></div>' +
       "<div><dt>Brier score</dt><dd>" + R.brier.toFixed(3) + '<span class="rk">coin flip ' + R.brier_coin.toFixed(2) + "</span></dd></div></dl>" +
-      (mk ? "<p class='lede'>On the " + mk.n + " games that also had a betting line, the model picked " + mk.model_hit + " winners and the line’s favorite picked " + mk.market_hit + "; the average miss was " + mk.model_mae.toFixed(1) + " points for the model and " + mk.market_mae.toFixed(1) + " for the line.</p>" : "") +
       "<p class='note'>Brier score is the average squared gap between the stated chance and what happened (0 is perfect, 0.25 is always saying 50%). The home team won " + pc(R.home_rate) + " of these games, so that is what blind “pick the home team” would score.</p>" +
       "<h2>Do the percentages mean what they say?</h2><div class='table-box'><table class='findings'><thead><tr><th class='l'>Model’s confidence in its pick</th><th>Games</th><th>Said</th><th>Happened</th></tr></thead><tbody>" +
       R.bins.map((b) => "<tr><td class='l'>" + Math.round(b.lo * 100) + "–" + (b.hi >= 1 ? "100" : Math.round(b.hi * 100)) + "%</td><td>" + b.n + "</td><td>" + pc(b.pred) + "</td><td>" + pc(b.hit) + "</td></tr>").join("") + "</tbody></table></div>" +

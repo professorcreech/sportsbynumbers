@@ -889,7 +889,6 @@
       ["Second-half “adjustment” teams", "No", "Halftime splits don't repeat (reliability 0.04). A first-half surprise is partly given back after the break, which matters only for live win chances"],
       ["Tip-off time", "No", "Too few early or late games to show anything"],
       ["Recency weighting", "Kept at 60 days", "Shorter and longer half-lives both did worse"],
-      ["Betting market", "Benchmark", "The closing line beats this model (11.2 vs 11.7 points); adding the model to the line doesn't help"],
     ] : [
       ["Coaching change and the new coach's record elsewhere", "Yes", "Helped all 12 held-out seasons; now in the preseason ratings"],
       ["Missing rotation players (injuries)", "Yes", "About 0.5 points per point of missing impact when a key player sits. Not used: ESPN publishes no college injury reports"],
@@ -904,7 +903,6 @@
       ["Second-half “adjustment” teams", "No", "Halftime splits don't repeat (reliability 0.07). A first-half surprise is partly given back after the break, which matters only for live win chances"],
       ["Tip-off time (early, afternoon, weekend, weekday)", "No", "No change in home edge by tip-off time"],
       ["Recency weighting", "Kept at 60 days", "Shorter and longer half-lives both did worse"],
-      ["Betting market", "Benchmark", "The closing line beats this model (8.9 vs 9.1 points); adding the model to the line doesn't help"],
     ];
     return "<h2>What else was tested</h2><p>Each idea was fit on part of the " + (LG.nba ? "2025-26 season" : "data") + " and judged on games it hadn't seen. It counts only if it improved both the average miss and the win-probability score in every held-out part.</p>" +
       '<div class="table-box"><table class="findings"><thead><tr><th class="l">Factor</th><th class="l">Holds up?</th><th class="l">Finding</th></tr></thead><tbody>' +
