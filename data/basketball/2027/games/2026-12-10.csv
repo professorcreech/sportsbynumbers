@@ -1,5 +1,4 @@
 game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
-401927394,2026-12-10,False,False,True,47,2350,61,71,2026-12-11T01:00Z,26|35,41|30,Jemel Spearman|Justin McKie,1247,
 401917565,2026-12-10,False,False,True,2501,2320,88,79,2026-12-10T21:00Z,48|40,38|41,Michael Greenstein|Deldre Carr|Justin Shamion,1077,
 401926205,2026-12-10,False,False,True,2678,495,89,46,2026-12-10T23:00Z,36|53,23|23,Daniel Clark|Kyle Luckie|Galen Durant,874,
 401924269,2026-12-10,False,False,True,2287,299,78,54,2026-12-11T00:00Z,45|33,33|21,Kipp Kissinger|Roger Ayers|Tyler Kumpf,2928,
@@ -12,6 +11,10 @@ game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts
 401909778,2026-12-10,False,False,True,2294,66,61,73,2026-12-11T00:00Z,23|38,32|41,Mike Littlewood|Larry Scirotto|Doug Sirmons,14057,
 401925034,2026-12-10,False,False,True,2377,2572,83,68,2026-12-11T00:30Z,43|40,32|36,Landon Brandes|Bharat Ramnanan|Bobby Bissant III,2652,
 401927868,2026-12-10,False,False,True,2464,131646,82,68,2026-12-11T01:00Z,40|42,44|24,Shawn Lehigh|Bret Smith|Darron George,317,
+401927394,2026-12-10,False,False,True,47,2350,61,71,2026-12-11T01:00Z,26|35,41|30,Jemel Spearman|Justin McKie|Devron Kensey,1247,
 401921100,2026-12-10,False,False,True,242,2447,88,59,2026-12-11T01:00Z,47|41,35|24,Shaun Seales|Owen Shortt|Shane Land,699,
 401920852,2026-12-10,False,False,True,2900,2427,82,75,2026-12-11T01:00Z,40|42,36|39,Todd Von Sossan|Mike O'Neill|Luke Schumer,1323,
 401911341,2026-12-10,False,False,True,2046,2005,76,68,2026-12-11T01:00Z,38|38,27|41,Garrick Shannon|Lucas Santos|Michael Swoboda,1678,
+401925944,2026-12-10,False,False,True,3101,130183,110,79,2026-12-11T02:00Z,61|49,37|42,Shane Staggs|Bryan Washer|Kyle Stewart,1445,
+401920161,2026-12-10,False,False,True,304,2239,51,81,2026-12-11T02:00Z,24|27,31|50,Jason Garretson|Justin Albrecht|Ben Cartmell,1098,
+401918060,2026-12-10,False,False,True,25,2545,77,62,2026-12-11T03:00Z,34|43,26|36,Keith Kimble|Marques Pettigrew|Kellen Miliner,2653,
