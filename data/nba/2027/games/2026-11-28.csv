@@ -1,6 +1,6 @@
-game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,line_provider,line_details,line_spread,line_total,line_home_ml,line_away_ml,line_home_fav,officials,attendance,indoor
-401910046,2026-11-28,False,False,True,27,19,91,116,2026-11-28T22:00Z,21|17|30|23,30|38|27|21,DraftKings,ORL -6.5,6.5,219.5,184.0,-222.0,False,Brent Barnaky|Sean Corbin|Jonathan Sterling,17216,
-401910047,2026-11-28,False,False,True,30,17,116,118,2026-11-28T23:00Z,21|29|38|28,39|34|23|22,DraftKings,CHA -6.5,-6.5,212.5,-257.0,211.0,True,Sean Wright|Jason Goldenberg|Suyash Mehta,18795,
-401910048,2026-11-28,False,False,True,4,11,108,107,2026-11-29T01:00Z,21|29|28|30,32|26|26|23,DraftKings,IND -1.5,1.5,230.5,119.0,-141.0,False,J.B. DeRosa|Brandon Adair|Chelisa Painter,19755,
-401910049,2026-11-28,False,False,True,15,25,119,111,2026-11-29T01:00Z,27|31|34|27,26|38|18|29,DraftKings,OKC -13.5,13.5,222.5,483.0,-670.0,False,Marat Kogut|Nick Buchert|Simone Jelks,14878,
-401910050,2026-11-28,False,False,True,10,20,131,93,2026-11-29T01:30Z,36|26|31|38,26|24|25|18,DraftKings,HOU -13.5,-13.5,222.5,-620.0,453.0,True,Tony Brothers|Phenizee Ransom|Ray Acosta,18055,
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910046,2026-11-28,False,False,True,27,19,91,116,2026-11-28T22:00Z,21|17|30|23,30|38|27|21,Brent Barnaky|Sean Corbin|Jonathan Sterling,17216,
+401910047,2026-11-28,False,False,True,30,17,116,118,2026-11-28T23:00Z,21|29|38|28,39|34|23|22,Sean Wright|Jason Goldenberg|Suyash Mehta,18795,
+401910048,2026-11-28,False,False,True,4,11,108,107,2026-11-29T01:00Z,21|29|28|30,32|26|26|23,J.B. DeRosa|Brandon Adair|Chelisa Painter,19755,
+401910049,2026-11-28,False,False,True,15,25,119,111,2026-11-29T01:00Z,27|31|34|27,26|38|18|29,Marat Kogut|Nick Buchert|Simone Jelks,14878,
+401910050,2026-11-28,False,False,True,10,20,131,93,2026-11-29T01:30Z,36|26|31|38,26|24|25|18,Tony Brothers|Phenizee Ransom|Ray Acosta,18055,

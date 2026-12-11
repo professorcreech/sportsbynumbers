@@ -1,5 +1,5 @@
-game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,line_provider,line_details,line_spread,line_total,line_home_ml,line_away_ml,line_home_fav,officials,attendance,indoor
-401937103,2026-12-07,False,False,True,11,14,138,110,2026-12-08T00:00Z,33|41|39|25,34|36|24|16,DraftKings,IND -3.5,-3.5,232.5,-161.0,136.0,True,Jacyn Goble|Karl Lane|Scott Twardoski,16277,
-401937104,2026-12-07,False,False,True,28,30,117,111,2026-12-08T00:30Z,26|35|22|34,23|30|30|28,DraftKings,TOR -5.5,-5.5,207.5,-224.0,186.0,True,Josh Tiven|Mark Lindsay|Chelisa Painter,14610,
-401937105,2026-12-07,False,False,True,4,17,91,118,2026-12-08T01:00Z,27|26|14|24,38|25|35|20,DraftKings,CHI -1.5,-1.5,226.5,-121.0,102.0,True,Bill Kennedy|James Capers|CJ Washington,17007,
-401937106,2026-12-07,False,False,True,3,9,119,120,2026-12-08T01:00Z,20|34|33|32,23|33|35|29,DraftKings,GS -3.5,3.5,234.5,124.0,-148.0,False,Brent Barnaky|Aaron Smith|Tyler Ricks,17163,
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401937103,2026-12-07,False,False,True,11,14,138,110,2026-12-08T00:00Z,33|41|39|25,34|36|24|16,Jacyn Goble|Karl Lane|Scott Twardoski,16277,
+401937104,2026-12-07,False,False,True,28,30,117,111,2026-12-08T00:30Z,26|35|22|34,23|30|30|28,Josh Tiven|Mark Lindsay|Chelisa Painter,14610,
+401937105,2026-12-07,False,False,True,4,17,91,118,2026-12-08T01:00Z,27|26|14|24,38|25|35|20,Bill Kennedy|James Capers|CJ Washington,17007,
+401937106,2026-12-07,False,False,True,3,9,119,120,2026-12-08T01:00Z,20|34|33|32,23|33|35|29,Brent Barnaky|Aaron Smith|Tyler Ricks,17163,

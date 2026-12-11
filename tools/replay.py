@@ -43,8 +43,7 @@ def _rows(g, day, league, pred_fn):
         out.append({"game_id": r.game_id, "start": r.start, "home": r.home_id, "away": r.away_id,
                     "home_name": getattr(r, "home_name", ""), "away_name": getattr(r, "away_name", ""),
                     "neutral": int(bool(r.neutral)), "p_home": round(float(pr["home_win"]), 4), "margin": round(float(pr["margin"]), 2),
-                    "snap": f"{day}T00:00Z", "home_pts": r.home_pts, "away_pts": r.away_pts,
-                    "line_spread": getattr(r, "line_spread", np.nan)})
+                    "snap": f"{day}T00:00Z", "home_pts": r.home_pts, "away_pts": r.away_pts})
     return out
 
 

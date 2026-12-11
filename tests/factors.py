@@ -249,29 +249,6 @@ def style_features(df: pd.DataFrame, season: int, cut: str = "2026-01-15") -> di
     return out
 
 
-def market_test(df: pd.DataFrame, season: int) -> pd.DataFrame:
-    """Model vs. the betting line on the same games, and the best blend (weights fit on the other half)."""
-    tm, games, *_ = run.load(season)
-    g = games.dropna(subset=["line_spread"])[["game_id", "line_spread"]]
-    d = df.merge(g, on="game_id")
-    d["market"] = -d.line_spread  # spread is quoted from the home side
-    mid = d.date.sort_values().iloc[len(d) // 2]
-    rows = []
-    for name, col in (("model", "pred"), ("market", "market")):
-        rows.append({"predictor": name, **metrics(d, col)})
-    blends = []
-    for fit_on, test_on in ((d[d.date < mid], d[d.date >= mid]), (d[d.date >= mid], d[d.date < mid])):
-        X = np.c_[fit_on.pred, fit_on.market]
-        w = np.linalg.lstsq(X, fit_on.actual, rcond=None)[0]
-        t = test_on.assign(blend=w[0] * test_on.pred + w[1] * test_on.market)
-        blends.append((t, w))
-    t = pd.concat([b[0] for b in blends])
-    rows.append({"predictor": f"blend (model weight {np.mean([b[1][0] for b in blends]):.2f}, market {np.mean([b[1][1] for b in blends]):.2f})", **metrics(t, "blend")})
-    # where the model disagrees with the market by 3+ points: who was closer?
-    big = d[(d.pred - d.market).abs() >= 3]
-    rows.append({"predictor": f"disagreements of 3+ pts: model closer in {((big.actual - big.pred).abs() < (big.actual - big.market).abs()).mean():.0%} of {len(big)} games"})
-    return pd.DataFrame(rows)
-
 
 def halftime_test(df: pd.DataFrame, season: int) -> dict:
     """Is 'better after halftime' a stable team trait? Split-half reliability and predictive tests."""

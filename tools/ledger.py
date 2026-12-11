@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LEAGUES = {"basketball": "Men’s college basketball", "nba": "NBA", "football": "College football", "nfl": "NFL"}
 WINDOW_H = 36
 COLS = ["game_id", "start", "home", "away", "home_name", "away_name", "neutral", "p_home", "margin", "snap",
-        "home_pts", "away_pts", "line_spread", "temp", "gust", "indoor"]
+        "home_pts", "away_pts", "temp", "gust", "indoor"]
 
 
 def _ts(x) -> pd.Timestamp | None:
@@ -86,7 +86,7 @@ def results(league: str, seasons: int = 2) -> pd.DataFrame:
             except pd.errors.EmptyDataError:
                 continue
             d = d[d.completed.astype(str).str.lower().eq("true")]
-            cols = [c for c in ("game_id", "home_pts", "away_pts", "line_spread") if c in d]
+            cols = [c for c in ("game_id", "home_pts", "away_pts") if c in d]
             frames.append(d[cols])
     return pd.concat(frames, ignore_index=True).drop_duplicates("game_id", keep="last") if frames else pd.DataFrame(columns=["game_id"])
 
@@ -94,7 +94,7 @@ def results(league: str, seasons: int = 2) -> pd.DataFrame:
 def grade(ledger: pd.DataFrame, res: pd.DataFrame) -> pd.DataFrame:
     if not len(ledger) or not len(res):
         return ledger
-    L = ledger.drop(columns=["home_pts", "away_pts", "line_spread"], errors="ignore").merge(res, on="game_id", how="left")
+    L = ledger.drop(columns=["home_pts", "away_pts"], errors="ignore").merge(res, on="game_id", how="left")
     return L.reindex(columns=COLS)
 
 
