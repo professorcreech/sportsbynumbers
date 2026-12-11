@@ -1,0 +1,8 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,line_provider,line_details,line_spread,line_total,line_home_ml,line_away_ml,line_home_fav,officials,attendance,indoor
+401937107,2026-12-10,False,False,True,30,18,103,114,2026-12-11T00:00Z,34|28|24|17,29|22|27|36,Draft Kings,NY -4.5,4.5,208.5,151.0,-180.0,False,Jacyn Goble|Phenizee Ransom|Nate Green,19491,
+401937108,2026-12-10,False,False,True,19,4,101,106,2026-12-11T00:00Z,24|29|22|26,27|27|28|24,Draft Kings,ORL -8.5,-8.5,221.5,-352.0,281.0,True,Marc Davis|Karl Lane|Brent Haskill,18089,
+401937109,2026-12-10,False,False,True,27,11,106,105,2026-12-11T00:00Z,22|32|24|28,28|26|26|25,Draft Kings,IND -5.5,5.5,234.5,164.0,-197.0,False,Sean Wright|Aaron Smith|JD Ralls,14520,
+401938680,2026-12-10,False,False,True,20,8,93,110,2026-12-11T00:00Z,24|19|28|22,31|34|27|18,Draft Kings,PHI -4.5,-4.5,214.5,-190.0,159.0,True,John Goble|Dedric Taylor|Rodney Mott,20013,
+401937110,2026-12-10,False,False,True,17,3,121,116,2026-12-11T00:30Z,25|28|25|30|13,29|24|26|29|8,Draft Kings,NO -1.5,1.5,226.5,102.0,-120.0,False,Josh Tiven|Brandon Schwab|Pat O'Connell,15042,
+401937111,2026-12-10,False,False,True,14,5,139,89,2026-12-11T00:30Z,39|30|36|34,15|27|26|21,Draft Kings,MIA -2.5,-2.5,233.5,-135.0,114.0,True,Ed Malloy|Jonathan Sterling|Matt Kallio,19726,
+401937112,2026-12-10,False,False,True,15,28,119,130,2026-12-11T01:00Z,24|29|37|29,31|28|40|31,Draft Kings,TOR -7.5,7.5,228.5,210.0,-255.0,False,Nick Buchert|Ashley Moyer-Gleich|Jenna Schroeder,13297,
