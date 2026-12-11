@@ -23,6 +23,7 @@
     names.forEach((n, i) => (D[n] = res[i]));
     D.playoff = await fetch("data/playoff.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.bracket = await fetch("data/bracket.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    D.picture = await fetch("data/picture.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.teams.forEach((t) => (teamById[t.id] = t));
     if (D.meta.league) LG = D.meta.league;
     $("#stamp").textContent = D.meta.season + " season · updated " + new Date(D.meta.updated).toLocaleDateString(undefined, { month: "short", day: "numeric" });
@@ -171,8 +172,9 @@
   }
 
   function playoff(main) {
+    if (LG.nfl) return nflPicture(main);
     const P = D.playoff, B = D.bracket;
-    if (LG.nfl || !P) { main.innerHTML = '<div><h1>Playoff Odds</h1><p class="lede">Playoff odds will appear after the next daily update.</p></div>'; return; }
+    if (!P) { main.innerHTML = '<div><h1>Playoff Odds</h1><p class="lede">Playoff odds will appear after the next daily update.</p></div>'; return; }
     const poll = P.polls || {};
     const set = !!(B && B.announced);
     let view = !B || recall("sbn-fview") === "table" ? "table" : "bracket";   // bracket unless the visitor last chose the table
@@ -213,6 +215,83 @@
     };
     document.querySelectorAll("#f-v button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; draw(); }));
     draw();
+  }
+
+  // NFL: the seeds if the playoffs started today, odds for the rest of the season, and the bracket
+  function nflPicture(main) {
+    const PIC = D.picture;
+    if (!PIC) { main.innerHTML = '<div><h1>Playoff Picture</h1><p class="lede">The playoff picture will appear after the next daily update.</p></div>'; return; }
+    const teamsById = PIC.teams, official = PIC.official;
+    const p100 = (v) => (v >= 0.995 ? "✓" : v < 0.001 ? "–" : (v * 100).toFixed(v < 0.1 ? 1 : 0));
+    let view = recall("sbn-pview") === "table" ? "table" : "bracket";
+    main.innerHTML = "<div><h1>" + (official ? "Playoff Bracket" : "Playoff Picture") + '</h1><p class="lede">' + (official
+        ? "The regular season is over and the seeds are set. Each game shows the ratings’ win chance, higher seeds host, and the favorite is advanced through the bracket; real results lock in as they are played."
+        : "The seeds if the playoffs started today (" + PIC.left + " regular-season games still to play), the bracket they would produce, and the chance each team ends up there, from " + PIC.sims.toLocaleString() + " simulations of the rest of the season.") + "</p>" +
+      '<div class="seg" id="p-v"><button type="button" data-v="bracket">' + (official ? "Bracket" : "If it started today") + '</button><button type="button" data-v="table">Odds table</button></div><div id="pp"></div>' +
+      '<p class="note">Seeds 1–4 are the division winners by record; 5–7 are the three best other records. Ties are broken by head-to-head, division record (for division ties), conference record, strength of victory, strength of schedule, then point differential; the simulations use a lighter version of the same order, so a rare multi-team tie can differ from the official result. <b>x</b> = playoffs clinched in every simulation, <b>e</b> = out in every simulation.</p></div>';
+    const odd = [];
+    const rowFor = (id, seed) => Object.assign({ id, seed }, teamsById[id]);
+    const cols = [
+      { key: "seed", label: "Team", left: true, cls: "name", asc: true, val: (t) => t.seed || 99,
+        html: (t) => '<span class="sd">' + (t.seed || "") + "</span>" + teamLink(t.id) + '<span class="sub" style="display:block">' + t.w + "-" + t.l + (t.t ? "-" + t.t : "") + " · " + esc(t.div) + " · proj. " + t.proj_w.toFixed(1) + "</span>" },
+      { key: "playoff", label: "Make", html: (t) => (t.playoff >= 0.9995 ? "<b>x</b> " : t.playoff <= 0.0005 ? "<b>e</b> " : "<b>") + (t.playoff >= 0.9995 || t.playoff <= 0.0005 ? "" : p100(t.playoff) + "</b>") },
+      { key: "div_win", label: "Div.", html: (t) => p100(t.div_win) },
+      { key: "bye", label: "Bye", html: (t) => p100(t.bye) },
+      { key: "title", label: "Title", html: (t) => "<b>" + p100(t.title) + "</b>" },
+    ];
+    const draw = () => {
+      store("sbn-pview", view);
+      document.querySelectorAll("#p-v button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
+      const el = $("#pp");
+      if (view === "bracket") { nflBracket(el, PIC); return; }
+      el.innerHTML = ["AFC", "NFC"].map((c) => "<h2>" + c + '</h2><div id="pt-' + c + '"></div>').join("");
+      ["AFC", "NFC"].forEach((c) => {
+        const order = PIC.conf[c].order;
+        table($("#pt-" + c), cols, order.map((id, i) => rowFor(id, i < 7 ? i + 1 : 0)), "seed");
+      });
+    };
+    document.querySelectorAll("#p-v button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; draw(); }));
+    draw();
+  }
+
+  function nflBracket(el, PIC) {
+    const known = {};
+    (PIC.results || []).forEach((r) => (known[[r.a, r.b].sort().join("|")] = r.w));
+    const nm = (id) => (teamById[id] ? teamById[id].short : id);
+    const conf = {};
+    ["AFC", "NFC"].forEach((c) => { conf[c] = PIC.conf[c].order.slice(0, 7); });
+    const seedOf = {};
+    ["AFC", "NFC"].forEach((c) => conf[c].forEach((id, i) => (seedOf[id] = i + 1)));
+    const game = (a, b, neutral) => {                    // a is the higher seed and hosts unless neutral
+      if (seedOf[a] > seedOf[b] && !neutral) { const t = a; a = b; b = t; }
+      const w = known[[a, b].sort().join("|")];
+      const pr = predict(a, b, !!neutral);
+      let p = pr ? pr.home_win : 0.5;
+      if (w) p = w === a ? 1 : 0;
+      return { a, b, p, w: w || (p >= 0.5 ? a : b), done: !!w, home: !neutral };
+    };
+    const card = (g) => {
+      const row = (id, p) => '<div class="' + (g.w === id ? "w" : "l") + '"><span><span class="sd">' + (seedOf[id] || "") + "</span>" + esc(nm(id)) + '</span><span class="p">' + (g.done ? (g.w === id ? "W" : "") : Math.round(p * 100) + "%") + "</span></div>";
+      return '<a class="bgame" href="' + gameHref({ away: g.b, home: g.a, neutral: !g.home }) + '">' + row(g.a, g.p) + row(g.b, 1 - g.p) + "</a>";
+    };
+    const col = (title, games, extra) => '<div class="rd"><h3>' + title + '</h3><div class="col">' + (extra || "") + games.map(card).join("") + "</div></div>";
+    const run = (c) => {
+      const S = conf[c];
+      const wc = [[1, 6], [2, 5], [3, 4]].map(([h, l]) => game(S[h], S[l], false));
+      const surv = wc.map((g) => g.w).concat([S[0]]).sort((x, y) => seedOf[x] - seedOf[y]);   // four teams left, best seed first
+      const d = [game(surv[0], surv[3], false), game(surv[1], surv[2], false)];
+      const f = game(d[0].w, d[1].w, false);
+      return { wc, d, f, S };
+    };
+    const A = run("AFC"), N = run("NFC");
+    const sb = game(A.f.w, N.f.w, true);
+    const half = (name, X) => '<h2>' + name + '</h2><div class="bracket stack">' +
+      col("Wild card", X.wc, '<div class="bgame bye"><div class="w"><span><span class="sd">1</span>' + esc(nm(X.S[0])) + '</span><span class="p">bye</span></div></div>') +
+      col("Divisional", X.d) + col("Conference final", [X.f]) + "</div>";
+    el.innerHTML = half("AFC", A) + half("NFC", N) +
+      '<h2>Super Bowl</h2><div class="bracket stack">' + col("Neutral site", [sb]) +
+      '<div class="rd"><h3>Champion</h3><div class="col"><div class="bgame"><div class="w"><span><span class="sd">' + (seedOf[sb.w] || "") + "</span>" + esc(nm(sb.w)) + "</span></div></div></div></div></div>" +
+      '<p class="note">' + (PIC.official ? "" : "If the playoffs started today. ") + "The win chance is a single-game number, with the favorite advanced in every game; the odds table has each team’s chance of reaching each round across all the ways the rest of the season can go.</p>";
   }
 
   // Bracket picture: each game goes to the team the ratings favor; the number beside each team is its win chance in that game.

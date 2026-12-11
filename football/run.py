@@ -15,7 +15,7 @@ from scipy.stats import norm
 
 from basketball.conferences import name as conf_name
 from basketball.run import _clean
-from . import bracket, config, playoff, scouting, teams
+from . import bracket, config, picture, playoff, scouting, teams
 
 
 def _read(folder, pattern):
@@ -68,6 +68,20 @@ def _polls(season: int) -> dict:
         return {}
     return {"name": polls[pick].get("name"), "headline": polls[pick].get("headline"),
             "ranks": {r["team_id"]: r["rank"] for r in polls[pick]["ranks"]}}
+
+
+def _picture(season: int, m: dict, tm, games, remaining) -> dict:
+    """NFL playoff picture: seeds if the playoffs started today, and odds for the rest of the season."""
+    st = pd.to_numeric(games.season_type, errors="coerce")
+    played = games[st == 2]
+    post = games[st == 3]
+    results = {frozenset({str(g.home_id), str(g.away_id)}): (str(g.home_id) if g.home_pts > g.away_pts else str(g.away_id))
+               for g in post.itertuples() if g.home_pts != g.away_pts}
+    out = picture.simulate(m, tm, played, remaining, results)
+    return {"season": season, "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "sims": picture.N_SIMS,
+            "left": out["left"], "official": out["left"] == 0,
+            "conf": {c: {"order": out["today"][c], "winners": out["winners"][c]} for c in ("AFC", "NFC")},
+            "teams": out["teams"], "results": [{"a": sorted(k)[0], "b": sorted(k)[1], "w": w} for k, w in results.items()]}
 
 
 def _bracket(season: int, m: dict, games, res, po: dict) -> dict | None:
@@ -199,13 +213,19 @@ def build(season: int, schedule: list[dict]) -> None:
                              ("playoff", "bye", "conf_champ", "quarter", "semi", "final", "title")},
                              "wins": round(float(r.wins), 1), "losses": round(float(r.losses), 1), "sor": round(float(r.sor), 2)}
                             for r in keep.itertuples()]}
+    pic = None
+    if config.IS_NFL:
+        try:
+            pic = _picture(season, m, tm, games, remaining)
+        except Exception as e:  # never block the ratings
+            print(f"playoff picture: skipped ({e})")
     br = None
     if not config.IS_NFL and po:
         try:
             br = _bracket(season, m, games, res, po)
         except Exception as e:  # never block the ratings
             print(f"bracket: skipped ({e})")
-    for name, obj in (("meta", meta), ("teams", out_t), ("games", up), ("teamstats", stats)) + ((("playoff", po),) if po else ()) + ((("bracket", br),) if br else ()) + ((("situations", sit),) if sit else ()) + ((("roster", ros),) if ros else ()):
+    for name, obj in (("meta", meta), ("teams", out_t), ("games", up), ("teamstats", stats)) + ((("playoff", po),) if po else ()) + ((("bracket", br),) if br else ()) + ((("picture", pic),) if pic else ()) + ((("situations", sit),) if sit else ()) + ((("roster", ros),) if ros else ()):
         (out / f"{name}.json").write_text(json.dumps(_clean(obj), separators=(",", ":"), allow_nan=False))
     print(f"football: {len(games)} games, {len(t)} teams rated, {len(up)} upcoming")
 
