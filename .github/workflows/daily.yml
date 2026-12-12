@@ -144,13 +144,14 @@ jobs:
           restore-keys: nflverse-pbp-
 
       - name: NFL player ratings (nflverse)
-        timeout-minutes: 15
+        timeout-minutes: 25
         continue-on-error: true   # player ratings must never block the update
         run: |
           month=$(date -u +%-m)
           if [ "$month" -ge 9 ] || [ "$month" -le 2 ]; then
             python -m players.fetch_nflverse /tmp/nflverse
             python -I players/qb_build.py /tmp/nflverse site/nfl/data/players.json
+            PYTHONPATH=. python -m players.build_groups /tmp/nflverse site/nfl/data/players.json
           else
             echo "NFL is out of season; keeping last player ratings."
           fi

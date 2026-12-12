@@ -263,3 +263,8 @@ details.more .table-box { border: 0; background: transparent; }
 @media (max-width: 640px) {
   #pl-tb th, #pl-tb td, [id^="tp-"] th, [id^="tp-"] td { padding-left: 6px; padding-right: 6px; }
 }
+@media (max-width: 640px) {
+  #pl-tb td.name, [id^="tp-"] td.name { white-space: normal; max-width: 150px; line-height: 1.2; }
+  #pl-tb table, [id^="tp-"] table { font-size: 0.85rem; }
+  #pl-tb th, [id^="tp-"] th { font-size: 0.7rem; letter-spacing: 0; }
+}

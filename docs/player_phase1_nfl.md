@@ -66,3 +66,18 @@ Does a QB's missed games (team games without 5+ dropbacks) predict next season's
 - Rushes per game vs next misses: corr 0.06.
 - Walk-forward MSE: league average 6.43 beats every shrunk-own-history version (6.46-6.80).
 Conclusion: past missed games do not forecast future ones in this data. Show observed games missed as history only; no injury-risk badge or modeled availability. Caveat: survivor bias (only QBs who started again), and no injury-type or age data.
+
+## All positions (players/engine.py, skill_test.py, line_test.py, build_groups.py)
+Same recipe everywhere: opponent- and team-adjusted ridge effects, older seasons down-weighted (half-life 1.5 seasons), prior strength chosen by walk-forward holdout. Ratings are EPA per 100 plays above an average player at the position; observed numbers are shown separately.
+
+| Group | Method | Holdout evidence | Label |
+|---|---|---|---|
+| QB | EPA per dropback | 22% lower error than league average; recency +4% | Strongest |
+| WR, TE | EPA per target; QB, offense and defense effects | corr 0.37, 13% lower error (2020-2025), lambda 150 | Good |
+| RB (with FB) | receiving + rushing effects, touch-weighted | rushing: corr 0.06, no gain at any lambda; receiving carries the rating | Weak |
+| OT, IOL | on-field ridge over pass and run plays (participation) | corr ~0.25, 4-5% lower error, lambda 1500 | Moderate |
+| EDGE, DT, LB, CB, S | one on-field ridge for all eleven defenders | corr ~0.11-0.13, ~1% lower error, lambda 3000 | Weak |
+| K | points over expected from fg_prob, shrunk | no gain at any prior strength (corr 0.0) | No persistent skill found |
+| P | EPA per punt, shrunk | corr 0.27, 6% lower error at K=200 | Some evidence |
+
+Limits: participation covers 2016-2025 (2026 not yet published), so line and defense ratings run through 2025. Positions come from the roster file, so some edge rushers are listed as linebackers. Intervals for linemen and defenders are rough and probably too narrow because teammates cannot be fully separated. None of it is used in the game predictions yet; that test comes next, group by group.

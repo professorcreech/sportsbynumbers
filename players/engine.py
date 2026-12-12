@@ -1,5 +1,5 @@
 """Shared pieces for player ratings: data loading, sparse ridge, walk-forward holdout test."""
-import glob, numpy as np, pandas as pd, scipy.sparse as sp
+import glob, os, numpy as np, pandas as pd, scipy.sparse as sp
 from sklearn.linear_model import Ridge
 
 ABBR = {"LA": "LAR", "WAS": "WSH", "OAK": "LV", "SD": "LAC", "STL": "LAR"}
@@ -63,3 +63,26 @@ def holdout(season, y, player_cols, build, lams, years, minn=60):
         b = sum(x[0] for x in v); m = sum(x[1] for x in v)
         out[l] = (round(100 * (1 - m / b), 1), round(float(np.mean([x[3] for x in v])), 2), int(sum(x[2] for x in v)))
     return out
+
+def load_part(d):
+    """Participation: one row per play with lists of offense and defense player ids (2016+; the current season may be missing)."""
+    fr = []
+    for f in sorted(glob.glob(f"{d}/part_20*.csv")):
+        if os.path.getsize(f) < 1000: continue   # a missing season is saved as a short error file
+        p = pd.read_csv(f, usecols=["nflverse_game_id", "play_id", "offense_players", "defense_players"]).dropna(subset=["offense_players", "defense_players"])
+        fr.append(p)
+    p = pd.concat(fr); p["play_id"] = p.play_id.astype(int)
+    return p.rename(columns={"nflverse_game_id": "game_id"})
+
+def multihot(id_lists, keep_ids, pass_flag):
+    """id_lists: list of lists of player ids per row. Columns: [pass block | run block], keep_ids: ordered list of players kept.
+    Returns csr (rows x 2n)."""
+    idx = {p: i for i, p in enumerate(keep_ids)}; n = len(keep_ids)
+    indptr = [0]; ind = []
+    for lst, ps in zip(id_lists, pass_flag):
+        off = 0 if ps else n
+        for p in lst:
+            j = idx.get(p)
+            if j is not None: ind.append(j + off)
+        indptr.append(len(ind))
+    return sp.csr_matrix((np.ones(len(ind)), np.array(ind), np.array(indptr)), shape=(len(id_lists), 2 * n))

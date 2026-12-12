@@ -24,7 +24,7 @@ R = R[R.grp.isin(["WR", "TE", "RB"])].reset_index(drop=True)
 U = P[(P.rush_attempt == 1) & (P.qb_scramble == 0) & P.rusher_player_id.notna()].copy().reset_index(drop=True)
 U["grp"] = U.rusher_player_id.map(PL.grp); U = U[U.grp == "RB"].reset_index(drop=True)
 print("receiver rows", len(R), "rusher rows", len(U))
-for name, df, pid, ctx, lams in (("receivers", R, "receiver_player_id", [("passer_player_id", .5), ("o", .35), ("df", .6)], (100, 300, 900)),
-                                  ("rushers", U, "rusher_player_id", [("o", .35), ("df", .6)], (100, 300, 900))):
+for name, df, pid, ctx, lams in (("receivers", R, "receiver_player_id", [("passer_player_id", .5), ("o", .35), ("df", .6)], (40, 100, 200)),
+                                  ("rushers", U, "rusher_player_id", [("o", .35), ("df", .6)], (1500, 5000, 20000))):
     season, y, build = mk(df, pid, ctx)
-    print(name, holdout(season, y, None, build, lams, range(2018, 2025), minn=40))
+    print(name, holdout(season, y, None, build, lams, [2019, 2021, 2023, 2024], minn=40), flush=True)
