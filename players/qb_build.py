@@ -22,7 +22,11 @@ T=pd.DataFrame({"name":g.passer_player_name.last(),"team":g.posteam.last(),"last
   "epa":g.epa.mean(),"cpoe":g.cpoe.mean(),"sack":g.sack.mean()})
 T["rating"]=q; T["sd"]=sig/np.sqrt(T["ne"]+LAM)   # approximate posterior sd of true talent
 ABBR={"LA":"LAR","WAS":"WSH","OAK":"LV","SD":"LAC","STL":"LAR"}
-cur=T[(T["last"]>=NOW-1)&(T.n>=150)].copy()     # active in the last two seasons, 150+ dropbacks since 2016
+PL=pd.read_csv(f"{d}/players.csv",usecols=["gsis_id","latest_team","last_season","status"]).dropna(subset=["gsis_id"]).set_index("gsis_id")
+# current = on a roster now (active or reserve/injured), last season listed is the current one; team comes from the roster file
+on=PL[(PL.last_season>=NOW)&PL.status.isin(["ACT","RES","PUP","RSN","SUS","RSR","NWT"])]
+T=T[T.index.isin(on.index)].copy(); T["team"]=on.latest_team.reindex(T.index).values
+cur=T[T.n>=150].copy()     # 150+ dropbacks since 2016
 cur["pct"]=(cur.rating.rank(pct=True)*100).round(0)
 cur["rank"]=cur.rating.rank(ascending=False).astype(int)
 cur=cur.sort_values("rating",ascending=False)
