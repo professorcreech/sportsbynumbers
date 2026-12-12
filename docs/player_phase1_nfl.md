@@ -35,3 +35,16 @@ Year-over-year, shrinking a QB's EPA toward the league mean cuts next-season pre
 - Stable styles (air yards, sack rate, CPOE) are the useful dimensions.
 - EPA per dropback also reflects receivers, line and play calling. A fair QB number needs adjustment for teammates and opponent, which is the next step.
 - Integration into the game model must pass the out-of-sample test before any public use.
+
+## QB pilot step 2: opponent/team adjustment (`players/qb_adjusted.py`)
+Ridge model with a QB effect, offense-team-season effect and opposing-defense-season effect. Fit on seasons up to t, predicted each QB's EPA/dropback in t+1 (QBs with 200+ dropbacks, 150+ prior), 2019-2025, 209 QB-seasons. Mean squared error:
+| Predictor | MSE |
+|---|---|
+| League mean | 0.01082 |
+| Shrunk career raw EPA (K=300 / 600) | 0.00850 / 0.00838 |
+| Ridge adjusted (lambda 300 / 600 / 1200) | 0.00849 / 0.00838 / 0.00850 |
+
+Any shrunk career rating beats the league mean by about 22%. The opponent/teammate adjustment adds nothing measurable over shrunk raw EPA, so the adjusted version is used for the display only because it is the more defensible definition (not because it predicts better).
+
+## Pilot output (`players/qb_build.py` -> `data/nfl/qb_ratings.json`)
+67 active QBs (300+ dropbacks since 2016): adjusted rating in EPA/dropback vs an average QB, an approximate 80% interval, percentile and rank, plus observed raw EPA, CPOE and sack%. Top of the list on face validity: Purdy, Mahomes, L. Jackson, Burrow, Allen. Known limits: career-pooled (no aging or recency weighting yet), the interval is approximate, and rating does not separate the QB from receivers and line beyond the team-season effect.
