@@ -42,6 +42,48 @@ def emit(pos, eff, ne, sd_scale, obs, lines, minvol, vol, recent, label_extra=No
         rows.append(r)
     return rows
 
+
+def center_eff(eff, ne, ids):
+    """Re-center a component so an average player at the position (volume-weighted, current players) sits at zero."""
+    w = ne.reindex(ids).fillna(0); e = eff.reindex(ids).fillna(0)
+    m = float((e * w).sum() / max(w.sum(), 1e-9)); return eff - m
+
+def emit2(pos, comps, obs, lines, minvol, vol, recent, extra_ids=None, center=()):
+    """comps: {key: dict(label, eff, ne, lam, tier, n, nnow, sd0)}; builds the composite rating and the component breakdown.
+    Composite = volume-weighted average of the components (per 100 plays of all roles); pts = season-to-date points added above a position-average player."""
+    ids = [i for i in (obs.index if extra_ids is None else extra_ids) if i in cur_ok and i in PL.index and PL.loc[i, "grp"] == pos and i in obs.index and vol.get(i, 0) >= minvol and recent.get(i, False)]
+    C = {}
+    for k, c in comps.items():
+        e = center_eff(c["eff"], c["ne"], ids) if k in center else c["eff"]
+        C[k] = dict(c, e=e)
+    comp_rows = {}
+    for i in ids:
+        parts = []; tot = 0.0; ptsv = 0.0; has_now = False
+        for k, c in C.items():
+            ne = float(c["ne"].get(i, 0.0)); e = float(c["e"].get(i, 0.0)) if ne > 0 else 0.0
+            nn = float(c["nnow"].get(i, 0.0)); sd = c["sd0"] / np.sqrt(ne + c["lam"])
+            parts.append(dict(k=k, label=c["label"], tier=c["tier"], e=e, ne=ne, sd=sd, n=int(c["n"].get(i, 0)), nn=int(nn)))
+            ptsv += e * nn
+        tw = sum(p["ne"] for p in parts)
+        comp = sum(p["e"] * p["ne"] for p in parts) / tw if tw > 0 else 0.0
+        sdc = float(np.sqrt(sum((p["ne"] / tw) ** 2 * p["sd"] ** 2 for p in parts))) if tw > 0 else 0.0
+        comp_rows[i] = (comp, sdc, parts, ptsv, tw)
+    s = pd.Series({i: v[0] for i, v in comp_rows.items()})
+    pct = s.rank(pct=True) * 100; rk = s.rank(ascending=False).astype(int); rows = []
+    for i in s.sort_values(ascending=False).index:
+        comp, sdc, parts, ptsv, tw = comp_rows[i]
+        cr = [dict(k=p["k"], label=p["label"], tier=p["tier"], rating=round(100 * p["e"], 2), lo=round(100 * (p["e"] - 1.28 * p["sd"]), 2), hi=round(100 * (p["e"] + 1.28 * p["sd"]), 2),
+                   n=p["n"], n_now=p["nn"], pts=round(p["e"] * p["nn"], 1)) for p in parts]
+        r = dict(id=i, pos=pos, name=PL.loc[i, "display_name"], team=PL.loc[i, "team"], rating=round(100 * comp, 2), lo=round(100 * (comp - 1.28 * sdc), 2), hi=round(100 * (comp + 1.28 * sdc), 2),
+                 pct=int(round(pct[i])), rank=int(rk[i]), n=int(vol[i]), eff_n=int(round(tw)), pts=round(ptsv, 1), comps=cr,
+                 obs={k: (None if pd.isna(v) else round(float(v), 3)) for k, v in obs.loc[i].items()}, seasons=lines.get(i, []))
+        for sl in r["seasons"]: sl["team"] = r["team"]
+        rows.append(r)
+    return rows
+
+def cdict(label, eff, ne, lam, tier, n, nnow, sd0=None):
+    return dict(label=label, eff=eff, ne=ne, lam=lam, tier=tier, n=n, nnow=nnow, sd0=SIG if sd0 is None else sd0)
+
 # ---------- receivers (WR, TE) and running backs ----------
 R = P[(P.pass_attempt == 1) & P.receiver_player_id.notna() & (P.sack == 0) & P.epa.notna()].copy().reset_index(drop=True)
 R["grp"] = R.receiver_player_id.map(PL.grp); R = R[R.grp.isin(["WR", "TE", "RB"])].reset_index(drop=True)
@@ -51,33 +93,51 @@ ra = R.groupby("receiver_player_id").agg(tgt=("epa", "size"), rec=("complete_pas
 rl = season_lines(R, "receiver_player_id")
 recent = (ra["last"] >= NOW - 1).to_dict(); vol = ra.tgt.to_dict()
 obs = pd.DataFrame({"tgt": ra.tgt, "rec_pct": 100 * ra.rec, "ypt": ra.ypt, "epa_tgt": ra.epa})
-G["WR"] = emit(("WR", ["WR"], LAM_REC), rec_eff, rec_w, SIG, obs, rl, 60, vol, recent)
-G["TE"] = emit(("TE", ["TE"], LAM_REC), rec_eff, rec_w, SIG, obs, rl, 40, vol, recent)
 
-U = P[(P.rush_attempt == 1) & (P.qb_scramble == 0) & P.rusher_player_id.notna() & P.epa.notna()].copy().reset_index(drop=True)
-U["grp"] = U.rusher_player_id.map(PL.grp); U = U[U.grp == "RB"].reset_index(drop=True)
-LAM_RUSH = 5000
-rush_eff, rush_w = fit_single(U, "rusher_player_id", [("o", .35), ("df", .6)], LAM_RUSH, NOW)
-ua = U.groupby("rusher_player_id").agg(car=("epa", "size"), ypc=("rushing_yards", "mean"), epa=("epa", "mean"), last=("season", "max"))
+def now_counts(df, pid): return df[df.season == NOW].groupby(pid).size()
+TIER_REC = "Good evidence"; TIER_QBR = "Good evidence"; TIER_RBR = "Weak evidence"; TIER_WRR = "No persistent signal"
+# rushers by position group: RBs, QBs (designed runs), and WR/TE (end-arounds, jet sweeps)
+Uall = P[(P.rush_attempt == 1) & (P.qb_scramble == 0) & P.rusher_player_id.notna() & P.epa.notna()].copy().reset_index(drop=True)
+Uall["grp"] = Uall.rusher_player_id.map(PL.grp)
+def rush_comp(groups, lam, label, tier):
+    df = Uall[Uall.grp.isin(groups)].reset_index(drop=True)
+    e, w = fit_single(df, "rusher_player_id", [("o", .35), ("df", .6)], lam, NOW)
+    g = df.groupby("rusher_player_id").agg(car=("epa", "size"), ypc=("rushing_yards", "mean"), epa=("epa", "mean"), last=("season", "max"))
+    return cdict(label, e, w, lam, tier, g.car, now_counts(df, "rusher_player_id")), g, df
+rec_n_now = now_counts(R, "receiver_player_id")
+REC = cdict("Receiving", rec_eff, rec_w, LAM_REC, TIER_REC, ra.tgt, rec_n_now)
+wrr, wrg, wrdf = rush_comp(["WR", "TE"], 5000, "Rushing (end-arounds, sweeps)", TIER_WRR)
+obs_wt = obs.assign(car=wrg.car.reindex(obs.index).fillna(0))
+UW = season_lines(wrdf, "rusher_player_id")
+rl2 = {i: rl.get(i, []) for i in set(rl)}
+G["WR"] = emit2("WR", {"rec": REC, "rush": wrr}, obs_wt, rl2, 60, vol, recent, center=("rec", "rush"))
+G["TE"] = emit2("TE", {"rec": REC, "rush": wrr}, obs_wt, rl2, 40, vol, recent, center=("rec", "rush"))
+
+rbr, ua, U = rush_comp(["RB"], 5000, "Rushing", TIER_RBR)
 ids = sorted(set(ua.index) | set(ra.index[ra.index.map(PL.grp) == "RB"]))
-z = lambda s, i: float(s.get(i, 0.0)); zn = lambda s, i: float(s.get(i, 0))
-# touch-weighted blend of the receiving and rushing effects (rushing is shrunk almost to zero by the holdout test)
-eff = pd.Series({i: (z(rec_eff, i) * zn(rec_w, i) + z(rush_eff, i) * zn(rush_w, i)) / max(zn(rec_w, i) + zn(rush_w, i), 1e-9) for i in ids})
-ne = pd.Series({i: zn(rec_w, i) + zn(rush_w, i) for i in ids})
-touches = pd.Series({i: float(ua.car.get(i, 0) + (ra.tgt.get(i, 0))) for i in ids})
+touches = pd.Series({i: float(ua.car.get(i, 0) + ra.tgt.get(i, 0)) for i in ids})
 rec2 = {i: (ua["last"].get(i, 0) >= NOW - 1) or (ra["last"].get(i, 0) >= NOW - 1) for i in ids}
 obsb = pd.DataFrame({"car": [ua.car.get(i, 0) for i in ids], "ypc": [ua.ypc.get(i, np.nan) for i in ids], "tgt": [ra.tgt.get(i, 0) for i in ids],
                      "epa_touch": [((ua.epa.get(i, 0) * ua.car.get(i, 0)) + (ra.epa.get(i, 0) * ra.tgt.get(i, 0))) / max(ua.car.get(i, 0) + ra.tgt.get(i, 0), 1) for i in ids]}, index=ids)
-rbl = {}
-for i in ids:
-    a = {l["s"]: dict(l) for l in season_lines(U, "rusher_player_id").get(i, [])} if False else {}
-UL = season_lines(U, "rusher_player_id"); RL = season_lines(R[R.grp == "RB"], "receiver_player_id")
+UL = season_lines(U, "rusher_player_id"); RL = season_lines(R[R.grp == "RB"], "receiver_player_id"); rbl = {}
 for i in ids:
     m = {}
     for l in UL.get(i, []) + RL.get(i, []):
         x = m.setdefault(l["s"], dict(s=l["s"], n=0, tot=0.0)); x["n"] += l["n"]; x["tot"] += l["n"] * l["epa"]
     rbl[i] = [dict(s=x["s"], n=x["n"], epa=round(x["tot"] / x["n"], 3)) for _, x in sorted(m.items())]
-G["RB"] = emit(("RB", ["RB"], 0), eff, ne + 600, SIG, obsb, rbl, 100, touches, rec2)   # prior weight ~600 touches for the interval
+G["RB"] = emit2("RB", {"rec": dict(REC, label="Receiving"), "rush": rbr}, obsb, rbl, 100, touches, rec2, center=("rec", "rush"))
+
+# quarterbacks: passing (from qb_build) + designed rushing, same position-average zero point
+QBR = G["QB"]
+if QBR and "comps" in QBR[0]: raise SystemExit("players.json already has composite quarterbacks; run players/qb_build.py first")
+qpass_eff = pd.Series({r["id"]: r["rating"] for r in QBR}); qpass_ne = pd.Series({r["id"]: float(r["eff_n"]) for r in QBR}); qpass_n = pd.Series({r["id"]: r["dropbacks"] for r in QBR})
+qpass_now = pd.Series({r["id"]: next((x["n"] for x in r["seasons"] if x["s"] == NOW), 0) for r in QBR})
+qrush, qg, qdf = rush_comp(["QB"], 30, "Rushing (designed runs)", TIER_QBR)
+obs_q = pd.DataFrame({r["id"]: {"epa_db": r["raw_epa"], "cpoe": r["cpoe"], "sack_pct": r["sack_pct"]} for r in QBR}).T
+obs_q["car"] = qg.car.reindex(obs_q.index).fillna(0); obs_q["rush_epa"] = qg.epa.reindex(obs_q.index)
+qlines = {r["id"]: r["seasons"] for r in QBR}
+G["QB"] = emit2("QB", {"pass": cdict("Passing (dropbacks incl. scrambles)", qpass_eff, qpass_ne, 300, "Strongest evidence", qpass_n, qpass_now), "rush": qrush}, obs_q, qlines, 0,
+                qpass_n, {i: True for i in qpass_n.index}, center=("rush",))
 
 # ---------- linemen and defenders (participation: who was on the field) ----------
 D_ = P[P.epa.notna() & ((P.qb_dropback == 1) | ((P.rush_attempt == 1) & (P.qb_scramble == 0)))].copy()
@@ -115,13 +175,15 @@ for key, groups, side, lam, sign, minv in (("OT", ["OT"], "offense_players", 150
 # offensive line: fit tackles and interior together (they block the same plays)
 eff, ne, vol, f = onfield(["OT", "IOL"], "offense_players", 1500, 1, None)
 ob = obs_from(f, "ol"); ln = lines_from(f); last = f.groupby("id").season.max(); rc = (last >= NOWP - 1).to_dict()
+nn = f[f.season == NOWP].groupby("id").size()
 for pos in ("OT", "IOL"):
-    G[pos] = emit((pos, [pos], 1500), eff, ne, SIG, ob, ln, 500, vol.to_dict(), rc)
+    G[pos] = emit2(pos, {"on": cdict("On-field impact (pass and run blocking)", eff, ne, 1500, "Moderate evidence", vol, nn)}, ob, ln, 500, vol.to_dict(), rc)
 # defenders: one model for all five groups so credit is shared among the eleven on the field
 eff, ne, vol, f = onfield(["EDGE", "DT", "LB", "CB", "S"], "defense_players", 3000, -1, None)
 ob = obs_from(f, "def"); ln = lines_from(f); last = f.groupby("id").season.max(); rc = (last >= NOWP - 1).to_dict()
+nn = f[f.season == NOWP].groupby("id").size()
 for pos in ("EDGE", "DT", "LB", "CB", "S"):
-    G[pos] = emit((pos, [pos], 3000), eff, ne, SIG, ob, ln, 500, vol.to_dict(), rc)
+    G[pos] = emit2(pos, {"on": cdict("On-field impact (pass and run defense)", eff, ne, 3000, "Weak evidence", vol, nn)}, ob, ln, 500, vol.to_dict(), rc)
 
 # ---------- kickers and punters ----------
 def shrink(df, pid, val, Ks, years, minn):
@@ -143,24 +205,20 @@ def special(df, pid, val, Ks, minn, pos, minvol, obsfun):
     e = ((df[val] - mu) * w).groupby(df[pid]).sum() / (w.groupby(df[pid]).sum() + K); ne = w.groupby(df[pid]).sum()
     a = df.groupby(pid).agg(n=(val, "size"), last=("season", "max")); ob = obsfun(df.groupby(pid))
     ln = {k: [dict(s=int(r.season), n=int(r.n), epa=round(float(r.m), 3)) for _, r in v.sort_values("season").iterrows()] for k, v in df[df.season >= NOW - 3].groupby([pid, "season"])[val].agg(n="size", m="mean").reset_index().groupby(pid)}
-    G[pos] = emit((pos, [pos], K), e, ne, float(df[val].std()), ob, ln, minvol, a.n.to_dict(), (a["last"] >= NOW - 1).to_dict())
+    nn = df[df.season == NOW].groupby(pid).size()
+    G[pos] = emit2(pos, {"kick": cdict("Kicking" if pos == "K" else "Punting", e, ne, K, "", a.n, nn, sd0=float(df[val].std()))}, ob, ln, minvol, a.n.to_dict(), (a["last"] >= NOW - 1).to_dict())
 F = P[(P.play_type == "field_goal") & P.kicker_player_id.notna() & P.fg_prob.notna()].copy()
 F["v"] = ((F.field_goal_result == "made").astype(float) - F.fg_prob) * 3
 special(F, "kicker_player_id", "v", (80, 400, 1500), 10, "K", 30, lambda g: pd.DataFrame({"att": g.size(), "fg_pct": 100 * g.apply(lambda x: (x.field_goal_result == "made").mean()), "pts_oe": g.v.mean()}))
 U2 = P[(P.play_type == "punt") & P.punter_player_id.notna() & P.epa.notna()].copy(); U2["v"] = U2.epa
 special(U2, "punter_player_id", "v", (60, 200, 600), 20, "P", 60, lambda g: pd.DataFrame({"punts": g.size(), "avg_dist": g.kick_distance.mean(), "epa_punt": g.v.mean()}))
 
-# ---------- QB to the same scale and the group metadata ----------
-for r in G["QB"]:
-    if "obs" not in r:
-        r.update(rating=round(100 * r["rating"], 2), lo=round(100 * r["lo"], 2), hi=round(100 * r["hi"], 2), n=r["dropbacks"],
-                 obs={"epa_db": r.pop("raw_epa"), "cpoe": r.pop("cpoe"), "sack_pct": r.pop("sack_pct")}); r.pop("dropbacks", None)
-        for s in r["seasons"]: s.pop("gp", None) if False else None
+# ---------- group metadata ----------
 f2 = lambda v: "–" if v is None else f"{v:.2f}"
 META = {
- "QB": dict(label="Quarterbacks", vol="dropbacks", cols=[["epa_db", "EPA/db", 3], ["cpoe", "CPOE", 1], ["sack_pct", "Sack%", 1]], tier="Strongest evidence", note="Holdout: shrunk ratings cut next-season error about 22% vs league average; recency weighting a further 4%."),
- "WR": dict(label="Receivers", vol="targets", cols=[["tgt", "Tgt", 0], ["rec_pct", "Catch%", 1], ["ypt", "Y/Tgt", 1], ["epa_tgt", "EPA/tgt", 3]], tier="Good evidence", note="Holdout across 2020–2025: next-season receiver means predicted with correlation 0.37, 13% lower squared error than league average."),
- "TE": dict(label="Tight ends", vol="targets", cols=[["tgt", "Tgt", 0], ["rec_pct", "Catch%", 1], ["ypt", "Y/Tgt", 1], ["epa_tgt", "EPA/tgt", 3]], tier="Good evidence", note="Same receiver model as WR; blocking is not measured."),
+ "QB": dict(label="Quarterbacks", vol="dropbacks", cols=[["epa_db", "EPA/db", 3], ["cpoe", "CPOE", 1], ["sack_pct", "Sack%", 1], ["car", "Designed runs", 0], ["rush_epa", "Rush EPA/car", 3]], tier="Strongest evidence", note="Overall rating = passing (all dropbacks, including scrambles) plus designed runs. Passing: shrunk ratings cut next-season error about 22%, recency weighting a further 4%. Designed runs carried real signal too (correlation 0.54 across 53 quarterback seasons)."),
+ "WR": dict(label="Receivers", vol="targets", cols=[["tgt", "Tgt", 0], ["rec_pct", "Catch%", 1], ["ypt", "Y/Tgt", 1], ["epa_tgt", "EPA/tgt", 3], ["car", "Car", 0]], tier="Good evidence", note="Holdout across 2020–2025: next-season receiver means predicted with correlation 0.37, 13% lower squared error than league average."),
+ "TE": dict(label="Tight ends", vol="targets", cols=[["tgt", "Tgt", 0], ["rec_pct", "Catch%", 1], ["ypt", "Y/Tgt", 1], ["epa_tgt", "EPA/tgt", 3], ["car", "Car", 0]], tier="Good evidence", note="Same receiver model as WR; blocking is not measured."),
  "RB": dict(label="Running backs", vol="touches", cols=[["car", "Car", 0], ["ypc", "Y/Car", 1], ["tgt", "Tgt", 0], ["epa_touch", "EPA/touch", 3]], tier="Weak evidence", note="Rushing efficiency did not predict next season beyond team and opponent context (correlation 0.06), so the rating is driven by receiving. Fullbacks are included with running backs."),
  "OT": dict(label="Offensive tackles", vol="snaps", cols=[["snaps", "Snaps", 0], ["sack_pct", "Sack% on pass plays", 1], ["epa_play", "Team EPA/play", 3]], tier="Moderate evidence", note="On-field model (who was on the field with whom). Holdout correlation about 0.25, 4–5% lower squared error. Counting stats do not exist for blocking, and teammates can't be fully separated."),
  "IOL": dict(label="Interior line", vol="snaps", cols=[["snaps", "Snaps", 0], ["sack_pct", "Sack% on pass plays", 1], ["epa_play", "Team EPA/play", 3]], tier="Moderate evidence", note="Guards and centers, same on-field model as tackles."),

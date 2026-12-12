@@ -268,3 +268,7 @@ details.more .table-box { border: 0; background: transparent; }
   #pl-tb table, [id^="tp-"] table { font-size: 0.85rem; }
   #pl-tb th, [id^="tp-"] th { font-size: 0.7rem; letter-spacing: 0; }
 }
+
+@media (max-width: 640px) {
+  table.cmpct th, table.cmpct td { white-space: normal; padding-left: 6px; padding-right: 6px; line-height: 1.2; }
+}

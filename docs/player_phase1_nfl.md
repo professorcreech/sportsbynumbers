@@ -81,3 +81,11 @@ Same recipe everywhere: opponent- and team-adjusted ridge effects, older seasons
 | P | EPA per punt, shrunk | corr 0.27, 6% lower error at K=200 | Some evidence |
 
 Limits: participation covers 2016-2025 (2026 not yet published), so line and defense ratings run through 2025. Positions come from the roster file, so some edge rushers are listed as linebackers. Intervals for linemen and defenders are rough and probably too narrow because teammates cannot be fully separated. None of it is used in the game predictions yet; that test comes next, group by group.
+
+## Composite ratings (components -> overall)
+Each player's overall rating is the volume-weighted combination of role components, each rated per 100 plays against a position-average player (components are re-centered within the position) and shrunk separately:
+- QB: passing (all dropbacks incl. scrambles) + designed runs. Designed runs held out well (`players/rush_test.py`: corr 0.54, 32% lower error at lambda 30, 53 QB-seasons).
+- RB/FB: receiving (good evidence) + rushing (weak: corr 0.06, shrunk near zero).
+- WR/TE: receiving + rushing on end-arounds and sweeps (no persistent signal: corr -0.1 at every lambda, so it stays near zero).
+- Line and defense: one on-field component. K/P: one component.
+Also shown: points added to date this season (rate x plays), so volume counts as well as rate. Blocking by backs, tight ends and receivers is not measured; the data does not say who blocked whom. Components feed scouting views later (for example a receiver's rushing against a defense's edge numbers).
