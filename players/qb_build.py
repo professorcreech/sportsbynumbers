@@ -18,7 +18,7 @@ sig=P.epa.std()
 g=P.groupby("passer_player_id")
 T=pd.DataFrame({"name":g.passer_player_name.last(),"team":g.posteam.last(),"last":g.season.max(),"n":g.size(),"ne":g.w.sum(),
   "epa":g.epa.mean(),"cpoe":g.cpoe.mean(),"sack":g.sack.mean()})
-T["rating"]=q; T["sd"]=sig/np.sqrt(T.ne+LAM)   # approximate posterior sd of true talent
+T["rating"]=q; T["sd"]=sig/np.sqrt(T["ne"]+LAM)   # approximate posterior sd of true talent
 cur=T[(T["last"]>=2025)&(T.n>=300)].copy()     # active, 300+ dropbacks since 2016
 cur["pct"]=(cur.rating.rank(pct=True)*100).round(0)
 cur["rank"]=cur.rating.rank(ascending=False).astype(int)
