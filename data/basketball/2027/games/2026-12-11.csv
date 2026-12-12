@@ -1,0 +1,12 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401909803,2026-12-11,True,False,True,2306,2724,75,69,2026-12-12T01:30Z,36|39,36|33,Doug Shows|Marques Pettigrew|Doug Sirmons,0,
+401906856,2026-12-11,False,False,True,2509,2633,90,63,2026-12-12T01:00Z,39|51,30|33,Brian Dorsey|Mike Reed|Bart Lenox,14876,
+401927372,2026-12-11,False,False,True,339,2855,105,62,2026-12-11T17:00Z,47|58,31|31,John St. Clair|Chris Merlo|James Duke,8397,
+401926231,2026-12-11,False,False,True,2636,2172,73,81,2026-12-11T17:00Z,35|38,45|36,Vladimir Voyard-Tadal|John Johnson|K.B. Burdett Jr.,1749,
+401929375,2026-12-11,False,False,True,2453,2161,118,71,2026-12-12T00:00Z,50|68,35|36,John Dillon|Devyn Page|Hunter Beshears,1766,
+401926798,2026-12-11,False,False,True,2335,3077,118,47,2026-12-12T00:00Z,65|53,23|24,Nick Heater|Dan Powers|Kyle Ray,2848,
+401925928,2026-12-11,False,False,True,94,2569,82,76,2026-12-12T00:00Z,36|34|12,29|41|6,Amy Bonner|Jason Phillips,1872,
+401918963,2026-12-11,False,False,True,152,2430,80,49,2026-12-12T00:00Z,48|32,27|22,Tony Padilla|A.J. Desai|Trey Styons,5500,
+401912236,2026-12-11,False,False,True,171,349,88,82,2026-12-12T00:00Z,42|46,32|50,Mike Roberts|Matt Potter|Jailaan Kinsey,783,
+401911710,2026-12-11,False,True,True,2710,2634,56,70,2026-12-12T00:00Z,22|34,25|45,Gene Grimshaw|Greg Gerritsen|Wesley Harper,674,
+401927355,2026-12-11,False,False,True,2181,2428,85,67,2026-12-12T00:30Z,40|45,27|40,Tyler Kumpf|Chris Pacsi|Nate Dartmann,3108,
