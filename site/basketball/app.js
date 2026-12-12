@@ -8,7 +8,7 @@
   const sgn = (x, d = 1) => (x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
   const cls = (x) => (x > 0.05 ? "pos" : x < -0.05 ? "neg" : "");
   const pct = (p) => (p >= 0.995 ? ">99%" : p <= 0.005 ? "<1%" : Math.round(p * 100) + "%");
-  const VIEWS = ["rankings", "players", "lineups", "games", "matchup", "bracket", "value", "record", "method"];
+  const VIEWS = ["rankings", "players", "lineups", "games", "matchup", "bracket", "playoffs", "value", "record", "method"];
 
   let D = {};
   let LG = { nba: false, level: "Division I", short: "D-I", minutes: 40 };  // replaced by meta.league on load
@@ -22,6 +22,7 @@
     const res = await Promise.all(names.map((n) => fetch("data/" + n + ".json").then((r) => { if (!r.ok) throw new Error(n); return r.json(); })));
     names.forEach((n, i) => (D[n] = res[i]));
     D.bracket = await fetch("data/bracket.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    D.picture = await fetch("data/picture.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.value = await fetch("data/value.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.teams.forEach((t) => (teamById[t.id] = t));
     if (D.meta.league) LG = D.meta.league;
@@ -909,6 +910,75 @@
       rows.map((r) => "<tr><td class='l'>" + esc(r[0]) + "</td><td class='l'>" + esc(r[1]) + "</td><td class='l'>" + esc(r[2]) + "</td></tr>").join("") + "</tbody></table></div>";
   }
 
+  // NBA: seeds if the playoffs started today (with the play-in), odds for the rest of the season, and the bracket
+  function playoffs(main) {
+    const PIC = D.picture;
+    if (!LG.nba || !PIC) { main.innerHTML = '<div><h1>Playoff Picture</h1><p class="lede">' + (LG.nba ? "The playoff picture will appear after the next daily update." : "The NBA playoff picture lives on the NBA tab; this tournament has its own Bracket tab.") + "</p></div>"; return; }
+    const p100 = (v) => (v >= 0.995 ? "✓" : v < 0.001 ? "–" : (v * 100).toFixed(v < 0.1 ? 1 : 0));
+    let view = recall("sbn-pview") === "table" ? "table" : "bracket";
+    main.innerHTML = "<div><h1>Playoff Picture</h1><p class='lede'>The seeds if the playoffs started today (" + PIC.left + " regular-season games still to play), the bracket they would produce, and the chance each team ends up there, from " + PIC.sims.toLocaleString() + " simulations of the rest of the season. The top six in each conference are in; seeds 7 to 10 play in for the last two spots.</p>" +
+      '<div class="seg" id="p-v"><button type="button" data-v="bracket">If it started today</button><button type="button" data-v="table">Odds table</button></div><div id="pp"></div>' +
+      '<p class="note">Seeds are by record, ties broken by head-to-head, division winner, conference record, then point differential (standing in for the longer official list); the simulations use conference record and point differential. “Make” includes surviving the play-in. <b>Top 6</b> = a direct playoff spot; <b>Play-in</b> = finishing 7th through 10th. Series use the 2-2-1-1-1 home pattern and the ratings’ single-game chances; each simulation also draws every team’s true strength around its rating.</p></div>';
+    const cols = [
+      { key: "seed", label: "Team", left: true, cls: "name", asc: true, val: (t) => t.seed || 99,
+        html: (t) => '<span class="sd">' + (t.seed || "") + "</span>" + teamLink(t.id) + '<span class="sub" style="display:block">' + t.w + "-" + t.l + " · proj. " + t.proj_w.toFixed(0) + "-" + (82 - Math.round(t.proj_w)) + "</span>" },
+      { key: "playoff", label: "Make", html: (t) => (t.playoff >= 0.9995 ? "<b>x</b>" : t.playoff <= 0.0005 ? "<b>e</b>" : "<b>" + p100(t.playoff) + "</b>") },
+      { key: "direct", label: "Top 6", html: (t) => p100(t.direct) },
+      { key: "playin", label: "Play-in", html: (t) => p100(t.playin) },
+      { key: "finals", label: "Finals", html: (t) => p100(t.finals) },
+      { key: "title", label: "Title", html: (t) => "<b>" + p100(t.title) + "</b>" },
+    ];
+    const draw = () => {
+      store("sbn-pview", view);
+      document.querySelectorAll("#p-v button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
+      const el = $("#pp");
+      if (view === "bracket") { nbaBracket(el, PIC); return; }
+      el.innerHTML = ["East", "West"].map((c) => "<h2>" + c + 'ern Conference</h2><div id="pt-' + c + '"></div>').join("");
+      ["East", "West"].forEach((c) => table($("#pt-" + c), cols, PIC.conf[c].order.map((id, i) => Object.assign({ id, seed: i < 10 ? i + 1 : 0 }, PIC.teams[id])), "seed"));
+    };
+    document.querySelectorAll("#p-v button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; draw(); }));
+    draw();
+  }
+
+  function nbaBracket(el, PIC) {
+    const nm = (id) => (teamById[id] ? teamById[id].short : id);
+    const seedOf = {};
+    const single = (a, b) => { const p = predict(a, b, false); return p ? p.home_win : 0.5; };   // a hosts
+    const series = (hi, lo) => {                                    // higher seed's chance to win a best-of-seven (2-2-1-1-1)
+      const ph = single(hi, lo), pa = 1 - single(lo, hi), host = [1, 1, 0, 0, 1, 0, 1];
+      let dist = [1];
+      host.forEach((h) => { const p = h ? ph : pa, nx = new Array(dist.length + 1).fill(0); dist.forEach((q, k) => { nx[k] += q * (1 - p); nx[k + 1] += q * p; }); dist = nx; });
+      return dist.slice(4).reduce((x, y) => x + y, 0);
+    };
+    const gcard = (g, label) => '<div class="bgame"><div class="' + (g.w === g.a ? "w" : "l") + '"><span><span class="sd">' + (seedOf[g.a] || "") + "</span>" + esc(nm(g.a)) + '</span><span class="p">' + Math.round(g.p * 100) + '%</span></div><div class="' + (g.w === g.b ? "w" : "l") + '"><span><span class="sd">' + (seedOf[g.b] || "") + "</span>" + esc(nm(g.b)) + '</span><span class="p">' + Math.round((1 - g.p) * 100) + "%</span></div></div>";
+    const col = (title, cards) => '<div class="rd"><h3>' + title + '</h3><div class="col">' + cards.join("") + "</div></div>";
+    const ser = (a, b) => { const hi = seedOf[a] <= seedOf[b] ? a : b, lo = hi === a ? b : a, p = series(hi, lo); return { a: hi, b: lo, p, w: p >= 0.5 ? hi : lo }; };
+    const one = (a, b) => { const p = single(a, b); return { a, b, p, w: p >= 0.5 ? a : b }; };
+    const conf = (c) => {
+      const S = PIC.conf[c].order.slice(0, 10);
+      S.forEach((id, i) => (seedOf[id] = i + 1));
+      const g78 = one(S[6], S[7]), g910 = one(S[8], S[9]);
+      const loser = g78.w === S[6] ? S[7] : S[6];
+      const g8 = one(loser, g910.w);
+      const s7 = g78.w, s8 = g8.w;
+      seedOf[s7] = 7; seedOf[s8] = 8;
+      [S[6], S[7], S[8], S[9]].forEach((id) => { if (id !== s7 && id !== s8) seedOf[id] = ""; });
+      const r1 = [ser(S[0], s8), ser(S[3], S[4]), ser(S[1], s7), ser(S[2], S[5])];
+      const r2 = [ser(r1[0].w, r1[1].w), ser(r1[2].w, r1[3].w)];
+      const cf = ser(r2[0].w, r2[1].w);
+      return { pi: [g78, g910, g8], r1, r2, cf };
+    };
+    const E = conf("East"), W = conf("West");
+    const rec = (id) => { const t = PIC.teams[id]; return t.w / Math.max(1, t.w + t.l); };
+    const [h, l] = rec(E.cf.w) >= rec(W.cf.w) ? [E.cf.w, W.cf.w] : [W.cf.w, E.cf.w];
+    const pf = series(h, l), fin = { a: h, b: l, p: pf, w: pf >= 0.5 ? h : l };
+    seedOf[h] = seedOf[h] || ""; 
+    const half = (name, X) => "<h2>" + name + '</h2><div class="bracket stack">' + col("Play-in", [gcard(X.pi[0]), gcard(X.pi[1]), gcard(X.pi[2])]) + col("First round", X.r1.map((g) => gcard(g))) + col("Semifinals", X.r2.map((g) => gcard(g))) + col("Conference final", [gcard(X.cf)]) + "</div>";
+    el.innerHTML = half("East", E) + half("West", W) + '<h2>Finals</h2><div class="bracket stack">' + col("Finals", [gcard(fin)]) +
+      '<div class="rd"><h3>Champion</h3><div class="col"><div class="bgame"><div class="w"><span>' + esc(nm(fin.w)) + "</span></div></div></div></div></div>" +
+      '<p class="note">If the playoffs started today. Series cards show each team’s chance to win the series (single-game chance in the play-in); the favorite is advanced at every step, so later matchups are projections. The odds table has each team’s chance of reaching each round across all the ways the rest of the season can go.</p>';
+  }
+
   function record(main) { return window.SBN_record(main, teamById); }
 
   function route() {
@@ -922,7 +992,7 @@
     if (h.startsWith("team-")) team(main, h.slice(5));
     else if (h.startsWith("game-")) gamePage(main, h.slice(5));
     else if (h.startsWith("vs-")) { const [a, b, n] = h.slice(3).split("-"); matchupPage(main, a, b, n === "n", null); }
-    else ({ rankings, players, lineups, games, matchup, bracket, value, record, method })[view](main);
+    else ({ rankings, players, lineups, games, matchup, bracket, playoffs, value, record, method })[view](main);
     window.scrollTo(0, 0);
   }
 

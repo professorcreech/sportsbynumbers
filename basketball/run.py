@@ -280,10 +280,19 @@ def build(tm, games, box, stints, prior, schedule, label: str, out_dir=None, ros
         except Exception as e:  # a problem here should never block the ratings
             print(f"situations: skipped ({e})")
     value_out = player_value(p, t, season) if (config.IS_NBA and season and len(p)) else None
+    picture_out = None
+    if config.IS_NBA and season and len(schedule):
+        try:
+            from . import picture
+            end = f"{season}-04-20"            # regular season ends mid-April; later games are play-in and playoffs
+            res = [g for g in schedule if str(g.get("start") or g.get("date"))[:10] <= end]
+            picture_out = picture.build(model, tm, games[games.date <= end], pd.DataFrame(res))
+        except Exception as e:  # never block the ratings
+            print(f"playoff picture: skipped ({e})")
     schedule_out = {"fields": ["id", "start", "neutral", "home", "away", "home_name", "away_name",
                                "home_score", "away_score", "home_win", "poss", "b2b"], "games": full}
     for name, obj in (("meta", meta), ("teams", team_out), ("players", p_out), ("lineups", lu_out), ("games", up),
-                      ("schedule", schedule_out), ("teamstats", stats_out)) + ((("value", value_out),) if value_out else ()) + ((("situations", situations_out),) if situations_out else ()):
+                      ("schedule", schedule_out), ("teamstats", stats_out)) + ((("value", value_out),) if value_out else ()) + ((("situations", situations_out),) if situations_out else ()) + ((("picture", picture_out),) if picture_out else ()):
         (out_dir / f"{name}.json").write_text(json.dumps(_clean(obj), separators=(",", ":"), allow_nan=False))
     return {"model": model, "players": p, "teams": t}
 
