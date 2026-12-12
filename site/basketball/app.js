@@ -915,7 +915,7 @@
     const PIC = D.picture;
     if (!LG.nba || !PIC) { main.innerHTML = '<div><h1>Playoff Picture</h1><p class="lede">' + (LG.nba ? "The playoff picture will appear after the next daily update." : "The NBA playoff picture lives on the NBA tab; this tournament has its own Bracket tab.") + "</p></div>"; return; }
     const p100 = (v) => (v >= 0.995 ? "✓" : v < 0.001 ? "–" : (v * 100).toFixed(v < 0.1 ? 1 : 0));
-    let view = recall("sbn-pview") === "table" ? "table" : "bracket";
+    let view = "bracket";   // always open on the bracket
     main.innerHTML = "<div><h1>Playoff Picture</h1><p class='lede'>The seeds if the playoffs started today (" + PIC.left + " regular-season games still to play), the bracket they would produce, and the chance each team ends up there, from " + PIC.sims.toLocaleString() + " simulations of the rest of the season. The top six in each conference are in; seeds 7 to 10 play in for the last two spots.</p>" +
       '<div class="seg" id="p-v"><button type="button" data-v="bracket">If it started today</button><button type="button" data-v="table">Odds table</button></div><div id="pp"></div>' +
       '<p class="note">Seeds are by record, ties broken by head-to-head, division winner, conference record, then point differential (standing in for the longer official list); the simulations use conference record and point differential. “Make” includes surviving the play-in. <b>Top 6</b> = a direct playoff spot; <b>Play-in</b> = finishing 7th through 10th. Series use the 2-2-1-1-1 home pattern and the ratings’ single-game chances; each simulation also draws every team’s true strength around its rating.</p></div>';
@@ -929,7 +929,6 @@
       { key: "title", label: "Title", html: (t) => "<b>" + p100(t.title) + "</b>" },
     ];
     const draw = () => {
-      store("sbn-pview", view);
       document.querySelectorAll("#p-v button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
       const el = $("#pp");
       if (view === "bracket") { nbaBracket(el, PIC); return; }

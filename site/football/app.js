@@ -223,7 +223,7 @@
     if (!PIC) { main.innerHTML = '<div><h1>Playoff Picture</h1><p class="lede">The playoff picture will appear after the next daily update.</p></div>'; return; }
     const teamsById = PIC.teams, official = PIC.official;
     const p100 = (v) => (v >= 0.995 ? "✓" : v < 0.001 ? "–" : (v * 100).toFixed(v < 0.1 ? 1 : 0));
-    let view = recall("sbn-pview") === "table" ? "table" : "bracket";
+    let view = "bracket";   // always open on the bracket; the table is one tap away
     main.innerHTML = "<div><h1>" + (official ? "Playoff Bracket" : "Playoff Picture") + '</h1><p class="lede">' + (official
         ? "The regular season is over and the seeds are set. Each game shows the ratings’ win chance, higher seeds host, and the favorite is advanced through the bracket; real results lock in as they are played."
         : "The seeds if the playoffs started today (" + PIC.left + " regular-season games still to play), the bracket they would produce, and the chance each team ends up there, from " + PIC.sims.toLocaleString() + " simulations of the rest of the season.") + "</p>" +
@@ -240,7 +240,6 @@
       { key: "title", label: "Title", html: (t) => "<b>" + p100(t.title) + "</b>" },
     ];
     const draw = () => {
-      store("sbn-pview", view);
       document.querySelectorAll("#p-v button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
       const el = $("#pp");
       if (view === "bracket") { nflBracket(el, PIC); return; }
@@ -538,15 +537,15 @@
     const meas = gs.filter((g) => T[g].z != null).sort((a, b) => T[a].z - T[b].z);
     const weak = meas.filter((g) => T[g].z <= -0.4).slice(0, 2), strong = meas.slice().reverse().filter((g) => T[g].z >= 0.4).slice(0, 2);
     const nm = (g) => R.groups[g].toLowerCase() + " (" + ordinal(T[g].conf_rank) + " of " + T[g].conf_n + " in the " + esc(t.conf) + ")";
-    const leaving = gs.filter((g) => T[g].n >= 3 && T[g].seniors / T[g].n >= 0.3).sort((a, b) => T[b].seniors / T[b].n - T[a].seniors / T[a].n).slice(0, 2);
-    const rrows = gs.map((g) => { const x = T[g]; return "<tr><td class='l'>" + esc(R.groups[g]) + "</td><td>" + x.n + "</td><td>" + x.seniors + "</td><td>" + (x.wt || "–") + "</td><td class='l'>" +
+    const leaving = LG.nfl ? [] : gs.filter((g) => T[g].n >= 3 && T[g].seniors / T[g].n >= 0.3).sort((a, b) => T[b].seniors / T[b].n - T[a].seniors / T[a].n).slice(0, 2);
+    const rrows = gs.map((g) => { const x = T[g]; return "<tr><td class='l'>" + esc(R.groups[g]) + "</td><td>" + x.n + "</td>" + (LG.nfl ? "" : "<td>" + x.seniors + "</td>") + "<td>" + (x.wt || "–") + "</td><td class='l'>" +
       (x.metric != null ? esc(R.labels[g]) + ": <b>" + x.metric.toFixed(1) + "</b>" : "<span class='note'>no counting stats</span>") + "</td><td>" + (x.conf_rank ? x.conf_rank + " of " + x.conf_n : "–") + "</td><td class='" + cls(x.z) + "'>" + (x.z != null ? sgn(x.z, 1) + " sd" : "–") +
       "</td><td class='l'>" + (x.top || []).map((p) => esc(p.name) + " <span class='note'>" + esc(p.line) + "</span>").join("<br>") + "</td></tr>"; }).join("");
     box.insertAdjacentHTML("beforeend", "<h2>Position groups</h2><p class='lede'>" + (meas.length ? "Production by group against " + esc(t.conf) + " teams. " +
       (weak.length ? "Weakest: " + weak.map(nm).join(" and ") + ". " : "No clearly weak group. ") + (strong.length ? "Strongest: " + strong.map(nm).join(" and ") + ". " : "") : "") +
       (leaving.length ? "Most seniors (likely gone next year): " + leaving.map((g) => R.groups[g].toLowerCase() + " (" + T[g].seniors + " of " + T[g].n + ")").join(" and ") + "." : "") + "</p>" +
-      '<div class="table-box"><table class="findings"><thead><tr><th class="l">Group</th><th>Players</th><th>Seniors</th><th>Avg lbs</th><th class="l">Production measure</th><th>Conf. rank</th><th>vs. conf.</th><th class="l">Top producers</th></tr></thead><tbody>' + rrows + "</tbody></table></div>" +
-      "<p class='note'>Built from box scores, which count what players did but not how many snaps they played, so a group’s number reflects its best players’ output, not depth. Offensive linemen have no counting stats; their row shows size and experience only. The measures are not adjusted for opponents, and the defensive weightings (such as 3 for a sack) are judgment calls, not fitted to results, so treat the group ranks as a starting point for film study. Seniors include graduate students and ignore the transfer portal.</p>");
+      '<div class="table-box"><table class="findings"><thead><tr><th class="l">Group</th><th>Players</th>' + (LG.nfl ? '' : '<th>Seniors</th>') + '<th>Avg lbs</th><th class="l">Production measure</th><th>Conf. rank</th><th>vs. conf.</th><th class="l">Top producers</th></tr></thead><tbody>' + rrows + "</tbody></table></div>" +
+      "<p class='note'>Built from box scores, which count what players did but not how many snaps they played, so a group’s number reflects its best players’ output, not depth. Offensive linemen have no counting stats; their row shows size and experience only. The measures are not adjusted for opponents, and the defensive weightings (such as 3 for a sack) are judgment calls, not fitted to results, so treat the group ranks as a starting point for film study." + (LG.nfl ? "" : " Seniors include graduate students and ignore the transfer portal.") + "</p>");
   }
 
   /* ===================== Situations and strategy (football/situations.py) ===================== */
