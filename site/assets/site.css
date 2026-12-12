@@ -258,3 +258,8 @@ details.more .table-box { border: 0; background: transparent; }
 
 /* 12-team bracket: rounds stack on phones instead of scrolling sideways */
 @media (max-width: 760px) { .bracket.stack { grid-auto-flow: row; grid-auto-columns: auto; overflow-x: visible; } .bracket.stack .col { flex-direction: column; justify-content: flex-start; } }
+
+/* Players tables: tighter cells on phones so the table fits without sideways scrolling */
+@media (max-width: 640px) {
+  #pl-tb th, #pl-tb td, [id^="tp-"] th, [id^="tp-"] td { padding-left: 6px; padding-right: 6px; }
+}
