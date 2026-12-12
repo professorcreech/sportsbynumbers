@@ -1,0 +1,2 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401934111,2026-12-11,2026-12-12T02:00Z,15,2,True,False,False,147,2382,Montana St,Mercer,45,3,FCS Championship - Quarterfinals,Bozeman,MT,False,,,,,,,21617
