@@ -58,3 +58,11 @@ Same walk-forward test, with older plays down-weighted by season half-life (MSE;
 | 2.5 | 0.00840 | 0.00814 | 0.00810 |
 | 1.5 | 0.00825 | **0.00802** | 0.00805 |
 Chosen: half-life 1.5 seasons, lambda 300 (about 4% lower error than the unweighted model). The interval now uses effective (weighted) sample size, so it is wider for QBs whose evidence is old.
+
+## QB availability test (`players/qb_availability.py`)
+Does a QB's missed games (team games without 5+ dropbacks) predict next season's? 196 starter pairs (300+ dropbacks in both seasons), 2016-2025. Missed games include benching and injury; they cannot be separated here.
+- corr(missed this season, missed next) = 0.08; two-season average vs next = 0.03.
+- Next-season misses by prior misses: 0 -> 1.5, 1-2 -> 2.0, 3-5 -> 2.7, 6+ -> 1.6 (SE 0.25-0.46): no clean trend.
+- Rushes per game vs next misses: corr 0.06.
+- Walk-forward MSE: league average 6.43 beats every shrunk-own-history version (6.46-6.80).
+Conclusion: past missed games do not forecast future ones in this data. Show observed games missed as history only; no injury-risk badge or modeled availability. Caveat: survivor bias (only QBs who started again), and no injury-type or age data.
