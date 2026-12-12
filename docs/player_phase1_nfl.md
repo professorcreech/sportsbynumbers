@@ -89,3 +89,17 @@ Each player's overall rating is the volume-weighted combination of role componen
 - WR/TE: receiving + rushing on end-arounds and sweeps (no persistent signal: corr -0.1 at every lambda, so it stays near zero).
 - Line and defense: one on-field component. K/P: one component.
 Also shown: points added to date this season (rate x plays), so volume counts as well as rate. Blocking by backs, tight ends and receivers is not measured; the data does not say who blocked whom. Components feed scouting views later (for example a receiver's rushing against a defense's edge numbers).
+
+## Do player ratings improve game predictions? (`players/impact_test.py`)
+Setup: for test seasons 2024 and 2025 (483 games with logged team-model predictions and lineup data), player ratings were fit only on earlier seasons. Features are home-minus-away sums over who actually played (QB; WR/TE/RB receiving; OL; five defensive groups), in points per game, either as a level or as availability change (this game's lineup minus the team's trailing-8-game normal). The target is the team model's miss (actual margin minus its logged prediction); coefficients were fit on one test season and scored on the other (ridge), so there is no in-sample credit. Baseline RMSE is 13.18.
+
+| Feature set | Level | Availability change |
+|---|---|---|
+| QB | -0.9% | +1.9% |
+| Skill (WR/TE/RB) | +1.3% | -0.3% |
+| Offensive line | -2.9% | +0.3% |
+| Defense (5 groups) | -0.7% | +0.2% |
+| All combined | +0.8% | +1.1% |
+
+Every gain is inside the noise (paired-difference standard errors 0.5-3 on a mean squared error near 170, so only gains above about 3% are detectable with 483 games). A fixed half-weight on the summed availability change moved RMSE from 13.088 to 12.972, also not significant; full weight made it worse.
+Decision: none of the ratings is added to the game model. The team model already captures most of what lineups carry, and two seasons are too few to detect a small edge. Ratings stay as descriptive scouting information. Revisit when 2026 lineup data and more replay seasons are available. Caveat: lineups are actual snaps (known after the game), so this test is, if anything, optimistic for the player features.
