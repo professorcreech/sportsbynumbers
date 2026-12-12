@@ -48,3 +48,13 @@ Any shrunk career rating beats the league mean by about 22%. The opponent/teamma
 
 ## Pilot output (`players/qb_build.py` -> `data/nfl/qb_ratings.json`)
 67 active QBs (300+ dropbacks since 2016): adjusted rating in EPA/dropback vs an average QB, an approximate 80% interval, percentile and rank, plus observed raw EPA, CPOE and sack%. Top of the list on face validity: Purdy, Mahomes, L. Jackson, Burrow, Allen. Known limits: career-pooled (no aging or recency weighting yet), the interval is approximate, and rating does not separate the QB from receivers and line beyond the team-season effect.
+
+## QB pilot step 3: recency weighting (`players/qb_recency.py`)
+Same walk-forward test, with older plays down-weighted by season half-life (MSE; lower is better):
+| Half-life | lambda 150 | 300 | 600 |
+|---|---|---|---|
+| none | 0.00878 | 0.00849 | 0.00838 |
+| 4 seasons | 0.00852 | 0.00825 | 0.00818 |
+| 2.5 | 0.00840 | 0.00814 | 0.00810 |
+| 1.5 | 0.00825 | **0.00802** | 0.00805 |
+Chosen: half-life 1.5 seasons, lambda 300 (about 4% lower error than the unweighted model). The interval now uses effective (weighted) sample size, so it is wider for QBs whose evidence is old.
