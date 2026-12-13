@@ -632,17 +632,16 @@
       '<div class="seg" id="pl-pos">' + poss.map((k) => '<button type="button" data-v="' + k + '">' + esc(metaOf(k).label) + "</button>").join("") + "</div>" +
       '<div class="controls"><div class="field"><label for="pl-q">Search</label><input type="search" id="pl-q" placeholder="Player name"></div>' +
       '<div class="field"><label for="pl-t">Team</label><select id="pl-t"><option value="">All teams</option>' + teamOptions("") + "</select></div>" +
-      (LG.nfl ? "" : '<div class="field"><label for="pl-c">Class</label><select id="pl-c"><option value="">All classes</option>' + ["FR", "SO", "JR", "SR"].map((c) => '<option value="' + c + '">' + CLS[c] + "</option>").join("") + "</select></div>") + "</div><div id='pl-tb'></div><div id='pl-nt'></div>";
+      "</div><div id='pl-tb'></div><div id='pl-nt'></div>";
     const draw = () => {
       store("sbn-ppos", pos); $("#pl-ps").value = pos;
       document.querySelectorAll("#pl-pos button").forEach((b) => b.classList.toggle("on", b.dataset.v === pos));
       const q = $("#pl-q").value.trim().toLowerCase(), t = $("#pl-t").value, tm = t && teamById[t];
-      const cl = $("#pl-c") ? $("#pl-c").value : "";
-      const rows = P.groups[pos].filter((p) => (!q || p.name.toLowerCase().includes(q)) && (!tm || p.team === tm.abbr) && (!cl || p.cls === cl));
+      const rows = P.groups[pos].filter((p) => (!q || p.name.toLowerCase().includes(q)) && (!tm || p.team === tm.abbr));
       table($("#pl-tb"), playerCols(pos, true), rows, "rank");
       $("#pl-nt").innerHTML = playerNote(pos);
     };
-    $("#pl-q").addEventListener("input", draw); $("#pl-t").addEventListener("change", draw); if ($("#pl-c")) $("#pl-c").addEventListener("change", draw);
+    $("#pl-q").addEventListener("input", draw); $("#pl-t").addEventListener("change", draw);
     document.querySelectorAll("#pl-pos button").forEach((b) => b.addEventListener("click", () => { pos = b.dataset.v; draw(); }));
     $("#pl-ps").addEventListener("change", () => { pos = $("#pl-ps").value; draw(); });
     draw();
