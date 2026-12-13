@@ -1,2 +1,9 @@
 game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
 401910090,2026-12-12,False,False,True,29,15,136,103,2026-12-12T22:00Z,28|39|31|38,21|22|37|23,Curtis Blair|Aaron Smith|John Conley,14907,
+401910091,2026-12-12,False,False,True,27,30,90,96,2026-12-13T00:00Z,33|25|17|15,19|24|29|24,James Williams|Kevin Scott|Pat O'Connell,17336,
+401910092,2026-12-12,False,False,True,20,19,100,118,2026-12-13T00:30Z,25|27|30|18,37|31|30|20,Ed Malloy|Andy Nagy|Matt Kallio,21086,
+401910093,2026-12-12,False,False,True,5,9,106,116,2026-12-13T01:00Z,31|26|24|25,23|28|32|33,Jason Goldenberg|Tony Brothers|Brent Haskill,19432,
+401910094,2026-12-12,False,False,True,14,18,104,98,2026-12-13T01:30Z,27|27|29|21,17|27|24|30,Tyler Ford|J.B. DeRosa|Brandon Adair,19933,
+401910095,2026-12-12,False,False,True,21,16,119,131,2026-12-13T02:00Z,20|28|37|34,43|28|32|28,Eric Lewis|J.T. Orr|Tre Maddox,17071,
+401910096,2026-12-12,False,False,True,26,7,123,137,2026-12-13T02:30Z,33|32|26|32,38|32|36|31,Sean Corbin|Ben Taylor|Mousa Dagher,17867,
+401910097,2026-12-12,False,False,True,22,1,114,121,2026-12-13T03:00Z,39|22|23|30,24|38|38|21,Mitchell Ervin|Ray Acosta|Scott Twardoski,19461,
