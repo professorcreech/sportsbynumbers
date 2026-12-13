@@ -99,3 +99,5 @@ game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts
 401920301,2026-12-12,False,False,True,2463,155,82,72,2026-12-13T03:00Z,41|41,30|42,Shawn Lehigh|Chris Hudson|Toby Doolittle,462,
 401911462,2026-12-12,False,False,True,2440,2534,79,64,2026-12-13T03:00Z,37|42,34|30,Amy Bonner|John Floyd|Sutton Simon,7611,
 401909498,2026-12-12,False,False,True,156,2250,73,69,2026-12-13T03:00Z,34|39,32|37,John Gaffney|Nathan Farrell|Chance Moore,16733,
+401929007,2026-12-12,False,False,True,62,2545,81,55,2026-12-13T04:59Z,37|44,20|35,Kevin Raher|Alex Landis|Anthony Burns,4295,
+401917570,2026-12-12,True,False,True,93,2541,83,65,2026-12-13T04:59Z,47|36,35|30,Peter Larson|Justin Albrecht|Jacob Hirz,0,
