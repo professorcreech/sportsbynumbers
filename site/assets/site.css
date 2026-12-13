@@ -272,3 +272,11 @@ details.more .table-box { border: 0; background: transparent; }
 @media (max-width: 640px) {
   table.cmpct th, table.cmpct td { white-space: normal; padding-left: 6px; padding-right: 6px; line-height: 1.2; }
 }
+
+/* right-edge fade on sideways-scrolling tables */
+.hintwrap { position: relative; }
+.hintwrap.scroll-r::after { content: ""; position: absolute; top: 1px; right: 1px; bottom: 1px; width: 28px; pointer-events: none; border-radius: 0 8px 8px 0; background: linear-gradient(to right, transparent, var(--panel)); }
+/* players: position dropdown on phones, buttons on wider screens */
+.posel { display: none; }
+@media (max-width: 640px) { .posel { display: block; margin-bottom: 8px; } #pl-pos { display: none; } }
+@media (max-width: 640px) { .bar i { width: 36px; } .bar { gap: 5px; } }

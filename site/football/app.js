@@ -49,6 +49,15 @@
     return '<span class="bar"><span class="' + cls(x) + '">' + sgn(x) + '</span><i><b style="' + style + '"></b></i></span>';
   }
 
+  // Fade on the right edge of a table that scrolls sideways, until the reader reaches the end.
+  function edgeHint(box) {
+    if (!box) return;
+    const wrap = box.parentElement;
+    const upd = () => wrap.classList.toggle("scroll-r", box.scrollWidth - box.clientWidth - box.scrollLeft > 4);
+    wrap.classList.add("hintwrap");
+    box.addEventListener("scroll", upd, { passive: true }); upd();
+  }
+
   function table(el, cols, rows, sortKey) {
     let key = sortKey, asc = !!(cols.find((c) => c.key === sortKey) || {}).asc, shown = 150;
     function draw() {
@@ -72,6 +81,7 @@
       }));
       const more = el.querySelector("[data-more]");
       if (more) more.addEventListener("click", () => { shown += 150; draw(); });
+      edgeHint(el.querySelector(".table-box"));
     }
     draw();
   }
@@ -89,26 +99,31 @@
     main.innerHTML = '<div><h1>Team Ratings</h1><p class="lede">Expected margin, in points, against an average ' + LG.level + ' team on a neutral field. Offense is points scored and defense points allowed against average opposition.</p></div>' +
       '<div class="controls"><div class="field"><label for="r-q">Search</label><input type="search" id="r-q" placeholder="Team name"></div>' +
       (LG.nfl ? "" : '<div class="field"><label for="r-v">Division</label><select id="r-v">' + options(["FBS", "FCS"], recall("sbnf-div") || "FBS", "All Division I") + "</select></div>") +
-      '<div class="field"><label for="r-c">Conference</label><select id="r-c">' + options(confs, "", "All conferences") + "</select></div></div><div id='r-t'></div>";
+      '<div class="field"><label for="r-c">Conference</label><select id="r-c">' + options(confs, "", "All conferences") + "</select></div>" +
+      '<div class="field"><label>Columns</label><div class="seg" id="r-lvl"><button type="button" data-v="basic">Basic</button><button type="button" data-v="adv">Advanced</button></div></div></div><div id="r-t"></div>';
+    let lvl = recall("sbn-lvl") || (window.innerWidth < 640 ? "basic" : "adv");
     const max = Math.max(...D.teams.map((t) => Math.abs(t.net)), 1);
     const cols = [
       { key: "rank", label: "Rk", asc: true },
       { key: "name", label: "Team", left: true, cls: "name", html: (t) => teamLink(t.id, true), val: (t) => t.short, asc: true },
       { key: "rec", label: "W-L", html: (t) => t.w + "-" + t.l, val: (t) => t.w - t.l },
       { key: "net", label: "Net", html: (t) => netBar(t.net, max) },
-      { key: "net_se", label: "±", asc: true, html: (t) => f1(t.net_se) },
+      { key: "net_se", label: "±", adv: true, asc: true, html: (t) => f1(t.net_se) },
       { key: "o", label: "Off", html: (t) => f1(t.o) + '<span class="rk">' + t.o_rank + "</span>" },
       { key: "d", label: "Def", asc: true, html: (t) => f1(t.d) + '<span class="rk">' + t.d_rank + "</span>" },
-      { key: "ppd_o", label: "Pts/drive", html: (t) => f2(t.ppd_o) },
-      { key: "ppd_d", label: "Allowed", asc: true, html: (t) => f2(t.ppd_d) },
-      { key: "pre", label: "Pre", html: (t) => (t.pre == null ? "–" : '<span class="' + cls(t.pre) + '">' + sgn(t.pre) + "</span>") },
+      { key: "ppd_o", label: "Pts/drive", adv: true, html: (t) => f2(t.ppd_o) },
+      { key: "ppd_d", label: "Allowed", adv: true, asc: true, html: (t) => f2(t.ppd_d) },
+      { key: "pre", label: "Pre", adv: true, html: (t) => (t.pre == null ? "–" : '<span class="' + cls(t.pre) + '">' + sgn(t.pre) + "</span>") },
     ];
     const draw = () => {
       const q = $("#r-q").value.trim().toLowerCase(), v = $("#r-v") ? $("#r-v").value : "", c = $("#r-c").value;
       if ($("#r-v")) store("sbnf-div", v);
-      table($("#r-t"), cols, D.teams.filter((t) => (!v || t.div === v) && (!c || t.conf === c) && (!q || (t.name + " " + t.abbr).toLowerCase().includes(q))), "net");
+      store("sbn-lvl", lvl);
+      document.querySelectorAll("#r-lvl button").forEach((b) => b.classList.toggle("on", b.dataset.v === lvl));
+      table($("#r-t"), cols.filter((c) => lvl === "adv" || !c.adv), D.teams.filter((t) => (!v || t.div === v) && (!c || t.conf === c) && (!q || (t.name + " " + t.abbr).toLowerCase().includes(q))), "net");
     };
     ["#r-q", "#r-v", "#r-c"].forEach((s) => $(s) && $(s).addEventListener("input", draw));
+    document.querySelectorAll("#r-lvl button").forEach((b) => b.addEventListener("click", () => { lvl = b.dataset.v; draw(); }));
     draw();
   }
 
@@ -594,12 +609,13 @@
     const poss = ORDER.filter((k) => P.groups[k] && P.groups[k].length);
     let pos = poss.includes(recall("sbn-ppos")) ? recall("sbn-ppos") : "QB";
     main.innerHTML = '<div><h1>Players</h1><p class="lede">Position-by-position ratings with their uncertainty, for players on current rosters. Each position carries a label for how well its rating held up when tested on later seasons.</p></div>' +
+      '<div class="field posel"><label for="pl-ps">Position</label><select id="pl-ps">' + poss.map((k) => '<option value="' + k + '">' + esc(metaOf(k).label) + "</option>").join("") + "</select></div>" +
       '<div class="seg" id="pl-pos">' + poss.map((k) => '<button type="button" data-v="' + k + '">' + esc(metaOf(k).label) + "</button>").join("") + "</div>" +
       '<div class="controls"><div class="field"><label for="pl-q">Search</label><input type="search" id="pl-q" placeholder="Player name"></div>' +
       '<div class="field"><label for="pl-t">Team</label><select id="pl-t"><option value="">All teams</option>' + teamOptions("") + "</select></div>" +
       (LG.nfl ? "" : '<div class="field"><label for="pl-c">Class</label><select id="pl-c"><option value="">All classes</option>' + ["FR", "SO", "JR", "SR"].map((c) => '<option value="' + c + '">' + CLS[c] + "</option>").join("") + "</select></div>") + "</div><div id='pl-tb'></div><div id='pl-nt'></div>";
     const draw = () => {
-      store("sbn-ppos", pos);
+      store("sbn-ppos", pos); $("#pl-ps").value = pos;
       document.querySelectorAll("#pl-pos button").forEach((b) => b.classList.toggle("on", b.dataset.v === pos));
       const q = $("#pl-q").value.trim().toLowerCase(), t = $("#pl-t").value, tm = t && teamById[t];
       const cl = $("#pl-c") ? $("#pl-c").value : "";
@@ -609,6 +625,7 @@
     };
     $("#pl-q").addEventListener("input", draw); $("#pl-t").addEventListener("change", draw); if ($("#pl-c")) $("#pl-c").addEventListener("change", draw);
     document.querySelectorAll("#pl-pos button").forEach((b) => b.addEventListener("click", () => { pos = b.dataset.v; draw(); }));
+    $("#pl-ps").addEventListener("change", () => { pos = $("#pl-ps").value; draw(); });
     draw();
   }
 
@@ -840,12 +857,16 @@
   function record(main) { return window.SBN_record(main, teamById); }
 
   function route() {
-    const h = location.hash.slice(1) || "rankings";
+    let h = location.hash.slice(1) || "rankings";
+    if (!LG.nfl && (h === "players" || h === "draft" || h.startsWith("player-"))) h = "rankings";
+    if (LG.nfl && h === "draft") h = "rankings";
     const view = h.startsWith("team-") ? "rankings" : h.startsWith("player-") ? "players" : (h.startsWith("game-") || h.startsWith("vs-")) ? "games" : VIEWS.includes(h) ? h : "rankings";
     document.querySelectorAll(".tabs a").forEach((a) => {
       if (a.getAttribute("href") === "#" + view) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    const act = document.querySelector('.tabs a[aria-current="page"]');
+    if (act && act.scrollIntoView) act.scrollIntoView({ inline: "center", block: "nearest" });
     if (h.startsWith("team-")) teamPage($("#main"), h.slice(5));
     else if (h.startsWith("player-")) playerPage($("#main"), h.slice(7));
     else if (h.startsWith("game-")) gamePage($("#main"), h.slice(5));

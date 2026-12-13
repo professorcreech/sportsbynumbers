@@ -988,6 +988,8 @@
       if (a.getAttribute("href") === "#" + view) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    const act = document.querySelector('.tabs a[aria-current="page"]');
+    if (act && act.scrollIntoView) act.scrollIntoView({ inline: "center", block: "nearest" });
     if (h.startsWith("team-")) team(main, h.slice(5));
     else if (h.startsWith("game-")) gamePage(main, h.slice(5));
     else if (h.startsWith("vs-")) { const [a, b, n] = h.slice(3).split("-"); matchupPage(main, a, b, n === "n", null); }
