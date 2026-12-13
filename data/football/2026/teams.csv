@@ -3,10 +3,10 @@ team_id,conf,name,abbr,short,div,color
 2226,American,Florida Atlantic Owls,FAU,FAU,FBS,003366
 235,American,Memphis Tigers,MEM,Memphis,FBS,004991
 249,American,North Texas Mean Green,UNT,North Texas,FBS,068f33
+349,American,Army Black Knights,ARMY,Army,FBS,000000
 151,American,East Carolina Pirates,ECU,East Carolina,FBS,582c83
 202,American,Tulsa Golden Hurricane,TLSA,Tulsa,FBS,003595
 58,American,South Florida Bulls,USF,South Florida,FBS,006747
-349,American,Army Black Knights,ARMY,Army,FBS,000000
 2655,American,Tulane Green Wave,TULN,Tulane,FBS,006747
 5,American,UAB Blazers,UAB,UAB,FBS,1a5632
 2426,American,Navy Midshipmen,NAVY,Navy,FBS,00225b
@@ -251,8 +251,8 @@ team_id,conf,name,abbr,short,div,color
 2065,swac,Bethune-Cookman Wildcats,BCU,Bethune,FCS,7b1831
 50,swac,Florida A&M Rattlers,FAMU,Florida A&M,FCS,F89728
 2400,swac,Mississippi Valley State Delta Devils,MVSU,Miss Valley St,FCS,005328
-2029,swac,Arkansas-Pine Bluff Golden Lions,UAPB,AR-Pine Bluff,FCS,e0aa0f
 2504,swac,Prairie View A&M Panthers,PV,Prairie View,FCS,582c83
+2029,swac,Arkansas-Pine Bluff Golden Lions,UAPB,AR-Pine Bluff,FCS,e0aa0f
 2582,swac,Southern Jaguars,SOU,Southern,FCS,004B97
 2016,swac,Alcorn State Braves,ALCN,Alcorn St,FCS,4b0058
 2755,swac,Grambling Tigers,GRAM,Grambling,FCS,ee8601
