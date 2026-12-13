@@ -4,8 +4,8 @@ Past cohorts: data/draft/cohorts/c<season>.json (built by CUT=<season> players.c
 import sys, re, json, glob, datetime, numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression, Ridge
 nv, cur_path, out = sys.argv[1:4]
-GROUPS = ["QB", "RB", "WR", "TE", "DL", "LB", "DB", "P"]
-DPOS = {"QB": "QB", "RB": "RB", "FB": "RB", "WR": "WR", "TE": "TE", "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL", "EDGE": "DL", "OLB": "LB", "LB": "LB", "ILB": "LB", "CB": "DB", "S": "DB", "FS": "DB", "SS": "DB", "DB": "DB", "P": "P"}
+GROUPS = ["QB", "RB", "WR", "TE", "DL", "LB", "DB", "K", "P"]
+DPOS = {"QB": "QB", "RB": "RB", "FB": "RB", "WR": "WR", "TE": "TE", "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL", "EDGE": "DL", "OLB": "LB", "LB": "LB", "ILB": "LB", "CB": "DB", "S": "DB", "FS": "DB", "SS": "DB", "DB": "DB", "K": "K", "P": "P"}
 def norm(n): return re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", "", re.sub(r"[^a-z ]", "", str(n).lower().replace(".", "").replace("'", ""))).split().__str__() if False else " ".join(re.sub(r"\b(jr|sr|ii|iii|iv)\b", "", re.sub(r"[^a-z ]", " ", str(n).lower())).split())
 TM = pd.read_csv(sorted(glob.glob("data/football/20*/teams.csv"))[-1]).drop_duplicates("abbr").set_index("abbr")
 P4 = {"SEC", "Big Ten", "Big 12", "ACC", "Pac-12"}
@@ -67,10 +67,16 @@ CUR["slot"] = CUR.proj + (1 - CUR.p_draft) * 150
 try: dec = pd.read_csv("data/draft/declared.csv", dtype=str)
 except Exception: dec = pd.DataFrame(columns=["player_id", "status"])
 st = dec.set_index("player_id").status.str.lower().to_dict()
+try: ESP = set(pd.read_csv("data/draft/espn_prospects.csv", dtype=str).player_id)
+except Exception: ESP = set()
+today = datetime.date.today(); dyear = today.year + (1 if today.month >= 6 else 0)
+ESPN_TRUSTED = today >= datetime.date(dyear, 1, 16) and len(ESP) >= 200   # after the early-entry deadline a published list means declared
 def status(r):
     s = st.get(str(r.id))
-    if r.cls == "SR": return "returning" if s == "returning" else "senior"
-    return "declared" if s == "declared" else "returning" if s == "returning" else "undeclared"
+    if s == "returning": return "returning"
+    if r.cls == "SR": return "senior"
+    if s == "declared" or (ESPN_TRUSTED and str(r.id) in ESP): return "declared"
+    return "undeclared"
 CUR["status"] = CUR.apply(status, axis=1); CUR = CUR[CUR.status != "returning"]
 CUR = CUR[(CUR.p_draft >= 0.15)].sort_values("slot").reset_index(drop=True)
 def rng(x): return [int(max(1, round(x * np.exp(-resid)))), int(min(262, round(x * np.exp(resid))))]
@@ -83,4 +89,16 @@ for i, r in CUR.iterrows():
 meta = dict(updated=datetime.date.today().isoformat(), draft_year=int(datetime.date.today().year + (1 if datetime.date.today().month >= 6 else 0)), n=len(rows),
             declared=int(sum(1 for r in rows if r["status"] == "declared")), seniors=int(sum(1 for r in rows if r["status"] == "senior")), undeclared=int(sum(1 for r in rows if r["status"] == "undeclared")),
             eval=dict(classes=[int(x) for x in R.cohort], auc=round(float(R.auc.mean()), 3), rank_corr=round(float(R.rho.mean()), 3), mean_abs_pick_error=round(float(R.mae.mean()), 1), pick_sd_log=round(resid, 3), trained_on=int(len(T))))
-json.dump(dict(meta=meta, board=rows), open(out, "w"), separators=(",", ":"), allow_nan=False); print(meta)
+# offensive line: no individual line data exists, so this is a watch list ranked by the school's line (run and pass protection, adjusted) and physical size, not a rating of the player
+J = json.load(open(cur_path)); OLU = J.get("ol_units", {}); OLW = pd.DataFrame(J.get("ol_watch", []))
+ol_rows = []
+if len(OLW):
+    dp = draft[draft.position.isin(["T", "G", "C", "OL", "OT", "OG"])].dropna(subset=["ht", "wt"]); mh, sh, mw, sw = dp.ht.mean(), dp.ht.std(), dp.wt.mean(), dp.wt.std()
+    OLW["hz"] = ((pd.to_numeric(OLW.ht, errors="coerce") - mh) / sh).fillna(-1).clip(-3, 3); OLW["wz"] = ((pd.to_numeric(OLW.wt, errors="coerce") - mw) / sw).fillna(-1).clip(-3, 3)
+    OLW["unit"] = OLW.team.map(lambda t: OLU.get(t, {}).get("score", 0.0)); OLW["urank"] = OLW.team.map(lambda t: OLU.get(t, {}).get("rank", 0))
+    OLW["score"] = 0.35 * OLW.hz + 0.35 * OLW.wz + 0.30 * OLW.unit
+    OLW["status"] = OLW.apply(status, axis=1); OLW = OLW[OLW.status != "returning"].sort_values("score", ascending=False).head(150).reset_index(drop=True)
+    for i, r in OLW.iterrows():
+        ol_rows.append(dict(rank=i + 1, id=str(r.id), name=r["name"], pos="OL", team=r.team, cls=r.cls, ht=None if pd.isna(r.ht) else float(r.ht), wt=None if pd.isna(r.wt) else float(r.wt), status=r.status,
+                            unit_rank=int(r.urank), score=round(float(r.score), 2), espn=str(r.id) in ESP))
+json.dump(dict(meta=meta, board=rows, ol=ol_rows), open(out, "w"), separators=(",", ":"), allow_nan=False); print(meta)

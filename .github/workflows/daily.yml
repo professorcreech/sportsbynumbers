@@ -171,6 +171,7 @@ jobs:
           python -m players.fetch_cfb /tmp/cfbpbp
           PYTHONPATH=. python -m players.cfb_build /tmp/cfbpbp data/football site/football/data/players.json
           mkdir -p /tmp/nflverse && curl -sL -o /tmp/nflverse/draft_picks.csv https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv
+          PYTHONPATH=. python -m players.draft_declared || true
           PYTHONPATH=. python -m players.draft_board /tmp/nflverse site/football/data/players.json site/nfl/data/draft.json
 
       - name: Game-time weather (past games)

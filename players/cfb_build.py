@@ -6,7 +6,7 @@ d, repo, out = sys.argv[1:4]
 COLS = ["game_id","season","season_type","pos_team_id","def_pos_team_id","EPA","rush","pass","sack","completion","scrimmage_play","passer_player_id","rusher_player_id","receiver_player_id",
         "passer_player_position","rusher_player_position","receiver_player_position","yds_rushed","yds_receiving","sack_player_id","sack_player_id2","qb_hurry_player_id","qb_hurry_player_id2",
         "interception_player_id","pass_breakup_player_id","tackle_for_loss_1_player_id","tackle_for_loss_2_player_id","sack_player_position","interception_player_position",
-        "pass_breakup_player_position","qb_hurry_player_position","tackle_for_loss_1_player_position","punt","punter_player_id","passer_player_name","rusher_player_name","receiver_player_name","sack_player_name","qb_hurry_player_name","tackle_for_loss_1_player_name","interception_player_name","pass_breakup_player_name","punter_player_name"]
+        "pass_breakup_player_position","qb_hurry_player_position","tackle_for_loss_1_player_position","punt","punter_player_id","passer_player_name","rusher_player_name","receiver_player_name","sack_player_name","qb_hurry_player_name","tackle_for_loss_1_player_name","interception_player_name","pass_breakup_player_name","punter_player_name","fg_kicker_player_id","fg_made","fg_make_prob","fg_kicker_player_position","yds_fg","fg_kicker_player_name"]
 fr = []
 for f in sorted(glob.glob(f"{d}/espn_20*.parquet")):
     x = pd.read_parquet(f); x = x[[c for c in COLS if c in x.columns]]; fr.append(x[x.season_type == "regular"])
@@ -17,17 +17,17 @@ for c in ("pos_team_id", "def_pos_team_id"): P[c] = P[c].astype(int).astype(str)
 P["o"] = P.pos_team_id + "_" + P.season.astype(str); P["df"] = P.def_pos_team_id + "_" + P.season.astype(str)
 for c in P.columns:
     if c.endswith("_player_id") or c.endswith("_player_id2"): P[c] = pd.to_numeric(P[c], errors="coerce").astype("Int64").astype("string")
-IDC = ["passer_player_id", "rusher_player_id", "receiver_player_id", "sack_player_id", "qb_hurry_player_id", "tackle_for_loss_1_player_id", "interception_player_id", "pass_breakup_player_id", "punter_player_id"]
-POSC = {"passer_player_id": "passer_player_position", "rusher_player_id": "rusher_player_position", "receiver_player_id": "receiver_player_position", "sack_player_id": "sack_player_position",
+IDC = ["fg_kicker_player_id", "passer_player_id", "rusher_player_id", "receiver_player_id", "sack_player_id", "qb_hurry_player_id", "tackle_for_loss_1_player_id", "interception_player_id", "pass_breakup_player_id", "punter_player_id"]
+POSC = {"fg_kicker_player_id": "fg_kicker_player_position", "passer_player_id": "passer_player_position", "rusher_player_id": "rusher_player_position", "receiver_player_id": "receiver_player_position", "sack_player_id": "sack_player_position",
         "qb_hurry_player_id": "qb_hurry_player_position", "tackle_for_loss_1_player_id": "tackle_for_loss_1_player_position", "interception_player_id": "interception_player_position", "pass_breakup_player_id": "pass_breakup_player_position"}
-NAMEC = {"passer_player_id": "passer_player_name", "rusher_player_id": "rusher_player_name", "receiver_player_id": "receiver_player_name", "sack_player_id": "sack_player_name", "qb_hurry_player_id": "qb_hurry_player_name",
+NAMEC = {"fg_kicker_player_id": "fg_kicker_player_name", "passer_player_id": "passer_player_name", "rusher_player_id": "rusher_player_name", "receiver_player_id": "receiver_player_name", "sack_player_id": "sack_player_name", "qb_hurry_player_id": "qb_hurry_player_name",
          "tackle_for_loss_1_player_id": "tackle_for_loss_1_player_name", "interception_player_id": "interception_player_name", "pass_breakup_player_id": "pass_breakup_player_name", "punter_player_id": "punter_player_name"}
 pr = []
 for ic in IDC:
     cols_ = [ic, "season", "pos_team_id", "def_pos_team_id"] + [c for c in (POSC.get(ic), NAMEC.get(ic)) if c and c in P.columns]
     x = P[P[ic].notna()][cols_].copy(); x["pid"] = pd.to_numeric(x[ic], errors="coerce").astype("Int64").astype("string")
     x["pos"] = x[POSC[ic]] if ic in POSC else "P"; x["nm"] = x[NAMEC[ic]] if NAMEC.get(ic) in x.columns else None
-    x["tm"] = x.pos_team_id if ic in ("passer_player_id", "rusher_player_id", "receiver_player_id", "punter_player_id") else x.def_pos_team_id
+    x["tm"] = x.pos_team_id if ic in ("passer_player_id", "rusher_player_id", "receiver_player_id", "punter_player_id", "fg_kicker_player_id") else x.def_pos_team_id
     pr.append(x[["pid", "season", "pos", "nm", "tm"]])
 PR = pd.concat(pr, ignore_index=True).dropna(subset=["pid"]); LASTALL = PR.groupby("pid").season.max()
 if CUT: P = P[P.season <= CUT].reset_index(drop=True); PR = PR[PR.season <= CUT]; NOW = CUT
@@ -42,7 +42,7 @@ if CUT:   # a past cohort: players whose final college season was CUT, described
                        "team_id": fin.groupby("pid").tm.agg(lambda s: str(int(float(s.mode().iloc[0])))), "class": None, "height": np.nan, "weight": np.nan})
     RS = RS[RS.index.isin(fin.pid)].dropna(subset=["name"])
 else:     # roster positions can be missing or coarse: fill from the play-by-play
-    pp = PR.dropna(subset=["pos"]).groupby("pid").pos.agg(lambda s: s.mode().iloc[0]); RS["pos"] = RS.pos.where(RS.pos.map(GRP0).notna(), RS.index.map(pp))
+    pp = PR.dropna(subset=["pos"]).groupby("pid").pos.agg(lambda s: s.mode().iloc[0]); RS["pos"] = RS.pos.where(RS.pos.notna(), RS.index.map(pp))
 print("plays", len(P), "through", NOW, "roster", len(RS), flush=True)
 GRP = {"QB": "QB", "RB": "RB", "FB": "RB", "HB": "RB", "WR": "WR", "TE": "TE", "DL": "DL", "DE": "DL", "DT": "DL", "NT": "DL", "EDGE": "DL", "LB": "LB", "ILB": "LB", "OLB": "LB", "MLB": "LB",
        "DB": "DB", "CB": "DB", "S": "DB", "FS": "DB", "SS": "DB", "P": "P", "PK": "K"}
@@ -158,6 +158,45 @@ PU = P[(P.punt == True) & P.punter_player_id.notna()].copy()
 if len(PU):
     pe, pw = fit(PU, "punter_player_id", [("o", .35)], 200); pn, pnn, pl = vols(PU, "punter_player_id"); pob = PU.groupby(PU.punter_player_id.astype(str)).agg(punts=("EPA", "size"), epa_punt=("EPA", "mean"))
     G["P"] = emit("P", {"kick": comp("Punting", pe, pw, 200, "", pn, pnn)}, pob, 20, pn, {}, pl)
+
+# kickers: points over what an average kicker makes from the same spot (the feed's own make probability), shrunk hard
+KK = P[P.fg_kicker_player_id.notna() & P.fg_make_prob.notna()].copy() if "fg_make_prob" in P.columns else P.iloc[0:0]
+if len(KK):
+    KK["v"] = (KK.fg_made.astype(float) - KK.fg_make_prob) * 3; KK["pid"] = KK.fg_kicker_player_id.astype(str); KK["w"] = 0.5 ** ((NOW - KK.season) / HL)
+    kg = KK.groupby("pid"); ke = kg.apply(lambda g: (g.v * g.w).sum() / (g.w.sum() + 300)); kne = kg.w.sum(); kn = kg.size(); knn = KK[KK.season == NOW].groupby("pid").size()
+    kob = kg.agg(att=("v", "size"), fg_pct=("fg_made", "mean"), pts_oe=("v", "mean")); kob["fg_pct"] *= 100
+    SIGK = float(KK.v.std())
+    G["K"] = emit("K", {"kick": dict(label="Kicking", e=ke, ne=kne, lam=300, tier="No persistent skill expected", n=kn, nn=knn)}, kob, 15, kn, {}, kg.season.max())
+# offensive line: no individual line data exists in college play-by-play, so rate the unit each player belongs to
+OLU = {}
+if not CUT:
+    try:
+        def team_effect(df, y_col, ctx_pid, lam=300):
+            pm, names = onehot(df[ctx_pid].astype(str).values)
+            om, onames = onehot(df.o.values, 0.12)      # lightly penalised so offense-wide effects can show up
+            dm, dnames = onehot(df.df.values, .6)
+            import scipy.sparse as sp_; from sklearn.linear_model import Ridge as R_
+            w = 0.5 ** ((NOW - df.season.values) / HL); X_ = sp_.hstack([pm, om, dm]).tocsr(); yy = df[y_col].values; mu = np.average(yy, weights=w)
+            coef = R_(alpha=lam, fit_intercept=False, solver="sparse_cg", tol=1e-5, max_iter=400).fit(X_, yy - mu, sample_weight=w).coef_
+            return pd.Series(coef[len(names):len(names) + len(onames)], index=onames)
+        RU["y"] = RU.EPA; DB2 = DB.copy(); DB2["y"] = DB2["sack"].astype(float)
+        te = team_effect(RU, "y", "rusher_player_id"); ts = team_effect(DB2, "y", "passer_player_id")
+        rows_ = []
+        for tid in set(k.split("_")[0] for k in te.index):
+            r_ = sum((0.5 if yr == NOW - 1 else 1.0) * te.get(f"{tid}_{yr}", 0) for yr in (NOW, NOW - 1)) / 1.5
+            s_ = sum((0.5 if yr == NOW - 1 else 1.0) * ts.get(f"{tid}_{yr}", 0) for yr in (NOW, NOW - 1)) / 1.5
+            rows_.append((tid, r_, s_))
+        U_ = pd.DataFrame(rows_, columns=["tid", "rush", "sack"]).set_index("tid")
+        U_["rush_z"] = (U_.rush - U_.rush.mean()) / U_.rush.std(); U_["prot_z"] = -(U_.sack - U_.sack.mean()) / U_.sack.std(); U_["score"] = (U_.rush_z + U_.prot_z) / 2
+        U_["rank"] = U_.score.rank(ascending=False).astype(int)
+        for tid, r in U_.iterrows():
+            if tid in teams.index: OLU[teams.loc[tid].abbr] = dict(rush_z=round(float(r.rush_z), 2), prot_z=round(float(r.prot_z), 2), score=round(float(r.score), 2), rank=int(r["rank"]))
+        olr = RS[RS.pos.map(GRP0).isna() & RS.pos.isin(["OL", "OT", "G", "C"]) & RS["class"].isin(["JR", "SR"])]
+        G["OL_watch"] = [dict(id=i, name=r["name"], team=teams.loc[str(r.team_id)].abbr if str(r.team_id) in teams.index else "", cls=r["class"], ht=None if pd.isna(r.height) else float(r.height), wt=None if pd.isna(r.weight) else float(r.weight), pos=r.pos)
+                         for i, r in olr.iterrows()]
+        print("OL units", len(OLU), "OL candidates", len(G["OL_watch"]), flush=True)
+    except Exception as e: print("OL unit step failed:", e)
+
 META = {
  "QB": dict(label="Quarterbacks", vol="dropbacks", cols=[["epa_db", "EPA/db", 3], ["cmp", "Cmp%", 1], ["car", "Runs", 0], ["rush_epa", "Rush EPA", 3]], tier="Good evidence", note="Passing on every dropback plus rushing (scrambles are included; the feed does not separate them), adjusted for opponent and offense. Holdout: passing predicted next-season play with correlation 0.30 and 11% lower error than average; quarterbacks change teams and roles often, so college ratings are less stable than the NFL's."),
  "RB": dict(label="Running backs", vol="touches", cols=[["car", "Car", 0], ["ypc", "Y/Car", 1], ["tgt", "Tgt", 0], ["epa_touch", "EPA/touch", 3]], tier="Some evidence", note="Holdout across 2020-2026: rushing and receiving effects both carried some signal (rushing correlation 0.19). Offensive-line and scheme effects are only partly separable."),
@@ -166,7 +205,9 @@ META = {
  "DL": dict(label="Defensive line", vol="events", cols=[["events", "Events", 0], ["sacks", "Sacks", 0]], tier="Weak evidence", note="Playmaking events only (sacks, hurries, tackles for loss, pass breakups, interceptions), valued by the plays they ended. College play-by-play has no snap data, so effort and assignments are not measured."),
  "LB": dict(label="Linebackers", vol="events", cols=[["events", "Events", 0], ["sacks", "Sacks", 0]], tier="Weak evidence", note="Playmaking events only; see the defensive line note."),
  "DB": dict(label="Defensive backs", vol="events", cols=[["events", "Events", 0], ["pbu", "PBU", 0]], tier="Weak evidence", note="Playmaking events only; coverage that prevents a target is invisible here."),
+ "K": dict(label="Kickers", vol="attempts", cols=[["att", "FGA", 0], ["fg_pct", "FG%", 1], ["pts_oe", "Pts/att vs exp.", 2]], tier="No persistent skill expected", note="Points per field-goal attempt above what an average kicker makes from the same spot (the data feed's own make probability), shrunk hard. In NFL tests kicker results did not carry over between seasons, so differences are mostly luck."),
  "P": dict(label="Punters", vol="punts", cols=[["punts", "Punts", 0], ["epa_punt", "EPA/punt", 3]], tier="Some evidence", note="Expected points per punt, shrunk toward average."),
 }
-J = dict(updated=datetime.date.today().isoformat(), through=NOW, unit="EPA per 100 plays", groups=G, meta=META, level="college")
+OLW = G.pop("OL_watch", [])
+J = dict(updated=datetime.date.today().isoformat(), through=NOW, unit="EPA per 100 plays", groups=G, meta=META, level="college", ol_units=OLU, ol_watch=OLW)
 json.dump(J, open(out, "w"), separators=(",", ":"), allow_nan=False); print({k: len(v) for k, v in G.items()})
