@@ -112,3 +112,7 @@ College ratings (`players/cfb_build.py`, ESPN play-by-play from the sportsdatave
 Each player shows class (FR/SO/JR/SR). College ratings are less stable than the NFL's because players change teams and roles.
 
 Draft board (`players/draft_board.py`): trained on nine draft classes (2018-2026; each class's final-season ratings from data through that season only). Leave-one-class-out: AUC 0.83 for being drafted; among drafted players, pick-order rank correlation 0.25, typical miss about 64 picks (production plus position, size and school level; no combine data, medicals or team needs). Seniors are on the board by default; juniors show as "not declared" until `data/draft/declared.csv` marks them, which moves them to the confirmed list. Offensive linemen and kickers are not rated and are not on the board.
+
+## Decision: college player ratings and draft board dropped
+
+Public college data has no snap-level or blocking information, so offensive linemen cannot be rated and defenders only through splash plays. The site will not show individual college ratings for a subset of positions, so the college Players tab, the NFL Draft tab and their daily steps were removed. The code remains in `players/` (cfb_build.py, draft_board.py, draft_declared.py) and `data/draft/` should snap-level data ever become available. NFL player ratings are unchanged.
