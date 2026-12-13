@@ -657,6 +657,8 @@
     main.innerHTML = '<div><p class="note" style="margin:0"><a href="#players">← Players</a></p><h1>' + esc(p.name) + '</h1><p class="lede">' + esc(m.label.replace(/s$/, "")) + (p.cls ? " · " + esc(CLS[p.cls] || p.cls) + " (" + esc(p.cls) + ")" : "") + (p.ht ? " · " + Math.floor(p.ht / 12) + "-" + Math.round(p.ht % 12) + ", " + Math.round(p.wt) + " lb" : "") + " · " + (t ? '<a href="#team-' + esc(t.id) + '">' + esc(t.name) + "</a>" : esc(p.team)) + "</p></div>" +
       '<dl class="kv"><div><dt>Rating</dt><dd class="' + cls(p.rating) + '">' + r1(p.rating) + '</dd></div><div><dt>Rank</dt><dd>' + p.rank + '<span class="rk">of ' + n + "</span></dd></div><div><dt>Percentile</dt><dd>" + p.pct + "</dd></div>" + kv("80% range", r1(p.lo) + " to " + r1(p.hi)) + "</dl>" +
       "<p class='lede'>Overall rating in expected points added per 100 plays above an average " + esc(m.label.toLowerCase().replace(/s$/, "")) + " (" + esc(m.tier || "") + "). " + (p.eff_n < 400 ? "The sample is limited, so the range is wide." : "") + "</p>" +
+      "<h2>Rating profile</h2><p class='pbnote'>Percentile among current " + esc(m.label.toLowerCase()) + ". 50 is average. Components with little evidence are pulled toward 50.</p><div class='controls'><div class='field'><label for='pf-cmp'>Compare with</label><select id='pf-cmp'><option value=''>No one</option>" +
+        P.groups[p.pos].filter((x) => x.id !== p.id).slice(0, 120).map((x) => "<option value='" + esc(x.id) + "'>" + esc(x.name) + " (" + esc(x.team || "") + ")</option>").join("") + "</select></div></div><div id='pf-bars'></div><p class='lede' id='pf-sum'></p>" +
       "<h2>What makes up the rating</h2><div class='table-box'><table class='cmpct'><thead><tr><th class='l'>Component</th><th>Rate</th><th>Plays</th><th>Pts</th></tr></thead><tbody>" +
       p.comps.map((c) => "<tr><td class='l'>" + esc(c.label) + "<span class='sub' style='display:block'>" + esc(c.tier || "") + "</span></td><td class='" + cls(c.rating) + "'><b>" + r1(c.rating) + "</b><span class='rk' style='display:block;margin:0'>" + r1(c.lo) + " to " + r1(c.hi) + "</span></td><td>" + Number(c.n).toLocaleString() + "<span class='rk' style='display:block;margin:0'>" + c.n_now + " this yr</span></td><td class='" + cls(c.pts) + "'>" + r1(c.pts) + "</td></tr>").join("") + "</tbody></table></div>" +
       "<p class='note'>Each component is rated per 100 plays of that kind against an average player at the position, shrunk toward average when the evidence is thin; the overall rating weights them by how often the player does each. A component with a ‘no persistent signal’ label stays near zero on purpose.</p>" +
@@ -665,6 +667,22 @@
       '<div class="table-box"><table><thead><tr><th class="l">Season</th><th class="l">Team</th><th>' + (qb ? "Games" : esc(m.vol)) + "</th>" + (qb ? "<th>Dropbacks</th>" : "") + "<th>EPA/play</th></tr></thead><tbody>" +
       p.seasons.slice().reverse().map((s) => "<tr><td class='l'>" + s.s + "</td><td class='l'>" + pTeam(s.team) + "</td><td>" + (qb ? s.gp + "/" + s.tg : s.n) + "</td>" + (qb ? "<td>" + s.n + "</td>" : "") + "<td>" + dec(s.epa, 3) + "</td></tr>").join("") + "</tbody></table></div>" +
       "<p class='note'>" + (qb ? "Games counts games with at least 5 dropbacks out of the team’s games, regular season only; it includes benchings as well as injuries, and past games missed did not predict future games missed in our tests. " : "EPA/play is the raw result of plays involving this player" + (["OT", "IOL", "EDGE", "DT", "LB", "CB", "S"].includes(p.pos) ? " while he was on the field, so it includes his teammates’ and the opponent’s effects" : "") + ". ") + "</p>" + playerNote(p.pos);
+    const grp = P.groups[p.pos];
+    const prow = (q) => {
+      const rows = [{ label: "Overall", note: "composite rating", a: p.pct, b: q ? q.pct : null }];
+      p.comps.forEach((c) => {
+        const pool = grp.map((x) => (x.comps.find((y) => y.label === c.label) || {}).rating);
+        const qc = q && q.comps.find((y) => y.label === c.label);
+        rows.push({ label: c.label, note: c.tier || "", a: window.SBN_pctile(pool, c.rating), b: qc ? window.SBN_pctile(pool, qc.rating) : null });
+      });
+      return rows;
+    };
+    const drawBars = () => {
+      const q = $("#pf-cmp").value ? grp.find((x) => x.id === $("#pf-cmp").value) : null;
+      $("#pf-bars").innerHTML = window.SBN_bars(prow(q), q ? [p.name, q.name] : null);
+      $("#pf-sum").textContent = p.comps.length > 1 ? window.SBN_strengths(prow(null).slice(1)) : "";
+    };
+    $("#pf-cmp").addEventListener("change", drawBars); drawBars();
   }
 
 

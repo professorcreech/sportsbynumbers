@@ -8,7 +8,7 @@
   const sgn = (x, d = 1) => (x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
   const cls = (x) => (x > 0.05 ? "pos" : x < -0.05 ? "neg" : "");
   const pct = (p) => (p >= 0.995 ? ">99%" : p <= 0.005 ? "<1%" : Math.round(p * 100) + "%");
-  const VIEWS = ["rankings", "players", "lineups", "games", "matchup", "bracket", "playoffs", "value", "record", "method"];
+  const VIEWS = ["home", "rankings", "players", "lineups", "games", "matchup", "bracket", "playoffs", "value", "record", "method"];
 
   let D = {};
   let LG = { nba: false, level: "Division I", short: "D-I", minutes: 40 };  // replaced by meta.league on load
@@ -90,6 +90,68 @@
 
   /* ---------------- views ---------------- */
 
+  function home(main) {
+    const now = Date.now();
+    const up = D.games.filter((g) => teamById[g.home] && teamById[g.away]).slice().sort((a, b) => new Date(a.start) - new Date(b.start));
+    const next = up.filter((g) => !g.start || new Date(g.start) >= now - 3 * 3600e3).slice(0, 6);
+    const top = D.teams.slice().sort((a, b) => a.rank - b.rank).slice(0, 10);
+    const minP = LG.nba ? 400 : 250;
+    const tp = D.players.filter((p) => p.poss >= minP && teamById[p.team]).sort((a, b) => b.total - a.total).slice(0, 10);
+    main.innerHTML = '<div><h1>' + esc(LG.short) + ' at a glance</h1><p class="lede">Team ratings, projected scores and win chances for the ' + esc(D.meta.season) + ' season, refit every morning. Ratings are expected margin in points per game against an average ' + esc(LG.level) + ' team.</p></div>' +
+      "<h2>Next games</h2>" + (next.length ? '<div class="grid">' + next.map(gameCard).join("") + "</div>" : '<p class="lede">No games on the schedule right now.</p>') +
+      '<p><a class="more-link" href="#games">All upcoming games →</a></p>' +
+      '<div class="cols2"><div><h2>Top 10 teams</h2><div class="table-box"><table><tbody>' +
+      top.map((t) => "<tr><td>" + t.rank + '</td><td class="l name">' + teamLink(t.id, true) + "</td><td>" + t.w + "-" + t.l + '</td><td class="' + cls(t.net) + '">' + sgn(t.net) + "</td></tr>").join("") +
+      '</tbody></table></div><p><a class="more-link" href="#rankings">Full ratings →</a></p></div>' +
+      '<div id="hm-side"><h2>Top 10 players by impact</h2><div class="table-box"><table><tbody>' +
+      tp.map((p, i) => "<tr><td>" + (i + 1) + '</td><td class="l name"><a href="#player-' + esc(p.id) + '" style="color:inherit;text-decoration:none">' + esc(p.name) + '</a><span class="sub">' + teamLink(p.team) + '</span></td><td class="' + cls(p.total) + '">' + sgn(p.total, 1) + "</td></tr>").join("") +
+      '</tbody></table></div><p><a class="more-link" href="#players">All players →</a></p>' +
+      '<h2>Track record</h2><div id="hm-rec"><p class="lede">Loading…</p></div></div></div>';
+    fetch("data/record.json").then((r) => (r.ok ? r.json() : null)).then((R) => {
+      const el = $("#hm-rec"); if (!el) return;
+      el.innerHTML = R && R.n ? '<p class="lede">Of ' + R.n + " graded predictions, the model picked the winner " + R.hit + " times (" + Math.round((100 * R.hit) / R.n) + '%). <a class="more-link" href="#record">How it has done →</a></p>' : '<p class="lede">Graded predictions appear after the first saved games are played.</p>';
+    }).catch(() => { const el = $("#hm-rec"); if (el) el.innerHTML = ""; });
+  }
+
+  // skills shown on a player profile; each is a percentile among players with enough possessions
+  const SKILLS = [
+    ["Overall impact", (p) => p.total, "points per 100 possessions"],
+    ["Offense", (p) => p.off, "impact"],
+    ["Defense", (p) => p.def, "impact"],
+    ["Scoring", (p) => p.ppg, "points per game"],
+    ["Shooting efficiency", (p) => p.ts, "true shooting %"],
+    ["Playmaking", (p) => p.r40 && p.r40.ast, "assists per 40"],
+    ["Ball security", (p) => (p.r40 && p.r40.tov != null ? -p.r40.tov : null), "fewer turnovers per 40"],
+    ["Rebounding", (p) => (p.r40 ? p.r40.oreb + p.r40.dreb : null), "rebounds per 40"],
+    ["Steals", (p) => p.r40 && p.r40.stl, "per 40"],
+    ["Blocks", (p) => p.r40 && p.r40.blk, "per 40"],
+    ["Three-point volume", (p) => p.r40 && p.r40.tpm, "threes made per 40"],
+    ["Getting to the line", (p) => p.r40 && p.r40.fta, "free throws attempted per 40"],
+  ];
+  function playerPage(main, id) {
+    const all = D.players, p = all.find((x) => x.id === id);
+    if (!p) { main.innerHTML = '<p class="lede">That player isn’t in the current ratings. <a href="#players">Back to players</a></p>'; return; }
+    const minP = LG.nba ? 300 : 200, pool = all.filter((x) => x.poss >= minP);
+    const rows = (q) => SKILLS.map((k) => ({ label: k[0], note: k[2], a: window.SBN_pctile(pool.map(k[1]), k[1](p)), b: q ? window.SBN_pctile(pool.map(k[1]), k[1](q)) : null }));
+    const byTot = pool.slice().sort((a, b) => b.total - a.total), rank = byTot.findIndex((x) => x.id === p.id) + 1;
+    const t = teamById[p.team] || {};
+    const kv = (a, b) => "<div><dt>" + a + "</dt><dd style='font-size:1.05rem'>" + b + "</dd></div>";
+    main.innerHTML = '<div><p class="note" style="margin:0"><a href="#players">← Players</a></p><h1>' + esc(p.name) + '</h1><p class="lede">' + (p.pos ? posLabel(p) + " · " : "") + (p.ht ? esc(p.ht) + " · " : "") + (t.name ? '<a href="#team-' + esc(t.id) + '">' + esc(t.name) + "</a>" : "") + "</p></div>" +
+      '<dl class="kv"><div><dt>Impact</dt><dd class="' + cls(p.total) + '">' + sgn(p.total, 1) + "</dd></div>" + kv("Rank", rank ? rank + '<span class="rk">of ' + pool.length + "</span>" : "–") +
+      kv("Offense", sgn(p.off, 1)) + kv("Defense", sgn(p.def, 1)) + kv("Games", p.gp) + kv("Minutes", f1(p.mpg) + "/g") + "</dl>" +
+      '<p class="lede" id="pf-sum"></p><h2>Skill profile</h2><p class="pbnote">Percentile among ' + pool.length + ' ' + esc(LG.level) + ' players with at least ' + minP + ' possessions. 50 is average; 90 means better than nine in ten.</p>' +
+      '<div class="controls"><div class="field"><label for="pf-cmp">Compare with</label><select id="pf-cmp"><option value="">No one</option>' +
+      byTot.filter((x) => x.id !== p.id).slice(0, 150).map((x) => '<option value="' + esc(x.id) + '">' + esc(x.name) + " (" + esc((teamById[x.team] || {}).short || "") + ")</option>").join("") + "</select></div></div><div id='pf-bars'></div>" +
+      "<h2>Observed</h2><div class='table-box'><table class='cmpct'><thead><tr><th>PPG</th><th>TS%</th><th>Poss</th><th>3P%</th><th>Prior</th></tr></thead><tbody><tr><td>" + f1(p.ppg) + "</td><td>" + (p.ts == null ? "–" : (p.ts * 100).toFixed(1)) + "</td><td>" + p.poss + "</td><td>" + (p.tp_pct == null ? "–" : (p.tp_pct * 100).toFixed(1)) + "</td><td>" + sgn(p.prior, 2) + "</td></tr></tbody></table></div>" +
+      "<p class='note'>Impact is modeled: estimated points per 100 possessions a player adds over an average player, from who was on the floor when points were scored, starting from last season’s rating (or a box-score estimate for newcomers). The skill bars are observed rates compared with other players. " + (p.pos_inferred ? "Position is inferred from height. " : "") + "</p>";
+    const draw = () => {
+      const q = $("#pf-cmp").value ? all.find((x) => x.id === $("#pf-cmp").value) : null, r = rows(q);
+      $("#pf-bars").innerHTML = window.SBN_bars(r, q ? [p.name, q.name] : null);
+      $("#pf-sum").textContent = window.SBN_strengths(rows(null).filter((x, i) => i > 2));
+    };
+    $("#pf-cmp").addEventListener("change", draw); draw();
+  }
+
   function rankings(main) {
     main.innerHTML = '<div><h1>Team Ratings</h1><p class="lede">Points per 100 possessions against an average opponent on a neutral floor. Net is offense minus defense; ± shows one standard error.</p></div>' +
       '<div class="controls"><div class="field"><label for="r-q">Search</label><input type="search" id="r-q" placeholder="Team name"></div>' +
@@ -131,7 +193,7 @@
 
   function playerCols(showTeam) {
     const c = [
-      { key: "name", label: "Player", left: true, cls: "name", html: (p) => esc(p.name) + '<span class="sub">' + posLabel(p) + "</span>", asc: true },
+      { key: "name", label: "Player", left: true, cls: "name", html: (p) => '<a href="#player-' + esc(p.id) + '" style="color:inherit;text-decoration:none">' + esc(p.name) + "</a>" + '<span class="sub">' + posLabel(p) + "</span>", asc: true },
       { key: "ht", label: "Ht", html: (p) => esc(p.ht || "–"), val: (p) => htInches(p.ht) },
     ];
     if (showTeam) c.push({ key: "team", label: "Team", left: true, cls: "name", html: (p) => teamLink(p.team), val: (p) => (teamById[p.team] || {}).short, asc: true });
@@ -981,9 +1043,9 @@
   function record(main) { return window.SBN_record(main, teamById); }
 
   function route() {
-    const h = location.hash.slice(1) || "rankings";
+    const h = location.hash.slice(1) || "home";
     const main = $("#main");
-    const view = h.startsWith("team-") ? "rankings" : (h.startsWith("game-") || h.startsWith("vs-")) ? "games" : (VIEWS.includes(h) ? h : "rankings");
+    const view = h.startsWith("team-") ? "rankings" : h.startsWith("player-") ? "players" : (h.startsWith("game-") || h.startsWith("vs-")) ? "games" : (VIEWS.includes(h) ? h : "home");
     document.querySelectorAll(".tabs a").forEach((a) => {
       if (a.getAttribute("href") === "#" + view) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -991,9 +1053,10 @@
     const act = document.querySelector('.tabs a[aria-current="page"]');
     if (act && act.scrollIntoView) act.scrollIntoView({ inline: "center", block: "nearest" });
     if (h.startsWith("team-")) team(main, h.slice(5));
+    else if (h.startsWith("player-")) playerPage(main, h.slice(7));
     else if (h.startsWith("game-")) gamePage(main, h.slice(5));
     else if (h.startsWith("vs-")) { const [a, b, n] = h.slice(3).split("-"); matchupPage(main, a, b, n === "n", null); }
-    else ({ rankings, players, lineups, games, matchup, bracket, playoffs, value, record, method })[view](main);
+    else ({ home, rankings, players, lineups, games, matchup, bracket, playoffs, value, record, method })[view](main);
     window.scrollTo(0, 0);
   }
 

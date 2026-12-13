@@ -287,3 +287,18 @@ details.more .table-box { border: 0; background: transparent; }
 .grid.one { grid-template-columns: 1fr; }
 #hm-side h2 { margin-top: 0; } #hm-side .lede { margin-bottom: 18px; }
 .cols2 h2 { margin-top: 0; }
+
+/* percentile bars on player profiles */
+.pbars { display: grid; gap: 10px; margin: 8px 0 14px; }
+.pb-row { display: grid; grid-template-columns: minmax(96px, 150px) 1fr; gap: 10px; align-items: center; font-size: 13.5px; }
+.pb-l .sub { display: block; font-size: 11px; color: var(--muted); }
+.pb-c { display: grid; gap: 4px; }
+.pb-tr { position: relative; margin-right: 30px; height: 14px; background: var(--line); border-radius: 7px; }
+.pb-tr b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--accent); }
+.pb-tr b.bb { background: #d97706; }
+.pb-tr em { position: absolute; right: -28px; width: 24px; text-align: left; top: -1px; font: 600 11px/14px var(--font-data); font-style: normal; color: var(--fg); mix-blend-mode: normal; }
+.pb-tr .na { font-size: 11px; color: var(--muted); padding-left: 6px; line-height: 14px; }
+.pb-key { display: flex; gap: 16px; font-size: 12px; margin-top: 6px; }
+.pb-key .ka::before, .pb-key .kb::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--accent); }
+.pb-key .kb::before { background: #d97706; }
+.pbnote { color: var(--muted); font-size: 12.5px; }
