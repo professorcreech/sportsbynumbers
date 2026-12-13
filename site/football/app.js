@@ -9,7 +9,7 @@
   const sgn = (x, d = 1) => (x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
   const cls = (x) => (x > 0.05 ? "pos" : x < -0.05 ? "neg" : "");
   const pct = (p) => (p >= 0.995 ? ">99%" : p <= 0.005 ? "<1%" : Math.round(p * 100) + "%");
-  const VIEWS = ["rankings", "games", "matchup", "playoff", "players", "record", "method"];
+  const VIEWS = ["rankings", "games", "matchup", "playoff", "players", "draft", "record", "method"];
   let D = {};
   let LG = { nfl: false, level: "Division I", short: "D-I" };  // replaced by meta.league on load
   const teamById = {};
@@ -24,7 +24,8 @@
     D.playoff = await fetch("data/playoff.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.bracket = await fetch("data/bracket.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.picture = await fetch("data/picture.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    D.players = (D.meta.league && D.meta.league.nfl) ? await fetch("data/players.json").then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
+    D.players = await fetch("data/players.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    D.draft = await fetch("data/draft.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.teams.forEach((t) => (teamById[t.id] = t));
     if (D.meta.league) LG = D.meta.league;
     $("#stamp").textContent = D.meta.season + " season · updated " + new Date(D.meta.updated).toLocaleDateString(undefined, { month: "short", day: "numeric" });
@@ -562,7 +563,8 @@
 
 
   /* ===================== Players (players/qb_build.py; NFL quarterbacks first) ===================== */
-  const ORDER = ["QB", "RB", "WR", "TE", "OT", "IOL", "EDGE", "DT", "LB", "CB", "S", "K", "P"];
+  const ORDER = ["QB", "RB", "WR", "TE", "OT", "IOL", "DL", "EDGE", "DT", "LB", "CB", "S", "DB", "K", "P"];
+  const CLS = { FR: "Freshman", SO: "Sophomore", JR: "Junior", SR: "Senior", GR: "Graduate" };
   const TBL = { QB: "epa_db", WR: "epa_tgt", TE: "epa_tgt", RB: "epa_touch", K: "pts_oe", P: "epa_punt" };
   const teamByAbbr = (ab) => D.teams.find((t) => t.abbr === ab);
   const pTeam = (ab) => { const t = teamByAbbr(ab); return t ? teamLink(t.id) : esc(ab); };
@@ -576,7 +578,7 @@
     const cols = [
       { key: "rank", label: "Rk", asc: true },
       { key: "name", label: "Player", left: true, cls: "name", asc: true, val: (p) => p.name,
-        html: (p) => '<a href="#player-' + esc(p.id) + '" style="color:inherit;text-decoration:none"><b>' + esc(p.name) + '</b></a><span class="sub" style="display:block">' + (withTeam ? pTeam(p.team) + " · " : "") + gpLine(p) + "</span>" },
+        html: (p) => '<a href="#player-' + esc(p.id) + '" style="color:inherit;text-decoration:none"><b>' + esc(p.name) + '</b></a><span class="sub" style="display:block">' + (p.cls ? "<b>" + esc(p.cls) + "</b> · " : "") + (withTeam ? pTeam(p.team) + " · " : "") + gpLine(p) + "</span>" },
       { key: "rating", label: "Rating", html: (p) => '<span class="' + cls(p.rating) + '"><b>' + r1(p.rating) + '</b></span><span class="rk" style="display:block;margin:0">±' + ((p.hi - p.lo) / 2).toFixed(1) + "</span>" },
       { key: "pct", label: "Pctl" },
     ];
@@ -584,7 +586,7 @@
     return cols;
   }
   const playerNote = (pos) => { const m = metaOf(pos); return "<p class='note'><b>" + esc(m.tier || "") + ".</b> " + esc(m.note || "") + "</p>" +
-    "<p class='note'><b>Rating</b> (modeled): overall impact, the combined rushing, passing and receiving (or on-field) components, in expected points added per 100 plays above an average player at the position, adjusted for opponents and context, with older seasons counting for less (half-life 1.5 seasons) and then pulled toward average in proportion to how little evidence there is. The ± is the half-width of an approximate 80% range; for linemen and defenders it is rough and probably too narrow. <b>Pts</b> is the total expected points added so far this season (last season of data for linemen and defenders) above a position-average player, so volume counts there, while the rating is a rate. Blocking by backs, tight ends and receivers is not measured because the data does not say who blocked whom. The small figure under each name is observed. Line and defense ratings use who was on the field and run through " + (D.players.through_participation || "last") + " season data. The ratings are not used in the game predictions. Data: nflverse.</p>"; };
+    "<p class='note'><b>Rating</b> (modeled): overall impact, the combined rushing, passing and receiving (or on-field) components, in expected points added per 100 plays above an average player at the position, adjusted for opponents and context, with older seasons counting for less (half-life 1.5 seasons) and then pulled toward average in proportion to how little evidence there is. The ± is the half-width of an approximate 80% range; for linemen and defenders it is rough and probably too narrow. <b>Pts</b> is the total expected points added so far this season (last season of data for linemen and defenders) above a position-average player, so volume counts there, while the rating is a rate. Blocking by backs, tight ends and receivers is not measured because the data does not say who blocked whom. The small figure under each name is observed. " + (LG.nfl ? "Line and defense ratings use who was on the field and run through " + (D.players.through_participation || "last") + " season data. " : "Class (FR, SO, JR, SR) comes from the current roster. ") + "The ratings are not used in the game predictions. Data: " + (LG.nfl ? "nflverse." : "ESPN play-by-play (sportsdataverse).") + "</p>"; };
 
   function players(main) {
     const P = D.players;
@@ -594,16 +596,18 @@
     main.innerHTML = '<div><h1>Players</h1><p class="lede">Position-by-position ratings with their uncertainty, for players on current rosters. Each position carries a label for how well its rating held up when tested on later seasons.</p></div>' +
       '<div class="seg" id="pl-pos">' + poss.map((k) => '<button type="button" data-v="' + k + '">' + esc(metaOf(k).label) + "</button>").join("") + "</div>" +
       '<div class="controls"><div class="field"><label for="pl-q">Search</label><input type="search" id="pl-q" placeholder="Player name"></div>' +
-      '<div class="field"><label for="pl-t">Team</label><select id="pl-t"><option value="">All teams</option>' + teamOptions("") + "</select></div></div><div id='pl-tb'></div><div id='pl-nt'></div>";
+      '<div class="field"><label for="pl-t">Team</label><select id="pl-t"><option value="">All teams</option>' + teamOptions("") + "</select></div>" +
+      (LG.nfl ? "" : '<div class="field"><label for="pl-c">Class</label><select id="pl-c"><option value="">All classes</option>' + ["FR", "SO", "JR", "SR"].map((c) => '<option value="' + c + '">' + CLS[c] + "</option>").join("") + "</select></div>") + "</div><div id='pl-tb'></div><div id='pl-nt'></div>";
     const draw = () => {
       store("sbn-ppos", pos);
       document.querySelectorAll("#pl-pos button").forEach((b) => b.classList.toggle("on", b.dataset.v === pos));
       const q = $("#pl-q").value.trim().toLowerCase(), t = $("#pl-t").value, tm = t && teamById[t];
-      const rows = P.groups[pos].filter((p) => (!q || p.name.toLowerCase().includes(q)) && (!tm || p.team === tm.abbr));
+      const cl = $("#pl-c") ? $("#pl-c").value : "";
+      const rows = P.groups[pos].filter((p) => (!q || p.name.toLowerCase().includes(q)) && (!tm || p.team === tm.abbr) && (!cl || p.cls === cl));
       table($("#pl-tb"), playerCols(pos, true), rows, "rank");
       $("#pl-nt").innerHTML = playerNote(pos);
     };
-    $("#pl-q").addEventListener("input", draw); $("#pl-t").addEventListener("change", draw);
+    $("#pl-q").addEventListener("input", draw); $("#pl-t").addEventListener("change", draw); if ($("#pl-c")) $("#pl-c").addEventListener("change", draw);
     document.querySelectorAll("#pl-pos button").forEach((b) => b.addEventListener("click", () => { pos = b.dataset.v; draw(); }));
     draw();
   }
@@ -613,7 +617,7 @@
     if (!p) { main.innerHTML = '<p class="lede">That player isn’t in the current ratings. <a href="#players">Back to players</a></p>'; return; }
     const t = teamByAbbr(p.team), m = metaOf(p.pos), n = P.groups[p.pos].length, qb = p.pos === "QB";
     const kv = (a, b) => "<div><dt>" + a + "</dt><dd style='font-size:1.05rem'>" + b + "</dd></div>";
-    main.innerHTML = '<div><p class="note" style="margin:0"><a href="#players">← Players</a></p><h1>' + esc(p.name) + '</h1><p class="lede">' + esc(m.label.replace(/s$/, "")) + " · " + (t ? '<a href="#team-' + esc(t.id) + '">' + esc(t.name) + "</a>" : esc(p.team)) + "</p></div>" +
+    main.innerHTML = '<div><p class="note" style="margin:0"><a href="#players">← Players</a></p><h1>' + esc(p.name) + '</h1><p class="lede">' + esc(m.label.replace(/s$/, "")) + (p.cls ? " · " + esc(CLS[p.cls] || p.cls) + " (" + esc(p.cls) + ")" : "") + (p.ht ? " · " + Math.floor(p.ht / 12) + "-" + Math.round(p.ht % 12) + ", " + Math.round(p.wt) + " lb" : "") + " · " + (t ? '<a href="#team-' + esc(t.id) + '">' + esc(t.name) + "</a>" : esc(p.team)) + "</p></div>" +
       '<dl class="kv"><div><dt>Rating</dt><dd class="' + cls(p.rating) + '">' + r1(p.rating) + '</dd></div><div><dt>Rank</dt><dd>' + p.rank + '<span class="rk">of ' + n + "</span></dd></div><div><dt>Percentile</dt><dd>" + p.pct + "</dd></div>" + kv("80% range", r1(p.lo) + " to " + r1(p.hi)) + "</dl>" +
       "<p class='lede'>Overall rating in expected points added per 100 plays above an average " + esc(m.label.toLowerCase().replace(/s$/, "")) + " (" + esc(m.tier || "") + "). " + (p.eff_n < 400 ? "The sample is limited, so the range is wide." : "") + "</p>" +
       "<h2>What makes up the rating</h2><div class='table-box'><table class='cmpct'><thead><tr><th class='l'>Component</th><th>Rate</th><th>Plays</th><th>Pts</th></tr></thead><tbody>" +
@@ -624,6 +628,38 @@
       '<div class="table-box"><table><thead><tr><th class="l">Season</th><th class="l">Team</th><th>' + (qb ? "Games" : esc(m.vol)) + "</th>" + (qb ? "<th>Dropbacks</th>" : "") + "<th>EPA/play</th></tr></thead><tbody>" +
       p.seasons.slice().reverse().map((s) => "<tr><td class='l'>" + s.s + "</td><td class='l'>" + pTeam(s.team) + "</td><td>" + (qb ? s.gp + "/" + s.tg : s.n) + "</td>" + (qb ? "<td>" + s.n + "</td>" : "") + "<td>" + dec(s.epa, 3) + "</td></tr>").join("") + "</tbody></table></div>" +
       "<p class='note'>" + (qb ? "Games counts games with at least 5 dropbacks out of the team’s games, regular season only; it includes benchings as well as injuries, and past games missed did not predict future games missed in our tests. " : "EPA/play is the raw result of plays involving this player" + (["OT", "IOL", "EDGE", "DT", "LB", "CB", "S"].includes(p.pos) ? " while he was on the field, so it includes his teammates’ and the opponent’s effects" : "") + ". ") + "</p>" + playerNote(p.pos);
+  }
+
+
+  /* ===================== NFL draft board (players/draft_board.py) ===================== */
+  function draft(main) {
+    const B = D.draft;
+    if (!B) { main.innerHTML = '<div><h1>Draft board</h1><p class="lede">The draft board will appear after the next daily update.</p></div>'; return; }
+    const M = B.meta, STAT = { senior: "Senior", declared: "Declared", undeclared: "Eligible, not declared" };
+    let pos = "", stat = "";
+    const poss = ["QB", "RB", "WR", "TE", "DL", "LB", "DB", "P"];
+    const lab = { QB: "QB", RB: "RB", WR: "WR", TE: "TE", DL: "DL", LB: "LB", DB: "DB", P: "P" };
+    main.innerHTML = '<div><h1>' + esc(M.draft_year) + ' draft board</h1><p class="lede">Projected from each college player’s opponent-adjusted production, using how past draft classes were picked. Seniors are on the board by default; juniors appear as “not declared” until they declare, and the board updates as they do. <b>' + M.seniors + "</b> seniors · <b>" + M.declared + "</b> declared · <b>" + M.undeclared + "</b> eligible but undeclared.</p></div>" +
+      '<div class="seg" id="dr-pos"><button type="button" data-v="" class="on">All</button>' + poss.map((k) => '<button type="button" data-v="' + k + '">' + lab[k] + "</button>").join("") + "</div>" +
+      '<div class="controls"><div class="field"><label for="dr-q">Search</label><input type="search" id="dr-q" placeholder="Player or school"></div>' +
+      '<div class="field"><label for="dr-s">Status</label><select id="dr-s"><option value="">All</option><option value="senior">Seniors</option><option value="declared">Declared</option><option value="undeclared">Eligible, not declared</option></select></div></div>' +
+      "<div id='dr-tb'></div><p class='note'>Order is the projected pick, nudged down by the chance a player is not drafted at all. The range is roughly the middle two-thirds of outcomes. Rating is the player’s college production rating (see Players on the college page).</p>" +
+      "<p class='note'><b>Track record.</b> Trained on " + M.eval.classes.length + " past draft classes (" + M.eval.classes[0] + "–" + M.eval.classes[M.eval.classes.length - 1] + ") and scored on each class while held out: the model ranked who got drafted with an AUC of " + M.eval.auc + " and, among players drafted, ranked their pick order with a rank correlation of " + M.eval.rank_corr + " (typical miss about " + Math.round(M.eval.mean_abs_pick_error) + " picks). <b>Limits:</b> offensive linemen and kickers are not rated, so they are not on this board; athletic testing, medicals, interviews and team needs are not in the data; underclassmen are only confirmed once they declare.</p>";
+    const cols = [
+      { key: "rank", label: "Rk", asc: true },
+      { key: "name", label: "Player", left: true, cls: "name", asc: true, val: (p) => p.name,
+        html: (p) => '<a href="../football/#player-' + esc(p.id) + '" style="color:inherit;text-decoration:none"><b>' + esc(p.name) + '</b></a><span class="sub" style="display:block">' + esc(p.pos) + " · " + esc(p.cls) + " · " + esc(p.team) + (p.status === "declared" ? " · <b>declared</b>" : p.status === "undeclared" ? " · not declared" : "") + "</span>" },
+      { key: "proj", label: "Proj", html: (p) => "<b>R" + p.rd + "</b> #" + p.proj + '<span class="rk" style="display:block;margin:0">' + p.lo + "–" + p.hi + "</span>" },
+      { key: "p_draft", label: "Drafted", html: (p) => Math.round(100 * p.p_draft) + "%" },
+    ];
+    const draw = () => {
+      document.querySelectorAll("#dr-pos button").forEach((b) => b.classList.toggle("on", b.dataset.v === pos));
+      const q = $("#dr-q").value.trim().toLowerCase(), s = $("#dr-s").value;
+      table($("#dr-tb"), cols, B.board.filter((p) => (!pos || p.pos === pos) && (!s || p.status === s) && (!q || (p.name + " " + p.team).toLowerCase().includes(q))), "rank");
+    };
+    $("#dr-q").addEventListener("input", draw); $("#dr-s").addEventListener("change", draw);
+    document.querySelectorAll("#dr-pos button").forEach((b) => b.addEventListener("click", () => { pos = b.dataset.v; draw(); }));
+    draw();
   }
 
   /* ===================== Situations and strategy (football/situations.py) ===================== */
@@ -807,7 +843,7 @@
     else if (h.startsWith("player-")) playerPage($("#main"), h.slice(7));
     else if (h.startsWith("game-")) gamePage($("#main"), h.slice(5));
     else if (h.startsWith("vs-")) { const [a, b, n] = h.slice(3).split("-"); matchupPage($("#main"), a, b, n === "n", null); }
-    else ({ rankings, games, matchup, playoff, players, record, method })[view]($("#main"));
+    else ({ rankings, games, matchup, playoff, players, draft, record, method })[view]($("#main"));
     window.scrollTo(0, 0);
   }
 

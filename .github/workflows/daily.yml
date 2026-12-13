@@ -156,6 +156,23 @@ jobs:
             echo "NFL is out of season; keeping last player ratings."
           fi
 
+      - name: Cache college play-by-play
+        uses: actions/cache@v4
+        with:
+          path: /tmp/cfbpbp
+          key: cfbpbp-${{ github.run_id }}
+          restore-keys: cfbpbp-
+
+      - name: College player ratings and NFL draft board
+        timeout-minutes: 30
+        continue-on-error: true   # must never block the update
+        run: |
+          pip install pyarrow >/dev/null
+          python -m players.fetch_cfb /tmp/cfbpbp
+          PYTHONPATH=. python -m players.cfb_build /tmp/cfbpbp data/football site/football/data/players.json
+          mkdir -p /tmp/nflverse && curl -sL -o /tmp/nflverse/draft_picks.csv https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv
+          PYTHONPATH=. python -m players.draft_board /tmp/nflverse site/football/data/players.json site/nfl/data/draft.json
+
       - name: Game-time weather (past games)
         timeout-minutes: 6
         continue-on-error: true   # a weather problem must never block the update

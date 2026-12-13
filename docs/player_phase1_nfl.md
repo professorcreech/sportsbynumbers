@@ -103,3 +103,12 @@ Setup: for test seasons 2024 and 2025 (483 games with logged team-model predicti
 
 Every gain is inside the noise (paired-difference standard errors 0.5-3 on a mean squared error near 170, so only gains above about 3% are detectable with 483 games). A fixed half-weight on the summed availability change moved RMSE from 13.088 to 12.972, also not significant; full weight made it worse.
 Decision: none of the ratings is added to the game model. The team model already captures most of what lineups carry, and two seasons are too few to detect a small edge. Ratings stay as descriptive scouting information. Revisit when 2026 lineup data and more replay seasons are available. Caveat: lineups are actual snaps (known after the game), so this test is, if anything, optimistic for the player features.
+
+## College football players and the NFL draft board
+College ratings (`players/cfb_build.py`, ESPN play-by-play from the sportsdataverse releases, 2016-2026; ids match our rosters, so class, height and weight come from the roster file). Same recipe as the NFL: opponent- and offense-adjusted ridge effects, recency-weighted, shrunk; prior strengths from holdout tests (`players/cfb_test.py`):
+- QB passing: correlation 0.30, 11% lower error (lambda 300). QB rushing (scrambles included; the feed does not separate them): 5.6% (lambda 150).
+- Receivers: correlation 0.23, 8% lower error. RB rushing carries some signal in college (correlation 0.19, lambda 300).
+- Defenders: college play-by-play has no snap data, so ratings are playmaking events only (sacks, hurries, TFL, PBU, INT valued by EPA, per 100 team plays), labeled Weak. No offensive-line or kicker ratings.
+Each player shows class (FR/SO/JR/SR). College ratings are less stable than the NFL's because players change teams and roles.
+
+Draft board (`players/draft_board.py`): trained on nine draft classes (2018-2026; each class's final-season ratings from data through that season only). Leave-one-class-out: AUC 0.83 for being drafted; among drafted players, pick-order rank correlation 0.25, typical miss about 64 picks (production plus position, size and school level; no combine data, medicals or team needs). Seniors are on the board by default; juniors show as "not declared" until `data/draft/declared.csv` marks them, which moves them to the confirmed list. Offensive linemen and kickers are not rated and are not on the board.
