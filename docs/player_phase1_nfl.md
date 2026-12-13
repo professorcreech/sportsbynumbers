@@ -115,4 +115,4 @@ Draft board (`players/draft_board.py`): trained on nine draft classes (2018-2026
 
 ## Decision: college player ratings and draft board dropped
 
-Public college data has no snap-level or blocking information, so offensive linemen cannot be rated and defenders only through splash plays. The site will not show individual college ratings for a subset of positions, so the college Players tab, the NFL Draft tab and their daily steps were removed. The code remains in `players/` (cfb_build.py, draft_board.py, draft_declared.py) and `data/draft/` should snap-level data ever become available. NFL player ratings are unchanged.
+Public college data has no snap-level or blocking information, so offensive linemen cannot be rated and defenders only through splash plays. The site will not show individual college ratings for a subset of positions, so the college Players tab, the NFL Draft tab, their daily steps and their code (cfb_build, cfb_test, fetch_cfb, draft_board, draft_declared, data/draft) were removed; they remain in git history. NFL player ratings are unchanged.

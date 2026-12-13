@@ -9,7 +9,7 @@
   const sgn = (x, d = 1) => (x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
   const cls = (x) => (x > 0.05 ? "pos" : x < -0.05 ? "neg" : "");
   const pct = (p) => (p >= 0.995 ? ">99%" : p <= 0.005 ? "<1%" : Math.round(p * 100) + "%");
-  const VIEWS = ["home", "rankings", "games", "matchup", "playoff", "players", "draft", "record", "method"];
+  const VIEWS = ["home", "rankings", "games", "matchup", "playoff", "players", "record", "method"];
   let D = {};
   let LG = { nfl: false, level: "Division I", short: "D-I" };  // replaced by meta.league on load
   const teamById = {};
@@ -25,7 +25,6 @@
     D.bracket = await fetch("data/bracket.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.picture = await fetch("data/picture.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.players = await fetch("data/players.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    D.draft = await fetch("data/draft.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.teams.forEach((t) => (teamById[t.id] = t));
     if (D.meta.league) LG = D.meta.league;
     $("#stamp").textContent = D.meta.season + " season · updated " + new Date(D.meta.updated).toLocaleDateString(undefined, { month: "short", day: "numeric" });
@@ -686,44 +685,6 @@
   }
 
 
-  /* ===================== NFL draft board (players/draft_board.py) ===================== */
-  function draft(main) {
-    const B = D.draft;
-    if (!B) { main.innerHTML = '<div><h1>Draft board</h1><p class="lede">The draft board will appear after the next daily update.</p></div>'; return; }
-    const M = B.meta, STAT = { senior: "Senior", declared: "Declared", undeclared: "Eligible, not declared" };
-    let pos = "", stat = "";
-    const poss = ["QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB", "K", "P"];
-    const lab = { QB: "QB", RB: "RB", WR: "WR", TE: "TE", OL: "OL*", DL: "DL", LB: "LB", DB: "DB", K: "K", P: "P" };
-    main.innerHTML = '<div><h1>' + esc(M.draft_year) + ' draft board</h1><p class="lede">Projected from each college player’s opponent-adjusted production, using how past draft classes were picked. Seniors are on the board by default; juniors appear as “not declared” until they declare, and the board updates as they do. <b>' + M.seniors + "</b> seniors · <b>" + M.declared + "</b> declared · <b>" + M.undeclared + "</b> eligible but undeclared.</p></div>" +
-      '<div class="seg" id="dr-pos"><button type="button" data-v="" class="on">All</button>' + poss.map((k) => '<button type="button" data-v="' + k + '">' + lab[k] + "</button>").join("") + "</div>" +
-      '<div class="controls"><div class="field"><label for="dr-q">Search</label><input type="search" id="dr-q" placeholder="Player or school"></div>' +
-      '<div class="field"><label for="dr-s">Status</label><select id="dr-s"><option value="">All</option><option value="senior">Seniors</option><option value="declared">Declared</option><option value="undeclared">Eligible, not declared</option></select></div></div>' +
-      "<div id='dr-tb'></div><p class='note'>Order is the projected pick, nudged down by the chance a player is not drafted at all. The range is roughly the middle two-thirds of outcomes. Rating is the player’s college production rating (see Players on the college page).</p>" +
-      "<p class='note'><b>Track record.</b> Trained on " + M.eval.classes.length + " past draft classes (" + M.eval.classes[0] + "–" + M.eval.classes[M.eval.classes.length - 1] + ") and scored on each class while held out: the model ranked who got drafted with an AUC of " + M.eval.auc + " and, among players drafted, ranked their pick order with a rank correlation of " + M.eval.rank_corr + " (typical miss about " + Math.round(M.eval.mean_abs_pick_error) + " picks). <b>Limits:</b> *Offensive linemen have no individual data in college play-by-play, so the OL tab is a watch list ranked by the strength of the school’s line (run and pass protection) and the player’s size, not a rating of the player or a projected pick; kickers are rated but results rarely carry over between seasons; athletic testing, medicals, interviews and team needs are not in the data; underclassmen are only confirmed once they declare.</p>";
-    const cols = [
-      { key: "rank", label: "Rk", asc: true },
-      { key: "name", label: "Player", left: true, cls: "name", asc: true, val: (p) => p.name,
-        html: (p) => '<a href="../football/#player-' + esc(p.id) + '" style="color:inherit;text-decoration:none"><b>' + esc(p.name) + '</b></a><span class="sub" style="display:block">' + esc(p.pos) + " · " + esc(p.cls) + " · " + esc(p.team) + (p.status === "declared" ? " · <b>declared</b>" : p.status === "undeclared" ? " · not declared" : "") + "</span>" },
-      { key: "proj", label: "Proj", html: (p) => "<b>R" + p.rd + "</b> #" + p.proj + '<span class="rk" style="display:block;margin:0">' + p.lo + "–" + p.hi + "</span>" },
-      { key: "p_draft", label: "Drafted", html: (p) => Math.round(100 * p.p_draft) + "%" },
-    ];
-    const draw = () => {
-      document.querySelectorAll("#dr-pos button").forEach((b) => b.classList.toggle("on", b.dataset.v === pos));
-      const q = $("#dr-q").value.trim().toLowerCase(), s = $("#dr-s").value;
-      if (pos === "OL") {
-        const oc = [{ key: "rank", label: "Rk", asc: true },
-          { key: "name", label: "Player", left: true, cls: "name", asc: true, val: (p) => p.name, html: (p) => '<a href="../football/#team-' + esc((D.teams.find((t) => t.abbr === p.team) || {}).id || "") + '" style="color:inherit;text-decoration:none"><b>' + esc(p.name) + '</b></a><span class="sub" style="display:block">OL · ' + esc(p.cls) + " · " + esc(p.team) + (p.ht ? " · " + Math.floor(p.ht / 12) + "-" + Math.round(p.ht % 12) + ", " + Math.round(p.wt) : "") + (p.status === "declared" ? " · <b>declared</b>" : p.status === "undeclared" ? " · not declared" : "") + "</span>" },
-          { key: "unit_rank", label: "Line rank", html: (p) => "#" + p.unit_rank, asc: true }, { key: "score", label: "Score", html: (p) => (p.score > 0 ? "+" : "") + p.score.toFixed(2) }];
-        table($("#dr-tb"), oc, (B.ol || []).filter((p) => (!s || p.status === s) && (!q || (p.name + " " + p.team).toLowerCase().includes(q))), "rank");
-        return;
-      }
-      table($("#dr-tb"), cols, B.board.filter((p) => (!pos || p.pos === pos) && (!s || p.status === s) && (!q || (p.name + " " + p.team).toLowerCase().includes(q))), "rank");
-    };
-    $("#dr-q").addEventListener("input", draw); $("#dr-s").addEventListener("change", draw);
-    document.querySelectorAll("#dr-pos button").forEach((b) => b.addEventListener("click", () => { pos = b.dataset.v; draw(); }));
-    draw();
-  }
-
   /* ===================== Situations and strategy (football/situations.py) ===================== */
   let SIT = null;
   const loadSit = () => (SIT = SIT || fetch("data/situations.json").then((r) => (r.ok ? r.json() : null)).catch(() => null));
@@ -896,8 +857,7 @@
 
   function route() {
     let h = location.hash.slice(1) || "home";
-    if (!LG.nfl && (h === "players" || h === "draft" || h.startsWith("player-"))) h = "rankings";
-    if (LG.nfl && h === "draft") h = "rankings";
+    if (h === "draft" || (!LG.nfl && (h === "players" || h.startsWith("player-")))) h = "home";
     const view = h.startsWith("team-") ? "rankings" : h.startsWith("player-") ? "players" : (h.startsWith("game-") || h.startsWith("vs-")) ? "games" : VIEWS.includes(h) ? h : "home";
     document.querySelectorAll(".tabs a").forEach((a) => {
       if (a.getAttribute("href") === "#" + view) a.setAttribute("aria-current", "page");
@@ -909,7 +869,7 @@
     else if (h.startsWith("player-")) playerPage($("#main"), h.slice(7));
     else if (h.startsWith("game-")) gamePage($("#main"), h.slice(5));
     else if (h.startsWith("vs-")) { const [a, b, n] = h.slice(3).split("-"); matchupPage($("#main"), a, b, n === "n", null); }
-    else ({ home, rankings, games, matchup, playoff, players, draft, record, method })[view]($("#main"));
+    else ({ home, rankings, games, matchup, playoff, players, record, method })[view]($("#main"));
     window.scrollTo(0, 0);
   }
 
