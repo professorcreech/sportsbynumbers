@@ -165,12 +165,12 @@ def _persistence(league: str) -> dict | None:
 def _core(led: pd.DataFrame) -> dict | None:
     """Headline numbers for a set of graded predictions."""
     g = led.dropna(subset=["home_pts", "away_pts"]).copy()
-    g = g[(g.p_home != 0.5) & (g.home_pts != g.away_pts)]
+    g = g[g.p_home != 0.5]  # ties stay in: the pick did not win
     if not len(g):
         return None
     actual = g.home_pts - g.away_pts
-    won = (actual > 0).astype(int)
-    hit = ((g.p_home > 0.5).astype(int) == won).astype(int)
+    won = np.where(actual > 0, 1.0, np.where(actual == 0, 0.5, 0.0))
+    hit = (((g.p_home > 0.5) == (actual > 0)) & (actual != 0)).astype(int)
     conf = np.where(g.p_home > 0.5, g.p_home, 1 - g.p_home)
     d = {"n": int(len(g)), "hit": int(hit.sum()), "brier": round(float(((g.p_home - won) ** 2).mean()), 4),
          "mae": round(float((actual - g.margin).abs().mean()), 2), "home_rate": round(float(won.mean()), 3),
@@ -216,13 +216,13 @@ def _season(league: str, led: pd.DataFrame) -> dict | None:
 
 def summarize(league: str, led: pd.DataFrame) -> dict | None:
     g = led.dropna(subset=["home_pts", "away_pts"]).copy()
-    g = g[(g.p_home != 0.5) & (g.home_pts != g.away_pts)]
+    g = g[g.p_home != 0.5]  # ties stay in: the pick did not win
     if not len(g):
         return None
     g["actual"] = g.home_pts - g.away_pts
-    g["won"] = (g.actual > 0).astype(int)
+    g["won"] = np.where(g.actual > 0, 1.0, np.where(g.actual == 0, 0.5, 0.0))
     g["pick"] = (g.p_home > 0.5).astype(int)
-    g["hit"] = (g.pick == g.won).astype(int)
+    g["hit"] = ((g.pick == (g.actual > 0).astype(int)) & (g.actual != 0)).astype(int)
     g["conf"] = np.where(g.p_home > 0.5, g.p_home, 1 - g.p_home)
     g = g.sort_values("start")
     n = len(g)

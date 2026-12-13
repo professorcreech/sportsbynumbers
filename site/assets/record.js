@@ -49,7 +49,7 @@
       "<div><dt>Favorites ≥70%</dt><dd>" + R.fav_hit + "/" + R.fav_n + '<span class="rk">' + (R.fav_n ? pc(R.fav_hit / R.fav_n, 0) : "–") + "</span></dd></div>" +
       "<div><dt>Avg. miss</dt><dd>" + R.mae.toFixed(1) + '<span class="rk">points</span></dd></div>' +
       "<div><dt>Brier score</dt><dd>" + R.brier.toFixed(3) + '<span class="rk">coin flip ' + R.brier_coin.toFixed(2) + "</span></dd></div></dl>" +
-      "<p class='note'>Brier score is the average squared gap between the stated chance and what happened (0 is perfect, 0.25 is always saying 50%). The home team won " + pc(R.home_rate) + " of these games, so that is what blind “pick the home team” would score.</p>" +
+      "<p class='note'>A tie counts as a miss, since the pick did not win. Brier score is the average squared gap between the stated chance and what happened (0 is perfect, 0.25 is always saying 50%). The home team won " + pc(R.home_rate) + " of these games, so that is what blind “pick the home team” would score.</p>" +
       "<h2>Do the percentages mean what they say?</h2><div class='table-box'><table class='findings'><thead><tr><th class='l'>Model’s confidence in its pick</th><th>Games</th><th>Said</th><th>Happened</th></tr></thead><tbody>" +
       R.bins.map((b) => "<tr><td class='l'>" + Math.round(b.lo * 100) + "–" + (b.hi >= 1 ? "100" : Math.round(b.hi * 100)) + "%</td><td>" + b.n + "</td><td>" + pc(b.pred) + "</td><td>" + pc(b.hit) + "</td></tr>").join("") + "</tbody></table></div>" +
       "<p class='note'>If the model is honest, the last two columns match. Small groups wander: with 30 games, 10 points either way is ordinary luck.</p>" +
