@@ -161,6 +161,15 @@ jobs:
         continue-on-error: true   # a weather problem must never block the update
         run: python -m tools.weather
 
+      - name: Season-to-date replay (games before daily saving began)
+        timeout-minutes: 10
+        continue-on-error: true   # must never block the update
+        run: |
+          SBN_LEAGUE=nfl python -m tools.replay --engine football --back 0
+          SBN_LEAGUE=ncaaf python -m tools.replay --engine football --back 0
+          SBN_LEAGUE=nba python -m tools.replay --engine basketball --back 0
+          SBN_LEAGUE=ncaam python -m tools.replay --engine basketball --back 0
+
       - name: Prediction record
         continue-on-error: true   # grading must never block the update
         run: python -m tools.ledger

@@ -194,6 +194,26 @@ def _replay(league: str, g: pd.DataFrame) -> dict | None:
     return {"full": full, "same": same, "from": str(lo.date()), "to": str(hi.date())}
 
 
+def _season(league: str, led: pd.DataFrame) -> dict | None:
+    """Whole season to date: saved pre-game predictions, plus earlier games predicted after the fact by
+    refitting on only the games before each one (tools/replay.py --back 0). The replayed part has no injury or rest
+    information, because those were not saved for past days."""
+    f = ROOT / "data" / league / "replay_now.csv"
+    live = led.dropna(subset=["home_pts", "away_pts"])
+    if not f.exists():
+        return None
+    r = pd.read_csv(f, dtype={"game_id": str, "home": str, "away": str})
+    r = r[~r.game_id.isin(set(live.game_id))]
+    both = pd.concat([live, r], ignore_index=True)
+    a, lv = _core(both), _core(live)
+    if not a:
+        return None
+    a["live_n"] = lv["n"] if lv else 0
+    a["replay_n"] = a["n"] - a["live_n"]
+    a["first"] = str(pd.to_datetime(both.start, utc=True).min().date())
+    return a
+
+
 def summarize(league: str, led: pd.DataFrame) -> dict | None:
     g = led.dropna(subset=["home_pts", "away_pts"]).copy()
     g = g[(g.p_home != 0.5) & (g.home_pts != g.away_pts)]
@@ -231,6 +251,7 @@ def summarize(league: str, led: pd.DataFrame) -> dict | None:
     tr = _team_rows(g, ranks, len(ranks)) if len(g) else {"teams": {}, "tau": 0, "noise_se": 0}
     out["teams"], out["team_tau"], out["team_noise"] = tr["teams"], tr["tau"], tr["noise_se"]
     out["persist"] = _persistence(league)
+    out["season"] = _season(league, led)
     last = g.tail(40).iloc[::-1]
     out["recent"] = [{"start": r.start, "home": r.home_name, "away": r.away_name, "p": round(float(r.p_home), 3),
                       "pred": round(float(r.margin), 1), "actual": int(r.actual), "hit": int(r.hit), "neutral": int(r.neutral)} for r in last.itertuples()]

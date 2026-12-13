@@ -20,6 +20,8 @@ import pandas as pd
 
 from tools.ledger import COLS, ROOT
 
+MIN_BEFORE = 0  # games needed before a day to predict it; earlier days use the preseason prior alone
+
 
 def _games(path):
     frames = []
@@ -77,7 +79,7 @@ def football(back: int = 1) -> tuple[str, pd.DataFrame]:
     rows = []
     for day, today in games.groupby("date"):
         before = games[games.date < day]
-        if len(before) < 20:
+        if len(before) < MIN_BEFORE:
             continue
         m = teams.fit(before, tm, prior, as_of=pd.Timestamp(day).date() - timedelta(days=1))
         rows += _rows(today, day, league, lambda r: teams.predict(m, r.home_id, r.away_id, bool(r.neutral)))

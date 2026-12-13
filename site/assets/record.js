@@ -39,9 +39,12 @@
       "“Avg. result vs. prediction” is how many points better (+) or worse (−) a team has finished than the model expected, pulled toward zero in proportion to how little of it can be told apart from luck (the real spread between teams is about " + R.team_tau.toFixed(1) + " points; a single team’s average is uncertain by far more with this few games)." :
       "So far no team’s gap versus its prediction can be told apart from luck: with this few games per team, the differences between teams are what chance alone would produce. Rankings of ‘over-’ and ‘under-performers’ would only list noise, so none are shown.") + persistTxt + "</p>" +
       (real ? '<p><label>Show: <select id="rec-sort">' + Object.entries(SORTS).map(([k, v]) => '<option value="' + k + '">' + v[0] + "</option>").join("") + '</select></label></p><div id="rec-teams"></div>' : "");
-    const pickRate = R.hit / R.n;
-    main.innerHTML = "<h1>Track record</h1><p class='lede'>Every prediction is saved before the game starts and graded once the final score is in, so this is the model’s real record, not a re-fit after the fact. " +
-      esc(R.name) + " since " + dateStr(R.first) + ": " + R.n + " games graded so far.</p>" +
+    const pickRate = R.hit / R.n, S = R.season;
+    const seasonHtml = S && S.replay_n > 0 ? "<h2>Whole season so far</h2><dl class='kv'><div><dt>Picks right</dt><dd>" + S.hit + "/" + S.n + '<span class="rk">' + pc(S.hit / S.n, 1) + "</span></dd></div>" +
+      "<div><dt>Avg. miss</dt><dd>" + S.mae.toFixed(1) + '<span class="rk">points</span></dd></div><div><dt>Brier score</dt><dd>' + S.brier.toFixed(3) + '<span class="rk">coin flip ' + R.brier_coin.toFixed(2) + "</span></dd></div></dl>" +
+      "<p class='note'>All " + S.n + " games since " + dateStr(S.first) + ". " + S.live_n + " were saved before the game started (the record below). The other " + S.replay_n + " were played before the daily saving began; for those, the model was refit using only the games played before each one, so none saw its own result, but injuries and rest are not reflected because they were not saved for past days.</p>" : "";
+    main.innerHTML = "<h1>Track record</h1><p class='lede'>Every prediction below is saved before the game starts and graded once the final score is in, so this is the model’s real record, not a re-fit after the fact. " +
+      esc(R.name) + " since " + dateStr(R.first) + ": " + R.n + " games graded so far.</p>" + seasonHtml + (seasonHtml ? "<h2>Saved before kickoff</h2>" : "") +
       '<dl class="kv"><div><dt>Picks right</dt><dd>' + R.hit + "/" + R.n + '<span class="rk">' + pc(pickRate, 1) + "</span></dd></div>" +
       "<div><dt>Favorites ≥70%</dt><dd>" + R.fav_hit + "/" + R.fav_n + '<span class="rk">' + (R.fav_n ? pc(R.fav_hit / R.fav_n, 0) : "–") + "</span></dd></div>" +
       "<div><dt>Avg. miss</dt><dd>" + R.mae.toFixed(1) + '<span class="rk">points</span></dd></div>' +

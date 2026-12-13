@@ -109,7 +109,8 @@
       '<h2>Track record</h2><div id="hm-rec"><p class="lede">Loading…</p></div></div></div>';
     fetch("data/record.json").then((r) => (r.ok ? r.json() : null)).then((R) => {
       const el = $("#hm-rec"); if (!el) return;
-      el.innerHTML = R && R.n ? '<p class="lede">Of ' + R.n + " graded predictions, the model picked the winner " + R.hit + " times (" + Math.round((100 * R.hit) / R.n) + '%). <a class="more-link" href="#record">How it has done →</a></p>' : '<p class="lede">Graded predictions appear after the first saved games are played.</p>';
+      const S = R && R.season && R.season.n > R.n ? R.season : R;
+      el.innerHTML = R && R.n ? '<p class="lede">Over ' + S.n + " games this season, the model picked the winner " + S.hit + " times (" + Math.round((100 * S.hit) / S.n) + '%). <a class="more-link" href="#record">How it has done →</a></p>' : '<p class="lede">Graded predictions appear after the first saved games are played.</p>';
     }).catch(() => { const el = $("#hm-rec"); if (el) el.innerHTML = ""; });
   }
 
