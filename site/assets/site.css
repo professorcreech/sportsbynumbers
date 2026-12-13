@@ -280,3 +280,10 @@ details.more .table-box { border: 0; background: transparent; }
 .posel { display: none; }
 @media (max-width: 640px) { .posel { display: block; margin-bottom: 8px; } #pl-pos { display: none; } }
 @media (max-width: 640px) { .bar i { width: 36px; } .bar { gap: 5px; } }
+
+/* league home page */
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 760px) { .cols2 { grid-template-columns: 1fr; gap: 8px; } }
+.grid.one { grid-template-columns: 1fr; }
+#hm-side h2 { margin-top: 0; } #hm-side .lede { margin-bottom: 18px; }
+.cols2 h2 { margin-top: 0; }

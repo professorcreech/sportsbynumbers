@@ -9,7 +9,7 @@
   const sgn = (x, d = 1) => (x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
   const cls = (x) => (x > 0.05 ? "pos" : x < -0.05 ? "neg" : "");
   const pct = (p) => (p >= 0.995 ? ">99%" : p <= 0.005 ? "<1%" : Math.round(p * 100) + "%");
-  const VIEWS = ["rankings", "games", "matchup", "playoff", "players", "draft", "record", "method"];
+  const VIEWS = ["home", "rankings", "games", "matchup", "playoff", "players", "draft", "record", "method"];
   let D = {};
   let LG = { nfl: false, level: "Division I", short: "D-I" };  // replaced by meta.league on load
   const teamById = {};
@@ -92,6 +92,26 @@
   function teamOptions(sel) {
     return D.teams.slice().sort((a, b) => (a.short || a.name).localeCompare(b.short || b.name))
       .map((t) => '<option value="' + t.id + '"' + (t.id === sel ? " selected" : "") + ">" + esc(t.short || t.name) + "</option>").join("");
+  }
+
+  function home(main) {
+    const now = Date.now();
+    const up = D.games.filter((g) => teamById[g.home] && teamById[g.away]).slice().sort((a, b) => new Date(a.start) - new Date(b.start));
+    const next = up.filter((g) => !g.start || new Date(g.start) >= now - 4 * 3600e3).slice(0, 6);
+    const top = D.teams.slice().sort((a, b) => a.rank - b.rank).slice(0, 10);
+    const pic = D.picture || D.bracket || D.playoff;
+    main.innerHTML = '<div><h1>' + esc(LG.short) + ' at a glance</h1><p class="lede">Team ratings, projected scores and win chances for the ' + esc(D.meta.season) + ' season, refit every morning from play-by-play. Ratings are expected margin in points against an average ' + esc(LG.level) + ' team.</p></div>' +
+      '<h2>Next games</h2>' + (next.length ? '<div class="grid">' + next.map(gameCard).join("") + "</div>" : '<p class="lede">No games on the schedule right now.</p>') +
+      '<p><a class="more-link" href="#games">All upcoming games →</a></p>' +
+      '<div class="cols2"><div><h2>Top 10 teams</h2><div class="table-box"><table><tbody>' +
+      top.map((t) => '<tr><td>' + t.rank + '</td><td class="l name">' + teamLink(t.id, true) + '</td><td>' + t.w + "-" + t.l + '</td><td class="' + cls(t.net) + '">' + sgn(t.net) + "</td></tr>").join("") +
+      '</tbody></table></div><p><a class="more-link" href="#rankings">Full ratings →</a></p></div>' +
+      '<div id="hm-side"><h2>Playoffs</h2><p class="lede">' + (pic ? "See who is in, who is on the bubble, and each team’s chance to advance." : "The playoff picture appears once the field is set.") + ' <a class="more-link" href="#playoff">Playoff picture →</a></p>' +
+      '<h2>Track record</h2><div id="hm-rec"><p class="lede">Loading…</p></div></div></div>';
+    fetch("data/record.json").then((r) => (r.ok ? r.json() : null)).then((R) => {
+      const el = $("#hm-rec"); if (!el) return;
+      el.innerHTML = R && R.n ? '<p class="lede">Of ' + R.n + " graded predictions, the model picked the winner " + R.hit + " times (" + Math.round((100 * R.hit) / R.n) + '%). <a class="more-link" href="#record">How it has done →</a></p>' : '<p class="lede">Graded predictions appear after the first saved games are played.</p>';
+    }).catch(() => { const el = $("#hm-rec"); if (el) el.innerHTML = ""; });
   }
 
   function rankings(main) {
@@ -857,10 +877,10 @@
   function record(main) { return window.SBN_record(main, teamById); }
 
   function route() {
-    let h = location.hash.slice(1) || "rankings";
+    let h = location.hash.slice(1) || "home";
     if (!LG.nfl && (h === "players" || h === "draft" || h.startsWith("player-"))) h = "rankings";
     if (LG.nfl && h === "draft") h = "rankings";
-    const view = h.startsWith("team-") ? "rankings" : h.startsWith("player-") ? "players" : (h.startsWith("game-") || h.startsWith("vs-")) ? "games" : VIEWS.includes(h) ? h : "rankings";
+    const view = h.startsWith("team-") ? "rankings" : h.startsWith("player-") ? "players" : (h.startsWith("game-") || h.startsWith("vs-")) ? "games" : VIEWS.includes(h) ? h : "home";
     document.querySelectorAll(".tabs a").forEach((a) => {
       if (a.getAttribute("href") === "#" + view) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -871,7 +891,7 @@
     else if (h.startsWith("player-")) playerPage($("#main"), h.slice(7));
     else if (h.startsWith("game-")) gamePage($("#main"), h.slice(5));
     else if (h.startsWith("vs-")) { const [a, b, n] = h.slice(3).split("-"); matchupPage($("#main"), a, b, n === "n", null); }
-    else ({ rankings, games, matchup, playoff, players, draft, record, method })[view]($("#main"));
+    else ({ home, rankings, games, matchup, playoff, players, draft, record, method })[view]($("#main"));
     window.scrollTo(0, 0);
   }
 
