@@ -1,0 +1,5 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910098,2026-12-13,False,False,True,17,2,105,115,2026-12-13T20:00Z,29|26|22|28,23|24|44|24,Sean Wright|Jacyn Goble|Tyler Ricks,17548,
+401910099,2026-12-13,False,False,True,25,28,116,110,2026-12-13T20:30Z,27|32|26|31,26|28|34|22,Mark Lindsay|Karl Lane|Dannica Baroody,18203,
+401910100,2026-12-13,False,False,True,11,8,122,108,2026-12-13T22:00Z,23|41|29|29,24|29|28|27,Marat Kogut|Marc Davis|Biniam Maru,17274,
+401910101,2026-12-13,False,False,True,4,10,115,107,2026-12-13T23:00Z,25|30|35|25,29|24|36|18,Dedric Taylor|Justin Van Duyne|Nate Green,18836,
