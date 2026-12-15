@@ -3,3 +3,5 @@ game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts
 401910099,2026-12-13,False,False,True,25,28,116,110,2026-12-13T20:30Z,27|32|26|31,26|28|34|22,Mark Lindsay|Karl Lane|Dannica Baroody,18203,
 401910100,2026-12-13,False,False,True,11,8,122,108,2026-12-13T22:00Z,23|41|29|29,24|29|28|27,Marat Kogut|Marc Davis|Biniam Maru,17274,
 401910101,2026-12-13,False,False,True,4,10,115,107,2026-12-13T23:00Z,25|30|35|25,29|24|36|18,Dedric Taylor|Justin Van Duyne|Nate Green,18836,
+401910102,2026-12-13,False,False,True,24,12,111,106,2026-12-14T00:00Z,15|29|26|27|14,36|26|15|20|9,Eric Lewis|John Goble|Che Flores,18481,
+401910103,2026-12-13,False,False,True,23,3,110,122,2026-12-14T02:00Z,27|27|24|32,27|41|24|30,Bill Kennedy|Zach Zarba|J.T. Orr,16244,

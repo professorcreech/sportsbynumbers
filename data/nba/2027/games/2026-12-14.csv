@@ -1,0 +1,12 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910104,2026-12-14,False,False,True,30,28,110,99,2026-12-15T00:00Z,23|30|29|28,28|21|29|21,Tony Brothers|Andy Nagy|John Conley,16574,
+401910105,2026-12-14,False,False,True,8,17,106,108,2026-12-15T00:00Z,28|24|29|25,22|30|25|31,Justin Van Duyne|Robert Hussey|Jenna Reneau,18962,
+401910106,2026-12-14,False,False,True,19,20,133,101,2026-12-15T00:00Z,34|34|33|32,29|23|23|26,Kevin Scott|J.B. DeRosa|Pat O'Connell,18846,
+401910107,2026-12-14,False,False,True,2,27,134,103,2026-12-15T00:30Z,40|31|33|30,22|25|29|27,Ed Malloy|Courtney Kirkland|Matt Kallio,19156,
+401910108,2026-12-14,False,False,True,4,14,120,125,2026-12-15T01:00Z,33|24|34|29,27|47|28|23,Brian Forte|Jason Goldenberg|Evan Scott,18274,
+401910109,2026-12-14,False,False,True,6,15,119,104,2026-12-15T01:00Z,20|28|40|31,26|26|24|28,Che Flores|Tre Maddox|Gediminas Petraitis,19235,
+401910110,2026-12-14,False,False,True,29,9,135,129,2026-12-15T01:00Z,43|24|34|34,34|29|35|31,Josh Tiven|CJ Washington|Natalie Sago,15573,
+401910111,2026-12-14,False,False,True,10,18,107,113,2026-12-15T01:30Z,24|32|23|28,31|24|37|21,Scott Foster|Aaron Smith|Mousa Dagher,18055,
+401910112,2026-12-14,False,False,True,21,1,124,106,2026-12-15T02:00Z,29|35|37|23,31|27|23|25,Rodney Mott|Sean Corbin|Ben Taylor,17071,
+401910113,2026-12-14,False,False,True,26,16,115,119,2026-12-15T02:00Z,23|19|37|36,35|26|27|31,Mitchell Ervin|Scott Twardoski|Sha'Rae Mitchell,17867,
+401910114,2026-12-14,False,False,True,13,3,111,103,2026-12-15T03:00Z,28|29|22|32,30|25|26|22,Brett Nansel|Ray Acosta|John Butler,18717,

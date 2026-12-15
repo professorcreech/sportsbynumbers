@@ -2,6 +2,7 @@ game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts
 401921705,2026-12-13,True,False,True,248,99,63,76,2026-12-13T20:30Z,35|28,34|42,Doug Shows|Tony Padilla|Courtney Green,11710,
 401921136,2026-12-13,True,False,True,2641,30,63,69,2026-12-13T19:00Z,34|29,36|33,Darron George|Mike Reed|Doug Sirmons,6435,
 401920432,2026-12-13,False,False,True,258,2717,92,54,2026-12-13T17:00Z,43|49,23|31,Tim Clougherty|A.J. Desai|Isaac Barnett,12448,
+401921890,2026-12-13,False,True,True,264,26,78,91,2026-12-14T01:00Z,36|42,55|36,Kevin Brill|Keith Kimble|Steve McJunkins,8425,
 401922214,2026-12-13,False,False,True,526,2016,87,76,2026-12-13T17:00Z,36|51,28|48,Jon Broska|Chris Merlo|Andrew Casas,1240,
 401921246,2026-12-13,False,False,True,2697,2426,73,76,2026-12-13T18:00Z,45|28,40|36,Mick Fieldbinder|Freddie Williams|Byron Rosier,1724,
 401920386,2026-12-13,False,False,True,259,2515,86,48,2026-12-13T18:00Z,34|52,21|27,Ron Groover|Roger Ayers|Jemel Spearman,5716,
@@ -33,3 +34,4 @@ game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts
 401919789,2026-12-13,False,False,True,2217,2330,75,63,2026-12-13T22:00Z,43|32,25|38,Mike Roberts|Matt Potter|Michael Nardone,1358,
 401920729,2026-12-13,False,False,True,2294,2710,76,49,2026-12-13T23:00Z,35|41,21|28,Verne Harris|Rob Kueneman|Brian McNutt,11344,
 401909779,2026-12-13,False,False,True,66,2428,93,42,2026-12-13T23:00Z,44|49,14|28,Deron White|John Gaffney|Clarence Armstrong,13966,
+401917571,2026-12-13,True,False,True,2351,2377,56,75,2026-12-14T00:00Z,27|29,36|39,Layne Barney|Leslie Jones|De Selle Dean,0,

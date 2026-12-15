@@ -1,2 +1,6 @@
 game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401862844,2026-12-12,2026-12-12T20:00Z,15,2,True,True,True,349,2426,Army,Navy,27,24,,East Rutherford,NJ,False,,,,,,,82312
 401874421,2026-12-12,2026-12-12T17:00Z,1,3,True,True,False,2569,2504,SC State,Prairie View,34,51,Cricket Celebration Bowl,Atlanta,GA,True,,,,,,,30012
+401934112,2026-12-12,2026-12-12T17:00Z,15,2,True,False,False,2571,2754,S Dakota St,Youngstown St,33,23,FCS Championship - Quarterfinals,Brookings,SD,False,,,,,,,7809
+401934114,2026-12-12,2026-12-12T20:00Z,15,2,True,False,False,2617,2046,SF Austin,Austin Peay,49,25,FCS Championship - Quarterfinals,Nacogdoches,TX,False,,,,,,,8234
+401934113,2026-12-12,2026-12-13T00:45Z,15,2,True,False,False,2627,233,Tarleton St,South Dakota,31,38,FCS Championship - Quarterfinals,Stephenville,TX,False,,,,,,,19787
