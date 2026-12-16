@@ -308,3 +308,7 @@ details.more .table-box { border: 0; background: transparent; }
 
 svg.trend { width: 100%; height: auto; max-width: 640px; display: block; margin: 6px 0 14px; }
 h3 { font-size: 14px; margin: 6px 0; }
+.gloss dt { font-weight: 700; margin-top: 12px; }
+.gloss dd { margin: 2px 0 0; color: var(--muted); }
+.prose ul { padding-left: 20px; } .prose li { margin: 6px 0; }
+footer a { color: var(--muted); }

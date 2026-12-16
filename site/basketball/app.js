@@ -138,7 +138,7 @@
     const byTot = pool.slice().sort((a, b) => b.total - a.total), rank = byTot.findIndex((x) => x.id === p.id) + 1;
     const t = teamById[p.team] || {};
     const kv = (a, b) => "<div><dt>" + a + "</dt><dd style='font-size:1.05rem'>" + b + "</dd></div>";
-    main.innerHTML = '<div><p class="note" style="margin:0"><a href="#players">← Players</a></p><h1>' + esc(p.name) + '</h1><p class="lede">' + (p.pos ? posLabel(p) + " · " : "") + (p.ht ? esc(p.ht) + " · " : "") + (t.name ? '<a href="#team-' + esc(t.id) + '">' + esc(t.name) + "</a>" : "") + "</p></div>" +
+    main.innerHTML = '<div><p class="note" style="margin:0"><a href="#players">← Players</a></p><h1>' + (t.color ? '<span class="dot" style="background:#' + esc(t.color) + ';width:16px;height:16px"></span>' : '') + esc(p.name) + '</h1><p class="lede">' + (p.pos ? posLabel(p) + " · " : "") + (p.ht ? esc(p.ht) + " · " : "") + (t.name ? '<a href="#team-' + esc(t.id) + '">' + esc(t.name) + "</a>" : "") + "</p></div>" +
       '<dl class="kv"><div><dt>Impact</dt><dd class="' + cls(p.total) + '">' + sgn(p.total, 1) + "</dd></div>" + kv("Rank", rank ? rank + '<span class="rk">of ' + pool.length + "</span>" : "–") +
       kv("Offense", sgn(p.off, 1)) + kv("Defense", sgn(p.def, 1)) + kv("Games", p.gp) + kv("Minutes", f1(p.mpg) + "/g") + "</dl>" +
       '<p class="lede" id="pf-sum"></p><h2>Skill profile</h2><p class="pbnote">Percentile among ' + pool.length + ' ' + esc(LG.level) + ' players with at least ' + minP + ' possessions. 50 is average; 90 means better than nine in ten.</p>' +

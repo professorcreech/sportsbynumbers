@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About the numbers · Sports by Numbers</title>
+<meta name="description" content="How to read the ratings, how accurate the predictions have been, and what the model cannot see.">
+<meta property="og:title" content="About the numbers · Sports by Numbers">
+<meta property="og:description" content="How to read the ratings, how accurate the predictions have been, and what the model cannot see.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="mast"><div class="wrap" style="padding-block:14px"><a class="brand" href="./">Sports <span class="num">by</span> Numbers</a>
+<nav class="sportnav" aria-label="Sport"><a href="basketball/">NCAAM</a><a href="nba/">NBA</a><a href="football/">CFB</a><a href="nfl/">NFL</a></nav></div></header>
+<div class="wrap"><main class="prose" style="max-width:72ch">
+<h1>About the numbers</h1>
+<p class="lede">What the figures mean, how well they have worked, and where they fall short.</p>
+
+<h2>How to read the numbers</h2>
+<dl class="gloss">
+<dt>Net rating</dt><dd>How many points per game (football) or per 100 possessions (basketball) a team is better than an average team, against an average opponent. +7 means about a touchdown better than average. It is offense minus defense.</dd>
+<dt>± (uncertainty)</dt><dd>How firm the rating is. A team at +7 ± 3 is probably between +4 and +10. Early in a season the ranges are wide; they narrow as games are played.</dd>
+<dt>Win chance</dt><dd>The share of times the home or away team would win if this game were played many times. 77% is not a guarantee: a 77% team loses about one game in four.</dd>
+<dt>Projected score</dt><dd>The model’s average expected score for each team. Real scores scatter widely around it, about two touchdowns in football.</dd>
+<dt>Player impact</dt><dd>For basketball, the points per 100 possessions a player adds over an average player, estimated from who was on the floor. For the NFL, a rating compared with other players at the same position, with a range that shows how sure we are.</dd>
+<dt>Percentile</dt><dd>50 is average; 90 means better than nine in ten players at that position.</dd>
+<dt>Preseason rating</dt><dd>The starting belief before a season, built from last season (and, in college, the roster). Games gradually take over from it.</dd>
+</dl>
+
+<h2>How accurate it has been</h2>
+<p>Every prediction is saved before the game starts and graded afterwards. Earlier games are re-predicted using only the games before each one, so none saw its own result. The table covers the whole current season.</p>
+<div class="table-box"><table id="acc"><thead><tr><th class="l">League</th><th>Games</th><th>Picked right</th><th>Average miss</th><th>Brier score</th></tr></thead><tbody><tr><td class="l" colspan="5">Loading…</td></tr></tbody></table></div>
+<p class="note">Average miss is in points. Brier score measures probability quality: a coin flip scores 0.25, and lower is better. College basketball looks strongest partly because home teams win about three games in four. The NFL and NBA are harder because teams are closer in strength.</p>
+
+<h2>What it cannot see</h2>
+<ul>
+<li><b>Most injuries.</b> Football adjusts for missing offensive players, and the NBA for all missing players. It cannot value a missing lineman or defender.</li>
+<li><b>Coaching, scheme and motivation.</b> Tested factors like rest, weather and travel add little, so they are mostly left out.</li>
+<li><b>Roster changes after the games are played.</b> A star traded or hurt today is reflected only as games arrive.</li>
+<li><b>Individual linemen and most defenders in college.</b> No public data measures their play, so the site does not rate them.</li>
+<li><b>Luck.</b> One game is close to a coin flip even for a clear favorite. Judge the ratings over many games.</li>
+</ul>
+
+<h2>How it works, briefly</h2>
+<p>Each team starts with an informed opinion from last season. Every game then moves that opinion, adjusted for the opponent and where the game was played, and the starting belief’s weight fades as evidence accumulates. Each sport’s Method tab explains its choices and the tests behind them.</p>
+</main><footer>Sports by Numbers</footer></div>
+<script>
+(function () {
+  var L = [["Men’s college basketball", "basketball"], ["NBA", "nba"], ["College football", "football"], ["NFL", "nfl"]], tb = document.querySelector("#acc tbody");
+  Promise.all(L.map(function (l) { return fetch(l[1] + "/data/record.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })).then(function (R) {
+    var h = "";
+    R.forEach(function (r, i) {
+      if (!r) return; var s = r.season && r.season.n ? r.season : r;
+      h += "<tr><td class='l'>" + L[i][0] + "</td><td>" + s.n.toLocaleString() + "</td><td>" + Math.round(100 * s.hit / s.n) + "%</td><td>" + s.mae.toFixed(1) + "</td><td>" + s.brier.toFixed(3) + "</td></tr>";
+    });
+    tb.innerHTML = h || "<tr><td class='l' colspan='5'>Not available right now.</td></tr>";
+  });
+})();
+</script>
+</body>
+</html>
