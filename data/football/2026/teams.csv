@@ -3,9 +3,9 @@ team_id,conf,name,abbr,short,div,color
 2226,American,Florida Atlantic Owls,FAU,FAU,FBS,003366
 235,American,Memphis Tigers,MEM,Memphis,FBS,004991
 249,American,North Texas Mean Green,UNT,North Texas,FBS,068f33
+202,American,Tulsa Golden Hurricane,TLSA,Tulsa,FBS,003595
 349,American,Army Black Knights,ARMY,Army,FBS,000000
 151,American,East Carolina Pirates,ECU,East Carolina,FBS,582c83
-202,American,Tulsa Golden Hurricane,TLSA,Tulsa,FBS,003595
 58,American,South Florida Bulls,USF,South Florida,FBS,006747
 2655,American,Tulane Green Wave,TULN,Tulane,FBS,006747
 5,American,UAB Blazers,UAB,UAB,FBS,1a5632
@@ -67,8 +67,8 @@ team_id,conf,name,abbr,short,div,color
 2335,usa,Liberty Flames,LIB,Liberty,FBS,0a254e
 55,usa,Jacksonville State Gamecocks,JXST,Jax State,FBS,cc0000
 2393,usa,Middle Tennessee Blue Raiders,MTSU,MTSU,FBS,036eb7
-338,usa,Kennesaw State Owls,KENN,Kennesaw St,FBS,fdbb30
 48,usa,Delaware Blue Hens,DEL,Delaware,FBS,00539f
+338,usa,Kennesaw State Owls,KENN,Kennesaw St,FBS,fdbb30
 2229,usa,Florida International Panthers,FIU,FIU,FBS,091f3f
 98,usa,Western Kentucky Hilltoppers,WKU,Western KY,FBS,e13a3e
 2623,usa,Missouri State Bears,MOST,Missouri St,FBS,5e0009
