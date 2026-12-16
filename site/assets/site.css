@@ -305,3 +305,6 @@ details.more .table-box { border: 0; background: transparent; }
 .themebtn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font-size: 15px; line-height: 1; cursor: pointer; }
 .themebtn:hover { border-color: var(--accent); }
 .themebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+svg.trend { width: 100%; height: auto; max-width: 640px; display: block; margin: 6px 0 14px; }
+h3 { font-size: 14px; margin: 6px 0; }

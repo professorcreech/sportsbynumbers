@@ -106,7 +106,8 @@
       top.map((t) => '<tr><td>' + t.rank + '</td><td class="l name">' + teamLink(t.id, true) + '</td><td>' + t.w + "-" + t.l + '</td><td class="' + cls(t.net) + '">' + sgn(t.net) + "</td></tr>").join("") +
       '</tbody></table></div><p><a class="more-link" href="#rankings">Full ratings →</a></p></div>' +
       '<div id="hm-side"><h2>Playoffs</h2><p class="lede">' + (pic ? "See who is in, who is on the bubble, and each team’s chance to advance." : "The playoff picture appears once the field is set.") + ' <a class="more-link" href="#playoff">Playoff picture →</a></p>' +
-      '<h2>Track record</h2><div id="hm-rec"><p class="lede">Loading…</p></div></div></div>';
+      '<h2>Track record</h2><div id="hm-rec"><p class="lede">Loading…</p></div></div></div><div id="hm-mv"></div>';
+    loadTrend().then((T) => { const el = $("#hm-mv"); const h = window.SBN_movers(T, teamById, (id) => teamLink(id, true), 2); if (el && h) el.innerHTML = "<h2>Biggest rating changes, last two weeks</h2>" + h; });
     fetch("data/record.json").then((r) => (r.ok ? r.json() : null)).then((R) => {
       const el = $("#hm-rec"); if (!el) return;
       const S = R && R.season && R.season.n > R.n ? R.season : R;
@@ -538,6 +539,9 @@
     parts.forEach(([k, l]) => table($("#tp-" + k), playerCols(k, false), l, "rank"));
   }
 
+  let TREND;
+  function loadTrend() { return TREND || (TREND = fetch("data/trend.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)); }
+
   async function teamPage(main, id) {
     const t = teamById[id];
     if (!t) { main.innerHTML = '<p class="lede">That team isn’t in the current ratings. <a href="#rankings">Back to rankings</a></p>'; return; }
@@ -546,7 +550,9 @@
       esc([t.conf, LG.nfl ? "" : t.div].filter(Boolean).join(" · ")) + " · " + t.w + "-" + t.l + "</p></div>" +
       '<dl class="kv"><div><dt>Rank</dt><dd>' + t.rank + "</dd></div><div><dt>Net</dt><dd class='" + cls(t.net) + "'>" + sgn(t.net) + "</dd></div><div><dt>Offense</dt><dd>" + f1(t.o) + '<span class="rk">' + t.o_rank +
       "</span></dd></div><div><dt>Defense</dt><dd>" + f1(t.d) + '<span class="rk">' + t.d_rank + "</span></dd></div></dl>" +
+      '<div id="t-trend"></div>' +
       (up.length ? "<h2>Next up</h2><div class='grid'>" + up.map(gameCard).join("") + "</div>" : "") + '<div id="t-bal"><p class="lede">Loading unit profile…</p></div>';
+    loadTrend().then((T) => { const el = $("#t-trend"); if (el && T && T.t[id]) el.innerHTML = "<h2>Rating by week</h2><p class='pbnote'>Net rating after each week of games (points per game against an average team, refit with only the games played by then).</p>" + window.SBN_trend(T, id, "points"); });
     const S = await loadStats();
     const box = $("#t-bal");
     if (!box) return;

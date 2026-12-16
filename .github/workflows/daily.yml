@@ -170,6 +170,15 @@ jobs:
           SBN_LEAGUE=nba python -m tools.replay --engine basketball --back 0
           SBN_LEAGUE=ncaam python -m tools.replay --engine basketball --back 0
 
+      - name: Weekly rating history (team-page charts)
+        timeout-minutes: 15
+        continue-on-error: true   # must never block the update
+        run: |
+          SBN_LEAGUE=nfl python -m tools.trend --engine football
+          SBN_LEAGUE=ncaaf python -m tools.trend --engine football
+          SBN_LEAGUE=nba python -m tools.trend --engine basketball
+          SBN_LEAGUE=ncaam python -m tools.trend --engine basketball
+
       - name: Prediction record
         continue-on-error: true   # grading must never block the update
         run: python -m tools.ledger
