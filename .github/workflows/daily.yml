@@ -178,6 +178,8 @@ jobs:
           SBN_LEAGUE=ncaaf python -m tools.trend --engine football
           SBN_LEAGUE=nba python -m tools.trend --engine basketball
           SBN_LEAGUE=ncaam python -m tools.trend --engine basketball
+          SBN_LEAGUE=nba python -m tools.player_trend
+          SBN_LEAGUE=ncaam python -m tools.player_trend
 
       - name: Prediction record
         continue-on-error: true   # grading must never block the update

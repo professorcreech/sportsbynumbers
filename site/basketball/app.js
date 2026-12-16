@@ -141,7 +141,7 @@
     main.innerHTML = '<div><p class="note" style="margin:0"><a href="#players">← Players</a></p><h1>' + (t.color ? '<span class="dot" style="background:#' + esc(t.color) + ';width:16px;height:16px"></span>' : '') + esc(p.name) + '</h1><p class="lede">' + (p.pos ? posLabel(p) + " · " : "") + (p.ht ? esc(p.ht) + " · " : "") + (t.name ? '<a href="#team-' + esc(t.id) + '">' + esc(t.name) + "</a>" : "") + "</p></div>" +
       '<dl class="kv"><div><dt>Impact</dt><dd class="' + cls(p.total) + '">' + sgn(p.total, 1) + "</dd></div>" + kv("Rank", rank ? rank + '<span class="rk">of ' + pool.length + "</span>" : "–") +
       kv("Offense", sgn(p.off, 1)) + kv("Defense", sgn(p.def, 1)) + kv("Games", p.gp) + kv("Minutes", f1(p.mpg) + "/g") + "</dl>" +
-      '<p class="lede" id="pf-sum"></p><h2>Skill profile</h2><p class="pbnote">Percentile among ' + pool.length + ' ' + esc(LG.level) + ' players with at least ' + minP + ' possessions. 50 is average; 90 means better than nine in ten.</p>' +
+      '<p class="lede" id="pf-sum"></p><div id="pf-trend"></div><h2>Skill profile</h2><p class="pbnote">Percentile among ' + pool.length + ' ' + esc(LG.level) + ' players with at least ' + minP + ' possessions. 50 is average; 90 means better than nine in ten.</p>' +
       '<div class="controls"><div class="field"><label for="pf-cmp">Compare with</label><select id="pf-cmp"><option value="">No one</option>' +
       byTot.filter((x) => x.id !== p.id).slice(0, 150).map((x) => '<option value="' + esc(x.id) + '">' + esc(x.name) + " (" + esc((teamById[x.team] || {}).short || "") + ")</option>").join("") + "</select></div></div><div id='pf-bars'></div>" +
       "<h2>Observed</h2><div class='table-box'><table class='cmpct'><thead><tr><th>PPG</th><th>TS%</th><th>Poss</th><th>3P%</th><th>Prior</th></tr></thead><tbody><tr><td>" + f1(p.ppg) + "</td><td>" + (p.ts == null ? "–" : (p.ts * 100).toFixed(1)) + "</td><td>" + p.poss + "</td><td>" + (p.tp_pct == null ? "–" : (p.tp_pct * 100).toFixed(1)) + "</td><td>" + sgn(p.prior, 2) + "</td></tr></tbody></table></div>" +
@@ -152,6 +152,12 @@
       $("#pf-sum").textContent = window.SBN_strengths(rows(null).filter((x, i) => i > 2));
     };
     $("#pf-cmp").addEventListener("change", draw); draw();
+    fetch("data/player_trend.json").then((r) => (r.ok ? r.json() : null)).then((T) => {
+      const e = T && T.p && T.p[p.id], el = $("#pf-trend");
+      if (!e || !el) return;
+      const h = window.SBN_trend({ dates: T.dates.slice(e.s), t: { x: e.v } }, "x", "points per 100 possessions");
+      if (h) el.innerHTML = "<h2>Impact by week</h2><p class='pbnote'>Impact after each week of games, refit with only the games played by then. Early weeks lean on the preseason projection, so they move less.</p>" + h;
+    }).catch(() => {});
   }
 
   function rankings(main) {
