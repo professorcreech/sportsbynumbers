@@ -1,0 +1,9 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401919854,2026-12-15,False,False,True,284,2517,100,46,2026-12-15T16:00Z,46|54,20|26,Evon Burroughs|Matt Lavigne|Josean Vega,1301,
+401929361,2026-12-15,False,False,True,250,2326,102,60,2026-12-15T17:00Z,45|57,27|33,Jeffrey Johnson|Doug George|Trent  Dews,2702,
+401928349,2026-12-15,False,False,True,2506,2019,107,65,2026-12-15T17:00Z,45|62,35|30,Nathan Quick|Kurt Tackett|Ryan Sanders,390,
+401926119,2026-12-15,False,False,True,2535,2081,86,51,2026-12-15T17:00Z,41|45,12|39,Donta Carter|Michael Swoboda|Christian Smith,837,
+401926121,2026-12-15,False,False,True,2504,2637,103,51,2026-12-15T22:00Z,46|57,27|24,Ross Cullins|Adrian  Judie|Jarrett Howell,142,
+401924885,2026-12-15,False,False,True,2405,2561,77,78,2026-12-15T22:00Z,40|37,40|38,Sean Hull|Michael Nardone|Ed Corliss,1390,
+401920968,2026-12-15,False,False,True,2413,2453,80,69,2026-12-15T22:00Z,42|38,26|43,Kyle Bottoms|Nick Meyer|James Gibson,1007,
+401916322,2026-12-15,False,False,True,194,2619,99,76,2026-12-15T23:00Z,39|60,34|42,Mike Littlewood|Tim Comer|Daniel Nguyen,9229,
