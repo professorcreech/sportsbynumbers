@@ -1,5 +1,5 @@
 """College football: walk-forward game predictions with the preseason prior shifted by returning production and incoming transfers.
-SBN_LEAGUE=ncaaf python -m tests.returning_replay   (needs /tmp/returning.csv from tests/returning_test.py)
+SBN_LEAGUE=ncaaf python -m tests.returning_replay   (needs /tmp/returning.csv from tests/returning_study.py)
 Shift coefficients are fit on seasons before the one being predicted."""
 from datetime import date, timedelta
 import numpy as np, pandas as pd

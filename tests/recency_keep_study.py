@@ -1,5 +1,5 @@
 """Recency half-life (all leagues) and how much of last season carries over (football). SBN_LEAGUE=<nfl|ncaaf|nba|ncaam>
-Walk-forward like tests/prior_weight_test.py; paired against the current setting."""
+Walk-forward like tests/prior_weight_study.py; paired against the current setting."""
 from __future__ import annotations
 import os
 from datetime import date, timedelta

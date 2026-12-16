@@ -52,7 +52,10 @@ def prior_for(season: int) -> dict:
     if not (prev / "games").exists():
         return {}
     tm_p, g_p, _ = load(season - 1)
-    return teams.last_season_prior(g_p, tm_p) if len(g_p) else {}
+    if not len(g_p):
+        return {}
+    from . import returning
+    return returning.apply(teams.last_season_prior(g_p, tm_p), season)
 
 
 def _polls(season: int) -> dict:

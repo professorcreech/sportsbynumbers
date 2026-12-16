@@ -1,5 +1,5 @@
 """Does college football's returning offensive production (and incoming transfers' production) explain the change in a team's rating?
-python -m tests.returning_test /tmp/claude-0/cf
+python -m tests.returning_study /tmp/claude-0/cf
 Team rating = ridge on final-score margins per season (points/game). Features known before a season:
   ret  = share of last season's offensive yards (rush+rec+pass, by team) from players who are on the same team this season
   tin  = last-season yards (at their old schools) of players who arrive from other teams, as a share of this team's last-season yards

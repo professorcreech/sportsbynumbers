@@ -1,5 +1,5 @@
 """Does a quarterback change move a team's next-season rating because it is a change, or because of the QB's skill?
-PYTHONPATH=. python -m tests.qb_change_test /tmp/claude-0/nv
+PYTHONPATH=. python -m tests.qb_change_study /tmp/claude-0/nv
 For each team-season 2017+: residual = this season's team rating - keep * last season's team rating.
 Regressors known before the season: change flag (Week-1 starter is not last season's main passer), and
 dQB = (incoming starter's pre-season rating) - (outgoing main passer's pre-season rating), both from data before the season.

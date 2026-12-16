@@ -1,4 +1,4 @@
-"""How much should the preseason opinion count, and should it fade?  SBN_LEAGUE=<nfl|ncaaf|nba|ncaam> python -m tests.prior_weight_test
+"""How much should the preseason opinion count, and should it fade?  SBN_LEAGUE=<nfl|ncaaf|nba|ncaam> python -m tests.prior_weight_study
 
 Walk-forward: for each game day, refit on earlier games only and predict that day, for several settings of the
 preseason prior's strength.  Prior = last season's final ratings (what tools/replay.py uses).  Paired comparison
