@@ -55,4 +55,21 @@
     return "<div class='cols2'><div><h3>Rising</h3><div class='table-box'><table><tbody>" + rows.slice(0, 5).map(row).join("") + "</tbody></table></div></div>" +
       "<div><h3>Falling</h3><div class='table-box'><table><tbody>" + rows.slice(-5).reverse().map(row).join("") + "</tbody></table></div></div></div>";
   };
+
+  // bars of a per-season rate; rows: [{label, v, n}]. Raw, unshrunk numbers, so thin seasons are drawn lighter.
+  window.SBN_seasonbars = function (rows) {
+    rows = rows.filter((r) => r.v != null && !isNaN(r.v));
+    if (rows.length < 2) return "";
+    const W = 600, H = 150, L = 40, B = 26, Tp = 14, bw = Math.min(54, (W - L - 10) / rows.length - 10);
+    const m = Math.max.apply(null, rows.map((r) => Math.abs(r.v)).concat([0.05])) * 1.15, mid = Tp + (H - Tp - B) / 2, k = (H - Tp - B) / 2 / m;
+    const maxn = Math.max.apply(null, rows.map((r) => r.n || 0).concat([1]));
+    const bars = rows.map((r, i) => {
+      const x = L + 10 + i * ((W - L - 10) / rows.length), h = Math.abs(r.v) * k, y = r.v >= 0 ? mid - h : mid;
+      const thin = (r.n || 0) < 0.4 * maxn;
+      return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="3" fill="' + (r.v >= 0 ? "var(--pos)" : "var(--neg)") + '" opacity="' + (thin ? 0.45 : 1) + '"><title>' + r.label + ": " + (r.v > 0 ? "+" : "") + r.v.toFixed(2) + (r.n ? " (" + r.n + " plays)" : "") + "</title></rect>" +
+        '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + r.label + "</text>" +
+        '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (r.v >= 0 ? y - 4 : y + h + 12).toFixed(1) + '" text-anchor="middle" font-size="11" fill="var(--fg)">' + (r.v > 0 ? "+" : "") + r.v.toFixed(2) + "</text>";
+    }).join("");
+    return '<svg class="trend" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="EPA per play by season"><line x1="' + L + '" x2="' + (W - 6) + '" y1="' + mid + '" y2="' + mid + '" stroke="var(--line)"/>' + bars + '</svg><p class="pbnote">Expected points added per play, by season, before any shrinkage toward average. Lighter bars are seasons with few plays.</p>';
+  };
 })();
