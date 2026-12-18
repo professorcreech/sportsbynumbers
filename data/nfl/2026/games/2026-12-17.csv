@@ -1,0 +1,2 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401873124,2026-12-17,2026-12-18T01:15Z,15,2,True,False,False,24,25,Chargers,49ers,21,31,,Inglewood,CA,False,,,,,Trawick Boger|Adrian Hill|Tim Podraza|Greg Steed|Roy Ellison|Danny Short|Glen Fucik,Adrian Hill,72740

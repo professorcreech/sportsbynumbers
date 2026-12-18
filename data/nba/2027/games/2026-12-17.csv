@@ -1,0 +1,4 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910130,2026-12-17,False,False,True,11,22,100,108,2026-12-18T00:00Z,16|31|25|28,27|35|21|25,Brian Forte|Brett Nansel|Andy Nagy,16846,
+401910131,2026-12-17,False,False,True,20,6,111,108,2026-12-18T00:00Z,25|34|29|23,27|28|30|23,Eric Lewis|Sean Wright|Tyler Ricks,21297,
+401910132,2026-12-17,False,False,True,7,1,115,122,2026-12-18T02:00Z,36|30|25|24,22|34|35|31,Brent Barnaky|Marc Davis|Brent Haskill,19520,
