@@ -1,0 +1,4 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401874295,2026-12-18,2026-12-19T01:00Z,1,3,True,False,False,252,84,BYU,Indiana,31,21,College Football Playoff First Round Game,Provo,UT,False,,,,,,,65462
+401874406,2026-12-18,2026-12-18T19:30Z,1,3,True,True,False,333,2132,Alabama,Cincinnati,37,27,Union Home Mortgage Gasparilla Bowl,Tampa,FL,False,,,,,,,18851
+401874405,2026-12-18,2026-12-18T16:00Z,1,3,True,False,False,2226,41,FAU,UConn,17,42,CURE Auto Insurance Boca Raton Bowl,Boca Raton,FL,False,,,,,,,12726

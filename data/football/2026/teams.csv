@@ -1,8 +1,8 @@
 team_id,conf,name,abbr,short,div,color
 2636,American,UTSA Roadrunners,UTSA,UTSA,FBS,0c2340
-2226,American,Florida Atlantic Owls,FAU,FAU,FBS,003366
 235,American,Memphis Tigers,MEM,Memphis,FBS,004991
 249,American,North Texas Mean Green,UNT,North Texas,FBS,068f33
+2226,American,Florida Atlantic Owls,FAU,FAU,FBS,003366
 202,American,Tulsa Golden Hurricane,TLSA,Tulsa,FBS,003595
 349,American,Army Black Knights,ARMY,Army,FBS,000000
 151,American,East Carolina Pirates,ECU,East Carolina,FBS,582c83
@@ -46,8 +46,8 @@ team_id,conf,name,abbr,short,div,color
 277,big12,West Virginia Mountaineers,WVU,West Virginia,FBS,eaaa00
 2305,big12,Kansas Jayhawks,KU,Kansas,FBS,0051ba
 2306,big12,Kansas State Wildcats,KSU,Kansas St,FBS,330a57
-84,big10,Indiana Hoosiers,IU,Indiana,FBS,970310
 2294,big10,Iowa Hawkeyes,IOWA,Iowa,FBS,231f20
+84,big10,Indiana Hoosiers,IU,Indiana,FBS,970310
 26,big10,UCLA Bruins,UCLA,UCLA,FBS,2774ae
 30,big10,USC Trojans,USC,USC,FBS,9d2235
 194,big10,Ohio State Buckeyes,OSU,Ohio State,FBS,ba0c2f
