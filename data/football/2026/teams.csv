@@ -31,8 +31,8 @@ team_id,conf,name,abbr,short,div,color
 25,acc,California Golden Bears,CAL,California,FBS,041e42
 59,acc,Georgia Tech Yellow Jackets,GT,Georgia Tech,FBS,b3a369
 254,big12,Utah Utes,UTAH,Utah,FBS,be0000
-2641,big12,Texas Tech Red Raiders,TTU,Texas Tech,FBS,da291c
 252,big12,BYU Cougars,BYU,BYU,FBS,0047ba
+2641,big12,Texas Tech Red Raiders,TTU,Texas Tech,FBS,da291c
 12,big12,Arizona Wildcats,ARIZ,Arizona,FBS,cc0033
 248,big12,Houston Cougars,HOU,Houston,FBS,c8102e
 197,big12,Oklahoma State Cowboys,OKST,Oklahoma St,FBS,fe5c00
@@ -108,8 +108,8 @@ team_id,conf,name,abbr,short,div,color
 265,pac12,Washington State Cougars,WSU,Washington St,FBS,a60f2d
 36,pac12,Colorado State Rams,CSU,Colorado St,FBS,004c23
 61,sec,Georgia Bulldogs,UGA,Georgia,FBS,ba0c2f
-2633,sec,Tennessee Volunteers,TENN,Tennessee,FBS,ff8200
 251,sec,Texas Longhorns,TEX,Texas,FBS,af5c37
+2633,sec,Tennessee Volunteers,TENN,Tennessee,FBS,ff8200
 333,sec,Alabama Crimson Tide,ALA,Alabama,FBS,9e1b32
 201,sec,Oklahoma Sooners,OU,Oklahoma,FBS,990000
 2,sec,Auburn Tigers,AUB,Auburn,FBS,002b5c

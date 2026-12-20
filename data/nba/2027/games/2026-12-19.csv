@@ -1,0 +1,5 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910145,2026-12-19,False,False,True,30,22,108,119,2026-12-19T23:00Z,20|36|27|23|2,26|23|32|25|13,James Capers|Tyler Ricks|Brandon Schwab,18540,
+401910146,2026-12-19,False,False,True,1,19,99,91,2026-12-20T00:00Z,18|39|20|22,22|28|21|20,Zach Zarba|Mark Lindsay|Scott Twardoski,15019,
+401910147,2026-12-19,False,False,True,6,4,128,107,2026-12-20T01:00Z,33|27|30|38,19|26|31|31,Brent Barnaky|Marc Davis|Agon Abazi,19519,
+401910148,2026-12-19,False,False,True,7,13,106,114,2026-12-20T02:00Z,34|26|26|20,26|35|23|30,Josh Tiven|Eric Dalen|Chelisa Painter,19520,

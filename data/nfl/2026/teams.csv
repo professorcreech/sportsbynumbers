@@ -1,8 +1,8 @@
 team_id,conf,name,abbr,short,div,color
+2,AFC,Buffalo Bills,BUF,Bills,NFL,00338d
 10,AFC,Tennessee Titans,TEN,Titans,NFL,4495d2
 24,AFC,Los Angeles Chargers,LAC,Chargers,NFL,0080c6
 15,AFC,Miami Dolphins,MIA,Dolphins,NFL,008e97
-2,AFC,Buffalo Bills,BUF,Bills,NFL,00338d
 7,AFC,Denver Broncos,DEN,Broncos,NFL,0a2343
 30,AFC,Jacksonville Jaguars,JAX,Jaguars,NFL,007487
 4,AFC,Cincinnati Bengals,CIN,Bengals,NFL,fb4f14
@@ -17,6 +17,7 @@ team_id,conf,name,abbr,short,div,color
 11,AFC,Indianapolis Colts,IND,Colts,NFL,003b75
 25,NFC,San Francisco 49ers,SF,49ers,NFL,aa0000
 22,NFC,Arizona Cardinals,ARI,Cardinals,NFL,a40227
+21,NFC,Philadelphia Eagles,PHI,Eagles,NFL,06424d
 1,NFC,Atlanta Falcons,ATL,Falcons,NFL,a71930
 18,NFC,New Orleans Saints,NO,Saints,NFL,d3bc8d
 3,NFC,Chicago Bears,CHI,Bears,NFL,0b1c3a
@@ -30,4 +31,3 @@ team_id,conf,name,abbr,short,div,color
 28,NFC,Washington Commanders,WSH,Commanders,NFL,5a1414
 27,NFC,Tampa Bay Buccaneers,TB,Buccaneers,NFL,bd1c36
 6,NFC,Dallas Cowboys,DAL,Cowboys,NFL,002a5c
-21,NFC,Philadelphia Eagles,PHI,Eagles,NFL,06424d
