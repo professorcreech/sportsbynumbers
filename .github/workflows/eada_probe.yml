@@ -12,24 +12,18 @@ jobs:
       - name: Describe files
         run: |
           python - <<'PY'
-          import glob, zipfile, io, pandas as pd
-          for zp in sorted(glob.glob('/tmp/EADA_*.zip')):
-              z = zipfile.ZipFile(zp)
-              for n in z.namelist():
-                  print('=====', zp, n)
-                  b = z.read(n)
-                  try:
-                      if n.lower().endswith(('.xlsx','.xls')):
-                          x = pd.read_excel(io.BytesIO(b), sheet_name=None)
-                          for k, df in x.items():
-                              print('--sheet', k, df.shape)
-                              print(list(df.columns))
-                              print(df.head(2).to_string()[:1500])
-                      elif n.lower().endswith('.csv'):
-                          df = pd.read_csv(io.BytesIO(b), encoding='latin1', low_memory=False)
-                          print(df.shape); print(list(df.columns))
-                          print(df.head(2).to_string()[:1500])
-                  except Exception as e:
-                      print('ERR', e)
-              break
+          import zipfile, io, pandas as pd
+          z = zipfile.ZipFile('/tmp/EADA_2024-2025.zip')
+          sc = pd.read_excel(io.BytesIO(z.read('schools.xlsx')))
+          il = pd.read_excel(io.BytesIO(z.read('instLevel.xlsx')))
+          print('SCHOOLS COLS'); print('|'.join(sc.columns))
+          print('INST COLS'); print('|'.join(il.columns))
+          print('SPORTSCODE values', sorted(sc.SPORTSCODE.dropna().unique().tolist()) if sc.SPORTSCODE.dtype!=object else sorted(sc.SPORTSCODE.astype(str).unique()))
+          print('CLASSIF', sc.classification_name.value_counts().head(12).to_dict())
+          t = sc[sc.institution_name.str.contains('Texas Tech|Ohio State University', na=False)]
+          for _, r in t[t.SPORTSCODE.astype(str).str.contains('Football|Basketball', na=False)].iterrows():
+              print('ROW', r.institution_name, r.SPORTSCODE, {k:v for k,v in r.items() if pd.notna(v) and k not in ('addr1_txt','addr2_txt','zip_text')})
+          t = il[il.institution_name.str.contains('Texas Tech', na=False)]
+          for _, r in t.iterrows():
+              print('INST', {k:v for k,v in r.items() if pd.notna(v)})
           PY
