@@ -1,0 +1,35 @@
+name: EADA probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas openpyxl
+      - run: python tools/eada_probe.py
+      - name: Describe files
+        run: |
+          python - <<'PY'
+          import glob, zipfile, io, pandas as pd
+          for zp in sorted(glob.glob('/tmp/EADA_*.zip')):
+              z = zipfile.ZipFile(zp)
+              for n in z.namelist():
+                  print('=====', zp, n)
+                  b = z.read(n)
+                  try:
+                      if n.lower().endswith(('.xlsx','.xls')):
+                          x = pd.read_excel(io.BytesIO(b), sheet_name=None)
+                          for k, df in x.items():
+                              print('--sheet', k, df.shape)
+                              print(list(df.columns))
+                              print(df.head(2).to_string()[:1500])
+                      elif n.lower().endswith('.csv'):
+                          df = pd.read_csv(io.BytesIO(b), encoding='latin1', low_memory=False)
+                          print(df.shape); print(list(df.columns))
+                          print(df.head(2).to_string()[:1500])
+                  except Exception as e:
+                      print('ERR', e)
+              break
+          PY
