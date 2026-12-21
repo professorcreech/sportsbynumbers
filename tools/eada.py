@@ -21,26 +21,18 @@ def get(url):
         return r.read()
 
 
-def newest():
-    lst = json.loads(get(BASE + "/fileList"))
-    best = None
-    for f in lst:
-        m = re.match(r"^EADA (\d{4})-(\d{4})\.zip$", f["FileName"])
-        if m and (best is None or int(m.group(2)) > best[0]):
-            best = (int(m.group(2)), f["FileName"])
-    return best
-
-
 def fetch():
-    end, fn = newest()
-    label = f"{end - 1}-{str(end)[2:]}"
-    print("newest EADA file:", fn, "->", label)
-    raw = None
-    for name in (fn.replace(" ", "_"), fn):
+    raw, label = None, None
+    for end in range(2028, 2016, -1):            # newest academic year that the Department has posted
+        fn = f"EADA_{end - 1}-{end}.zip"
         try:
-            raw = get(BASE + "/file?fileName=" + urllib.parse.quote(name)); break
+            raw = get(BASE + "/file?fileName=" + fn)
+            label = f"{end - 1}-{str(end)[2:]}"
+            print("downloaded", fn); break
         except Exception as e:
-            print("download failed for", name, e)
+            print("not available:", fn, e)
+    if raw is None:
+        sys.exit("no EADA file found")
     z = zipfile.ZipFile(io.BytesIO(raw))
     sc = pd.read_excel(io.BytesIO(z.read("schools.xlsx")))
     il = pd.read_excel(io.BytesIO(z.read("instLevel.xlsx")))
