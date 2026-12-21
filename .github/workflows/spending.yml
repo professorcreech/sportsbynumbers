@@ -1,0 +1,22 @@
+name: Athletics budgets (EADA)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 9 5 * *"   # monthly; the federal file changes about once a year
+permissions:
+  contents: write
+jobs:
+  spending:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas openpyxl
+      - run: python tools/eada.py fetch
+      - run: python tools/eada.py build
+      - name: Commit
+        run: |
+          git config user.name "sbn-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/spending site
+          git diff --cached --quiet || (git commit -m "Update athletics budgets" && git pull -q --rebase && git push)
