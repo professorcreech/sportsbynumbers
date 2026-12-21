@@ -1,0 +1,11 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910149,2026-12-20,False,False,True,17,27,105,102,2026-12-20T20:00Z,28|23|28|26,33|16|26|27,Brian Forte|Karl Lane|Dannica Baroody,17038,
+401910150,2026-12-20,False,False,True,28,10,108,106,2026-12-20T20:30Z,29|22|31|26,32|27|20|27,Tony Brothers|Brandon Adair|Jonathan Sterling,19800,
+401910151,2026-12-20,False,False,True,29,21,96,105,2026-12-20T21:00Z,23|26|25|22,22|26|34|23,James Williams|Simone Jelks|Robert Hussey,15812,
+401910152,2026-12-20,False,False,True,5,26,119,115,2026-12-20T23:00Z,25|40|23|31,33|29|28|25,Dedric Taylor|Ben Taylor|Jenna Reneau,19432,
+401910153,2026-12-20,False,False,True,14,23,119,107,2026-12-20T23:00Z,36|30|29|24,23|34|25|25,Bill Kennedy|Ray Acosta|Suyash Mehta,19743,
+401910154,2026-12-20,False,False,True,1,25,110,120,2026-12-21T00:00Z,24|28|31|27,29|25|37|29,Scott Foster|CJ Washington|Nate Cearley,15445,
+401910155,2026-12-20,False,False,True,3,24,96,109,2026-12-21T00:00Z,28|19|18|31,28|25|30|26,Phenizee Ransom|Nick Buchert|Natalie Sago,16232,
+401910156,2026-12-20,False,False,True,2,8,118,115,2026-12-21T01:00Z,33|32|26|27,37|26|29|23,Sean Wright|Brett Nansel|Mousa Dagher,19156,
+401910157,2026-12-20,False,False,True,15,9,101,116,2026-12-21T01:00Z,25|28|22|26,21|26|36|33,Courtney Kirkland|Matt Myers|Ashley Moyer-Gleich,17341,
+401910158,2026-12-20,False,False,True,12,11,124,132,2026-12-21T03:00Z,35|32|31|26,38|29|38|27,J.T. Orr|Tre Maddox|John Butler,16682,
