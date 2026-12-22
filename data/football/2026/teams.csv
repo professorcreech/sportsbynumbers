@@ -4,8 +4,8 @@ team_id,conf,name,abbr,short,div,color
 249,American,North Texas Mean Green,UNT,North Texas,FBS,068f33
 2226,American,Florida Atlantic Owls,FAU,FAU,FBS,003366
 202,American,Tulsa Golden Hurricane,TLSA,Tulsa,FBS,003595
-349,American,Army Black Knights,ARMY,Army,FBS,000000
 151,American,East Carolina Pirates,ECU,East Carolina,FBS,582c83
+349,American,Army Black Knights,ARMY,Army,FBS,000000
 58,American,South Florida Bulls,USF,South Florida,FBS,006747
 2655,American,Tulane Green Wave,TULN,Tulane,FBS,006747
 5,American,UAB Blazers,UAB,UAB,FBS,1a5632
@@ -79,8 +79,8 @@ team_id,conf,name,abbr,short,div,color
 2649,midam,Toledo Rockets,TOL,Toledo,FBS,0b2240
 193,midam,Miami (OH) RedHawks,M-OH,Miami OH,FBS,c41230
 195,midam,Ohio Bobcats,OHIO,Ohio,FBS,154734
-2711,midam,Western Michigan Broncos,WMU,W Michigan,FBS,532e1f
 2084,midam,Buffalo Bulls,BUF,Buffalo,FBS,005bbb
+2711,midam,Western Michigan Broncos,WMU,W Michigan,FBS,532e1f
 2117,midam,Central Michigan Chippewas,CMU,C Michigan,FBS,4c0027
 113,midam,Massachusetts Minutemen,MASS,UMass,FBS,881c1c
 2199,midam,Eastern Michigan Eagles,EMU,E Michigan,FBS,006938

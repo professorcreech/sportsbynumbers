@@ -1,0 +1,11 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910159,2026-12-21,False,False,True,30,20,107,96,2026-12-22T00:00Z,27|34|26|20,30|25|16|25,Scott Foster|Jonathan Sterling|Nate Cearley,19693,
+401910160,2026-12-21,False,False,True,5,18,107,100,2026-12-22T00:00Z,31|22|22|32,22|25|19|34,Marc Davis|Mousa Dagher|Biniam Maru,19432,
+401910161,2026-12-21,False,False,True,19,23,136,103,2026-12-22T00:00Z,38|32|41|25,24|25|27|27,Mitchell Ervin|Nick Buchert|Evan Scott,17578,
+401910162,2026-12-21,False,False,True,17,22,112,95,2026-12-22T00:30Z,32|31|33|16,26|23|26|20,Mark Lindsay|Nate Green|JD Ralls,18013,
+401910163,2026-12-21,False,False,True,14,4,128,122,2026-12-22T00:30Z,40|25|30|33,28|25|29|40,Curtis Blair|Che Flores|Phenizee Ransom,19775,
+401910164,2026-12-21,False,False,True,16,21,113,119,2026-12-22T01:00Z,26|32|27|28,34|31|24|30,Josh Tiven|Eric Dalen|Chelisa Painter,18978,
+401910165,2026-12-21,False,False,True,3,29,90,102,2026-12-22T01:00Z,26|17|15|32,30|22|20|30,James Capers|Sean Corbin|Brandon Schwab,16355,
+401910166,2026-12-21,False,False,True,24,15,118,103,2026-12-22T01:00Z,31|19|28|40,19|28|28|28,Ed Malloy|Brent Barnaky|Intae Hwang,18771,
+401910167,2026-12-21,False,False,True,13,11,109,108,2026-12-22T03:00Z,32|23|29|25,20|35|26|27,Derrick Collins|Kevin Cutler|Jason Goldenberg,19057,
+401910168,2026-12-21,False,False,True,12,7,88,126,2026-12-22T03:30Z,20|26|16|26,32|29|33|32,Jacyn Goble|Rodney Mott|J.B. DeRosa,17927,

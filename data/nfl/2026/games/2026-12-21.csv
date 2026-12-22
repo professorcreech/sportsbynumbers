@@ -1,0 +1,2 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401873139,2026-12-21,2026-12-22T01:15Z,15,2,True,False,False,12,17,Chiefs,Patriots,20,23,,Kansas City,MO,False,,,,,Dino Paganelli|Dyrol Prioleau|Jeff Seeman|Keith Parham|Shawn Smith|Jay Bilbo|Scott Walker,Shawn Smith,73418
