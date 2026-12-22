@@ -68,7 +68,11 @@ def norm(s):
 def ekeys(name):
     """Candidate lookup keys for an EADA institution name."""
     n = re.sub(r"^the ", "", name.strip(), flags=re.I)
-    parts = [n] + [p for p in re.split(r"\s*[-–]\s*", n) if p and p != n]
+    parts = [n]
+    if "-" in n:                      # "Indiana University-Bloomington": the part before the hyphen is the school only for a main campus
+        head, tail = n.split("-", 1)
+        if re.search(r"main campus|campus|ann arbor|bloomington|college station|norman|seattle|columbus|at kent|lincoln|amherst|madison|knoxville|charlottesville|new brunswick|chapel hill|boulder|urbana", tail, re.I):
+            parts.append(head)
     out = []
     for p in parts:
         q = norm(p)
@@ -145,13 +149,45 @@ OVERRIDES = {
 }
 
 
+# EADA name -> our short name, for the rest (both leagues; a short that a league lacks is ignored).
+MORE = [
+ ("Arizona State University Campus Immersion","Arizona St"),("California Polytechnic State University-San Luis Obispo","Cal Poly"),
+ ("California State University-Fresno","Fresno St"),("California State University-Sacramento","Sacramento St"),
+ ("California State University-Bakersfield","Bakersfield"),("California State University-Fullerton","Fullerton"),
+ ("California State University-Northridge","CSU Northridge"),("University of California-Santa Barbara","UC Santa Barbara"),
+ ("Colorado State University-Fort Collins","Colorado St"),("Central Connecticut State University","C Connecticut"),
+ ("Florida Agricultural and Mechanical University","Florida A&M"),("Southern Illinois University-Carbondale","S Illinois"),
+ ("Southern Illinois University Edwardsville","SIUE"),("Indiana University-Bloomington","Indiana"),("Indiana University-Indianapolis","IU Indy"),
+ ("Grambling State University","Grambling"),("McNeese State University","McNeese"),("Nicholls State University","Nicholls"),
+ ("Northwestern State University of Louisiana","N'Western St"),("Southeastern Louisiana University","SE Louisiana"),
+ ("Southern University and A & M College","Southern"),("Tulane University of Louisiana","Tulane"),("College of the Holy Cross","Holy Cross"),
+ ("Merrimack College","Merrimack"),("Stonehill College","Stonehill"),("University of Michigan-Ann Arbor","Michigan"),
+ ("Missouri State University-Springfield","Missouri St"),("Dartmouth College","Dartmouth"),("University of New Mexico-Main Campus","New Mexico"),
+ ("Columbia University in the City of New York","Columbia"),("University at Albany","UAlbany"),("Wagner College","Wagner"),
+ ("Appalachian State University","App State"),("Davidson College","Davidson"),("North Carolina A & T State University","NC A&T"),
+ ("University of Akron Main Campus","Akron"),("Bowling Green State University-Main Campus","Bowling Green"),("Kent State University at Kent","Kent State"),
+ ("Ohio University-Main Campus","Ohio"),("University of Oklahoma-Norman Campus","Oklahoma"),("Lafayette College","Lafayette"),
+ ("Citadel Military College of South Carolina","The Citadel"),("Wofford College","Wofford"),("Austin Peay State University","Austin Peay"),
+ ("Middle Tennessee State University","MTSU"),("The University of Tennessee-Martin","UT Martin"),("Tennessee Technological University","Tennessee Tech"),
+ ("University of the Incarnate Word","Incarnate Word"),("Sam Houston State University","Sam Houston"),("Stephen F Austin State University","SF Austin"),
+ ("University of Virginia-Main Campus","Virginia"),("University of Washington-Seattle Campus","Washington"),
+ ("University of Arkansas at Little Rock","Little Rock"),("Boston University","Boston U"),("Siena College","Siena"),("Le Moyne College","Le Moyne"),
+ ("Queens University of Charlotte","Queens"),("University of North Carolina Asheville","UNC Asheville"),("Providence College","Providence"),
+ ("University of Nebraska at Omaha","Omaha"),("St. John's University-New York","St John's"),("Saint Joseph's University - Philadelphia","Saint Joseph's"),
+ ("The University of Texas Rio Grande Valley","UT Rio Grande"),("Virginia Commonwealth University","VCU"),("University of Wisconsin-Green Bay","Green Bay"),
+ ("University of Wisconsin-Milwaukee","Milwaukee"),("Virginia Military Institute","VMI"),("University of New Orleans","New Orleans"),
+ ("University of New Orleans","LSU N Orleans"),("University of California-Santa Barbara","Santa Barbara"),("New Jersey Institute of Technology","NJIT"),("California State University-Long Beach","Long Beach St"),
+]
+OVERRIDES.update({re.sub(r"^the ", "", norm(a)): b for a, b in MORE})
+
+
 def build():
     csvs = sorted(OUT.glob("eada_*.csv"))
     if not csvs:
         sys.exit("run fetch first")
     df = pd.read_csv(csvs[-1])
     year = str(df.year.iloc[0])
-    ov = {k: norm(v) for k, v in OVERRIDES.items()}
+    ov = {re.sub(r"^the ", "", k): norm(v) for k, v in OVERRIDES.items()}
     for lg, sport, col in (("football", "fb", "football"), ("basketball", "bb", "mens basketball")):
         teams = json.loads((ROOT / "site" / lg / "data" / "teams.json").read_text())
         keymap = {}
@@ -176,10 +212,10 @@ def build():
             if k in ov:
                 tid, why = short2id.get(ov[k]), "override"
             if tid is None:
-                for kk in ekeys(r["name"]):
+                for j, kk in enumerate(ekeys(r["name"])):
                     ids = keymap.get(kk)
                     if ids and len(ids) == 1:
-                        tid, why = next(iter(ids)), "exact"; break
+                        tid, why = next(iter(ids)), "exact" if j < 2 else "part"; break
             if tid is None:
                 cands = [norm(t["short"]) for t in teams]
                 best = max(((difflib.SequenceMatcher(None, ekeys(r["name"])[0], c).ratio(), c) for c in cands), default=(0, ""))
@@ -200,7 +236,7 @@ def build():
             print("   UNMATCHED:", m)
         (OUT / f"unmatched_{lg}.txt").write_text("\n".join(miss) + "\n")
         ours = [t for t in teams if t["id"] not in out and (lg == "basketball" or t.get("div") == "FBS")]
-        print(f"[{lg}] our teams with no budget row ({len(ours)}):", ", ".join(t["short"] for t in ours[:80]))
+        print(f"[{lg}] our teams with no budget row ({len(ours)}):", " | ".join(t["short"] for t in ours))
         doc = {"year": year, "source": "U.S. Department of Education, Equity in Athletics Disclosure Act (EADA) survey",
                "program": "Football" if lg == "football" else "Men's basketball", "teams": out}
         (ROOT / "site" / lg / "data" / "spending.json").write_text(json.dumps(doc, separators=(",", ":")))
