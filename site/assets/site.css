@@ -312,3 +312,24 @@ h3 { font-size: 14px; margin: 6px 0; }
 .gloss dd { margin: 2px 0 0; color: var(--muted); }
 .prose ul { padding-left: 20px; } .prose li { margin: 6px 0; }
 footer a { color: var(--muted); }
+
+/* Spending tab */
+.spend-note { background: var(--accent-soft); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-size: 14px; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chip { font: 600 13px var(--font-body); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip.off { color: var(--muted); border-style: dashed; cursor: not-allowed; }
+.spend-ctl { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 8px 0 12px; font-size: 14px; }
+.spend-ctl select { font: inherit; margin-left: 6px; }
+.spend-chart { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+.spend-chart svg { width: 100%; height: auto; display: block; }
+.spend-chart .gl { stroke: var(--line); stroke-width: 1; }
+.spend-chart .med { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.spend-chart .trend { stroke: var(--accent); stroke-width: 2; fill: none; opacity: .55; }
+.spend-chart .ax { font: 11px var(--font-data); fill: var(--muted); }
+.spend-chart .axt { font: 600 12px var(--font-body); fill: var(--fg); }
+.spend-chart .q { font: 600 11px var(--font-body); fill: var(--muted); }
+.spend-chart .pt { stroke: var(--panel); stroke-width: 1.5; cursor: pointer; }
+.spend-chart .pt:hover { stroke: var(--fg); stroke-width: 2; }
+.spend-tip { position: absolute; z-index: 5; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.18); max-width: 200px; }
+th.sortable { cursor: pointer; }

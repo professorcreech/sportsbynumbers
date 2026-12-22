@@ -8,7 +8,7 @@
   const sgn = (x, d = 1) => (x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
   const cls = (x) => (x > 0.05 ? "pos" : x < -0.05 ? "neg" : "");
   const pct = (p) => (p >= 0.995 ? ">99%" : p <= 0.005 ? "<1%" : Math.round(p * 100) + "%");
-  const VIEWS = ["home", "rankings", "players", "lineups", "games", "matchup", "bracket", "playoffs", "value", "record", "method"];
+  const VIEWS = ["home", "rankings", "players", "lineups", "games", "matchup", "bracket", "playoffs", "value", "record", "spending", "method"];
 
   let D = {};
   let LG = { nba: false, level: "Division I", short: "D-I", minutes: 40 };  // replaced by meta.league on load
@@ -1053,6 +1053,7 @@
   }
 
   function record(main) { return window.SBN_record(main, teamById); }
+  function spending(main) { return window.SBN_spending(main, teamById, { divisions: false }); }
 
   function route() {
     const h = location.hash.slice(1) || "home";
@@ -1068,7 +1069,7 @@
     else if (h.startsWith("player-")) playerPage(main, h.slice(7));
     else if (h.startsWith("game-")) gamePage(main, h.slice(5));
     else if (h.startsWith("vs-")) { const [a, b, n] = h.slice(3).split("-"); matchupPage(main, a, b, n === "n", null); }
-    else ({ home, rankings, players, lineups, games, matchup, bracket, playoffs, value, record, method })[view](main);
+    else ({ home, rankings, players, lineups, games, matchup, bracket, playoffs, value, record, spending, method })[view](main);
     window.scrollTo(0, 0);
   }
 
