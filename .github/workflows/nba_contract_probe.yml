@@ -1,0 +1,16 @@
+name: NBA contract probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for id in 4278039 3945274 3112335; do
+            for u in "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/$id/contract" \
+                     "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/$id/contracts" \
+                     "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/$id/contract" ; do
+              echo "=== $u"; curl -sS -m 30 -w "\nHTTP %{http_code}\n" "$u" | head -c 1800; echo
+            done
+          done
+          echo "=== list contracts for a team"
+          curl -sS -m 30 "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/13/athletes?limit=3" | head -c 800
