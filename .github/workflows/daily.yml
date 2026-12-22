@@ -156,6 +156,13 @@ jobs:
             echo "NFL is out of season; keeping last player ratings."
           fi
 
+      - name: NFL contract value (OverTheCap via nflverse)
+        timeout-minutes: 8
+        continue-on-error: true   # contract data must never block the update
+        run: |
+          mkdir -p /tmp/nflverse && rm -f /tmp/nflverse/historical_contracts.parquet
+          python -m tools.nfl_value
+
       - name: Game-time weather (past games)
         timeout-minutes: 6
         continue-on-error: true   # a weather problem must never block the update

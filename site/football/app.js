@@ -9,7 +9,7 @@
   const sgn = (x, d = 1) => (x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d));
   const cls = (x) => (x > 0.05 ? "pos" : x < -0.05 ? "neg" : "");
   const pct = (p) => (p >= 0.995 ? ">99%" : p <= 0.005 ? "<1%" : Math.round(p * 100) + "%");
-  const VIEWS = ["home", "rankings", "games", "matchup", "playoff", "players", "record", "spending", "method"];
+  const VIEWS = ["home", "rankings", "games", "matchup", "playoff", "players", "record", "spending", "value", "method"];
   let D = {};
   let LG = { nfl: false, level: "Division I", short: "D-I" };  // replaced by meta.league on load
   const teamById = {};
@@ -24,6 +24,7 @@
     D.playoff = await fetch("data/playoff.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.bracket = await fetch("data/bracket.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.picture = await fetch("data/picture.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    D.value = await fetch("data/value.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.players = await fetch("data/players.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
     D.teams.forEach((t) => (teamById[t.id] = t));
     if (D.meta.league) LG = D.meta.league;
@@ -859,12 +860,94 @@
     return matchupPage(main, g.away, g.home, !!g.neutral, g);
   }
 
+  const cap$ = (x) => (x == null ? "–" : (x < 0 ? "−$" : "$") + Math.abs(x).toFixed(1) + "M");
+  function value(main) {
+    const V = D.value;
+    if (!V) { main.innerHTML = '<h1>Contract value</h1><p class="lede">Contract data will appear after the next daily update.</p>'; return; }
+    const POSL = V.labels, strong = (r) => /Strongest|Good/.test(r.tier);
+    const all = V.players.slice();
+    const st = { view: recall("sbn-nvview") || "league", team: "", pos: "QB", ev: "all" };
+    main.innerHTML = "<h1>Contract value</h1><p class='lede'>What each player adds this season, and what he costs against the salary cap. <b>Production</b> is our shrunk player rating times his snaps so far, in points of expected points added (EPA) above a replacement-level player at his position, put on a 17-game pace. " +
+      "Replacement level is what players paid near the league minimum have actually produced at that position. A point of EPA costs about <b>" + cap$(V.per_pt) + "</b> on today’s market: teams’ cap spending above the minimum on rated players divided by the points above replacement it buys. " +
+      "<b>Surplus</b> is production at that price minus his cap number above the minimum. Positive means the team gets more than it pays for; a player below replacement level counts as zero.</p>" +
+      '<div class="seg" id="n-seg">' + [["league", "Full league"], ["team", "By team"], ["pos", "By position"], ["best", "Best & worst values"]].map(([k, l]) => '<button type="button" data-v="' + k + '">' + l + "</button>").join("") + "</div>" +
+      '<p class="note"><b>Read with care.</b> Evidence for individual ratings varies a lot by position: quarterbacks, receivers, running backs and tight ends have good evidence; offensive line, defense and special teams are weak or noisy, so their values move a lot and deserve skepticism. Each row carries its position’s evidence level. The price per point is our own estimate, not a market rate, so read surplus as a ranking more than a price tag. Only players we rate and have a contract for are included (' + all.length + "), so team payrolls here are the cap numbers of those players, not the whole team. Cap numbers include prorated bonuses and are for " + V.season + ". Rookie-scale deals are cheap by design and rank high. Contract data: " + esc(V.source) + ".</p>" +
+      '<div class="controls"><label>Evidence <select id="n-ev"><option value="all">All positions</option><option value="strong">Strong or good evidence only</option></select></label></div><div id="n-body"></div>';
+    const pool = () => all.filter((r) => st.ev === "all" || strong(r));
+    const tierTag = (r) => '<span class="note">' + esc((r.tier || "").replace(" evidence", "")) + "</span>";
+    const cols = (hide) => [
+      { key: "name", label: "Player", left: true, cls: "name", html: (r) => (r.pos === "K" || r.pos === "P" ? esc(r.name) : '<a href="#player-' + esc(r.id) + '" style="color:inherit">' + esc(r.name) + "</a>"), asc: true },
+      { key: "team", label: "Team", left: true, cls: "name", html: (r) => teamLink(r.team), val: (r) => (teamById[r.team] || {}).short, asc: true },
+      { key: "pos", label: "Pos", left: true, asc: true, html: (r) => esc(r.pos) },
+      { key: "cap", label: "Cap number", html: (r) => cap$(r.cap) },
+      { key: "thru", label: "Contract thru", html: (r) => r.thru },
+      { key: "pace", label: "Points added (17-game pace)", html: (r) => '<span class="' + cls(r.pace) + '">' + sgn(r.pace) + "</span>" },
+      { key: "surplus", label: "Surplus value", html: (r) => '<b class="' + cls(r.surplus) + '">' + sgn(r.surplus) + "M</b>" },
+      { key: "tier", label: "Evidence", left: true, asc: true, html: tierTag },
+    ].filter((c) => !hide || !hide.includes(c.key));
+    const agg = (list) => {
+      const pay = list.reduce((a, r) => a + r.cap, 0), pace = list.reduce((a, r) => a + r.pace, 0), sur = list.reduce((a, r) => a + r.surplus, 0), pp = list.reduce((a, r) => a + Math.max(r.pace, 0), 0);
+      return { n: list.length, pay, pace, sur, per: pp > 0 ? list.reduce((a, r) => a + Math.max(r.cap - V.min_cap, 0), 0) / pp : null };
+    };
+    const kv = (a) => '<dl class="kv"><div><dt>Cap numbers</dt><dd>' + cap$(a.pay) + "</dd></div><div><dt>Points added (pace)</dt><dd>" + f1(a.pace) + '</dd></div><div><dt>Cost per point</dt><dd>' + cap$(a.per) + '</dd></div><div><dt>Net surplus</dt><dd class="' + cls(a.sur) + '">' + sgn(a.sur) + "M</dd></div></dl>";
+    function draw() {
+      const body = $("#n-body"), P = pool();
+      document.querySelectorAll("#n-seg button").forEach((b) => b.classList.toggle("on", b.dataset.v === st.view));
+      if (st.view === "league") {
+        body.innerHTML = '<p><input id="n-q" type="search" placeholder="Player or team" aria-label="Search players"></p>' + kv(agg(P)) + '<div id="n-t"></div>';
+        const dp = () => { const q = $("#n-q").value.trim().toLowerCase(); table($("#n-t"), cols(), P.filter((r) => !q || (r.name + " " + ((teamById[r.team] || {}).name || "")).toLowerCase().includes(q)), "surplus"); };
+        $("#n-q").addEventListener("input", dp); dp();
+      } else if (st.view === "team") {
+        const ts = D.teams.slice().sort((a, b) => (a.short || a.name).localeCompare(b.short || b.name)); if (!st.team) st.team = ts[0].id;
+        body.innerHTML = '<div class="controls"><label>Team <select id="n-tm">' + teamOptions(st.team) + '</select></label></div><div id="n-ts"></div><div id="n-t"></div><h2>All teams</h2><p class="note">Cap numbers of the rated players against the points they add.</p><div id="n-all"></div>';
+        const dt = () => { const list = P.filter((r) => r.team === st.team); $("#n-ts").innerHTML = kv(agg(list)); table($("#n-t"), cols(["team"]), list, "pace"); };
+        $("#n-tm").addEventListener("change", (e) => { st.team = e.target.value; dt(); }); dt();
+        const tv = V.teams.map((t) => { const a = agg(P.filter((r) => r.team === t.id)); return { id: t.id, ...a }; });
+        table($("#n-all"), [
+          { key: "team", label: "Team", left: true, cls: "name", html: (r) => teamLink(r.id), val: (r) => (teamById[r.id] || {}).short, asc: true },
+          { key: "n", label: "Players", html: (r) => r.n },
+          { key: "pay", label: "Cap numbers", html: (r) => cap$(r.pay) },
+          { key: "pace", label: "Points added (pace)", html: (r) => f1(r.pace) },
+          { key: "per", label: "Cost per point", asc: true, html: (r) => cap$(r.per) },
+          { key: "sur", label: "Net surplus", html: (r) => '<span class="' + cls(r.sur) + '">' + sgn(r.sur) + "M</span>" },
+        ], tv, "sur");
+      } else if (st.view === "pos") {
+        const keys = Object.keys(POSL).filter((k) => P.some((r) => r.pos === k));
+        if (!keys.includes(st.pos)) st.pos = keys[0];
+        const groups = keys.map((k) => ({ k, tier: V.tiers[k], ...agg(P.filter((r) => r.pos === k)) }));
+        body.innerHTML = '<p class="note">“Cost per point” inside a position shows how pricey that position is: a quarterback point and a guard point are not priced alike in the real market, which is why quarterbacks show large surpluses when they are good and paid below their production.</p><div id="n-pg"></div><div class="controls"><label>Position <select id="n-pp">' + keys.map((k) => '<option value="' + k + '"' + (k === st.pos ? " selected" : "") + ">" + esc(POSL[k]) + "</option>").join("") + '</select></label></div><div id="n-t"></div>';
+        table($("#n-pg"), [
+          { key: "k", label: "Position", left: true, cls: "name", html: (r) => esc(POSL[r.k]), asc: true },
+          { key: "n", label: "Players", html: (r) => r.n },
+          { key: "pay", label: "Cap numbers", html: (r) => cap$(r.pay) },
+          { key: "pace", label: "Points added (pace)", html: (r) => f1(r.pace) },
+          { key: "per", label: "Cost per point", asc: true, html: (r) => cap$(r.per) },
+          { key: "sur", label: "Net surplus", html: (r) => '<span class="' + cls(r.sur) + '">' + sgn(r.sur) + "M</span>" },
+          { key: "tier", label: "Evidence", left: true, asc: true, html: (r) => '<span class="note">' + esc((r.tier || "").replace(" evidence", "")) + "</span>" },
+        ], groups, "pay");
+        const dp = () => { st.pos = $("#n-pp").value; table($("#n-t"), cols(["pos"]), P.filter((r) => r.pos === st.pos), "surplus"); };
+        $("#n-pp").addEventListener("change", dp); dp();
+      } else {
+        body.innerHTML = '<div class="controls"><label>Cap number at least <select id="n-ms"><option value="0">Any</option><option value="5">$5M</option><option value="15">$15M</option><option value="30">$30M</option></select></label></div><h2>Best values</h2><p class="note">The 15 players giving their teams the most beyond their pay.</p><div id="n-b"></div><h2>Most overpaid</h2><p class="note">The 15 whose cap number most exceeds what they add. Players who have missed time can appear here.</p><div id="n-w"></div>';
+        const dbw = () => {
+          const lim = +$("#n-ms").value, pl = P.filter((r) => r.cap >= lim);
+          table($("#n-b"), cols(), pl.slice().sort((a, b) => b.surplus - a.surplus).slice(0, 15), "surplus");
+          table($("#n-w"), cols().map((c) => (c.key === "surplus" ? { ...c, asc: true } : c)), pl.slice().sort((a, b) => a.surplus - b.surplus).slice(0, 15), "surplus");
+        };
+        $("#n-ms").addEventListener("change", dbw); dbw();
+      }
+    }
+    $("#n-ev").addEventListener("change", (e) => { st.ev = e.target.value; draw(); });
+    document.querySelectorAll("#n-seg button").forEach((b) => b.addEventListener("click", () => { st.view = b.dataset.v; store("sbn-nvview", st.view); draw(); }));
+    draw();
+  }
+
   function record(main) { return window.SBN_record(main, teamById); }
   function spending(main) { return window.SBN_spending(main, teamById, { divisions: true }); }
 
   function route() {
     let h = location.hash.slice(1) || "home";
-    if (h === "draft" || (!LG.nfl && (h === "players" || h.startsWith("player-")))) h = "home";
+    if (h === "draft" || (h === "value" && !LG.nfl) || (!LG.nfl && (h === "players" || h.startsWith("player-")))) h = "home";
     const view = h.startsWith("team-") ? "rankings" : h.startsWith("player-") ? "players" : (h.startsWith("game-") || h.startsWith("vs-")) ? "games" : VIEWS.includes(h) ? h : "home";
     document.querySelectorAll(".tabs a").forEach((a) => {
       if (a.getAttribute("href") === "#" + view) a.setAttribute("aria-current", "page");
@@ -876,7 +959,7 @@
     else if (h.startsWith("player-")) playerPage($("#main"), h.slice(7));
     else if (h.startsWith("game-")) gamePage($("#main"), h.slice(5));
     else if (h.startsWith("vs-")) { const [a, b, n] = h.slice(3).split("-"); matchupPage($("#main"), a, b, n === "n", null); }
-    else ({ home, rankings, games, matchup, playoff, players, record, spending, method })[view]($("#main"));
+    else ({ home, rankings, games, matchup, playoff, players, record, spending, value, method })[view]($("#main"));
     window.scrollTo(0, 0);
   }
 
