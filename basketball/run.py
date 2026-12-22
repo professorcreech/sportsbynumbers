@@ -85,6 +85,8 @@ def player_value(p: pd.DataFrame, t: pd.DataFrame, season: int) -> dict | None:
     sal = pd.read_csv(path, dtype={"player_id": str}).set_index("player_id").salary
     v = p[["player_id", "name", "team_id", "gp", "poss", "total"]].copy()
     v["salary"] = v.player_id.map(sal)
+    full = pd.read_csv(path, dtype={"player_id": str}).set_index("player_id")
+    v["yrs"] = v.player_id.map(full.years_remaining) if "years_remaining" in full.columns else None
     v["war"] = (v.total - REPLACEMENT) * v.poss / 100 / POINTS_PER_WIN
     team_games = t.set_index("team_id").pipe(lambda d: d.wins + d.losses)
     v["pace"] = v.war * 82 / v.team_id.map(team_games).clip(lower=1)
@@ -103,7 +105,8 @@ def player_value(p: pd.DataFrame, t: pd.DataFrame, season: int) -> dict | None:
                         if g.pace.clip(lower=0).sum() > 0 else None})
     players_v = [{"id": r.player_id, "name": r.name, "team": r.team_id, "salary": None if pd.isna(r.salary) else round(float(r.salary)),
                   "war": round(float(r.war), 2), "pace": round(float(r.pace), 1),
-                  "surplus": None if pd.isna(r.surplus) else round(float(r.surplus))}
+                  "surplus": None if pd.isna(r.surplus) else round(float(r.surplus)),
+                  "yrs": None if pd.isna(r.yrs) else int(float(r.yrs))}
                  for r in v[v.poss >= 100].itertuples()]
     return {"per_win": None if per_win is None else round(per_win), "replacement": REPLACEMENT, "points_per_win": POINTS_PER_WIN,
             "players": players_v, "teams": teams_v}

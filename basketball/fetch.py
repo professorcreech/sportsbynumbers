@@ -107,8 +107,9 @@ def fetch_salaries(season: int, max_age_days: int = 7) -> None:
     path = season_dir(season) / "salaries.csv"
     if path.exists():
         try:
-            last = date.fromisoformat(str(pd.read_csv(path, usecols=["fetched"]).fetched.max()))
-            if (date.today() - last).days < max_age_days:
+            old = pd.read_csv(path)
+            last = date.fromisoformat(str(old.fetched.max()))
+            if (date.today() - last).days < max_age_days and "years_remaining" in old.columns:
                 return
         except (ValueError, KeyError):
             pass
@@ -122,7 +123,8 @@ def fetch_salaries(season: int, max_age_days: int = 7) -> None:
         c = a.get("contract") or {}
         sal = c.get("salary")
         return {"player_id": pid, "salary": float(sal) if sal not in (None, "") else None,
-                "min_exception": bool(c.get("minimumSalaryException"))}
+                "min_exception": bool(c.get("minimumSalaryException")),
+                "years_remaining": c.get("yearsRemaining") if c.get("yearsRemaining") not in (None, "") else None}
 
     with ThreadPoolExecutor(config.FETCH_WORKERS) as pool:
         rows = list(pool.map(one, ids))

@@ -333,3 +333,5 @@ footer a { color: var(--muted); }
 .spend-chart .pt:hover { stroke: var(--fg); stroke-width: 2; }
 .spend-tip { position: absolute; z-index: 5; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.18); max-width: 200px; }
 th.sortable { cursor: pointer; }
+.seg button { font: 600 13px var(--font-body); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+.seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
