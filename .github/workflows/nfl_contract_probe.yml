@@ -7,7 +7,7 @@ jobs:
     steps:
       - run: pip install pandas pyarrow
       - run: |
-          gh release view contracts -R nflverse/nflverse-data --json assets,publishedAt,updatedAt -q '{pub:.publishedAt, assets:[.assets[]|{n:.name,s:.size,u:.updatedAt}]}'
+          gh release view contracts -R nflverse/nflverse-data --json assets,publishedAt -q "{pub:.publishedAt, assets:[.assets[]|{n:.name,s:.size,u:.updatedAt}]}"
           mkdir -p /tmp/c && cd /tmp/c
           gh release download contracts -R nflverse/nflverse-data -p 'historical_contracts.parquet' || gh release download contracts -R nflverse/nflverse-data -p '*.parquet'
           ls -la
