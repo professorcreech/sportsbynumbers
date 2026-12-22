@@ -160,8 +160,10 @@ jobs:
         timeout-minutes: 8
         continue-on-error: true   # contract data must never block the update
         run: |
+          # pyarrow goes in its own environment: installing it in the main one changes how pandas handles text columns
           mkdir -p /tmp/nflverse && rm -f /tmp/nflverse/historical_contracts.parquet
-          python -m tools.nfl_value
+          python -m venv /tmp/vpa && /tmp/vpa/bin/pip install -q pandas numpy pyarrow
+          /tmp/vpa/bin/python -m tools.nfl_value
 
       - name: Game-time weather (past games)
         timeout-minutes: 6
