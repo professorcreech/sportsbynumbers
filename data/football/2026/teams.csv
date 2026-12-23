@@ -36,10 +36,10 @@ team_id,conf,name,abbr,short,div,color
 12,big12,Arizona Wildcats,ARIZ,Arizona,FBS,cc0033
 248,big12,Houston Cougars,HOU,Houston,FBS,c8102e
 197,big12,Oklahoma State Cowboys,OKST,Oklahoma St,FBS,fe5c00
-9,big12,Arizona State Sun Devils,ASU,Arizona St,FBS,ffc627
 239,big12,Baylor Bears,BAY,Baylor,FBS,154734
-66,big12,Iowa State Cyclones,ISU,Iowa State,FBS,ae192d
 2116,big12,UCF Knights,UCF,UCF,FBS,000000
+66,big12,Iowa State Cyclones,ISU,Iowa State,FBS,ae192d
+9,big12,Arizona State Sun Devils,ASU,Arizona St,FBS,ffc627
 2132,big12,Cincinnati Bearcats,CIN,Cincinnati,FBS,000000
 38,big12,Colorado Buffaloes,COLO,Colorado,FBS,cfb87c
 2628,big12,TCU Horned Frogs,TCU,TCU,FBS,4d1979
@@ -50,10 +50,10 @@ team_id,conf,name,abbr,short,div,color
 84,big10,Indiana Hoosiers,IU,Indiana,FBS,970310
 26,big10,UCLA Bruins,UCLA,UCLA,FBS,2774ae
 30,big10,USC Trojans,USC,USC,FBS,9d2235
+264,big10,Washington Huskies,WASH,Washington,FBS,33006f
 194,big10,Ohio State Buckeyes,OSU,Ohio State,FBS,ba0c2f
 2483,big10,Oregon Ducks,ORE,Oregon,FBS,00934b
 275,big10,Wisconsin Badgers,WIS,Wisconsin,FBS,a00000
-264,big10,Washington Huskies,WASH,Washington,FBS,33006f
 158,big10,Nebraska Cornhuskers,NEB,Nebraska,FBS,e31937
 77,big10,Northwestern Wildcats,NU,Northwestern,FBS,492f92
 213,big10,Penn State Nittany Lions,PSU,Penn State,FBS,061440

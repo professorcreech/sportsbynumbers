@@ -1,0 +1,4 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401874411,2026-12-22,2026-12-23T01:40Z,1,3,True,True,False,264,9,Washington,Arizona St,41,23,Radiance Technologies Independence Bowl,Shreveport,LA,False,,,,,,,31641
+401874409,2026-12-22,2026-12-22T18:30Z,1,3,True,True,False,193,48,Miami OH,Delaware,28,9,Sanders Grossman Law Puerto Rico Bowl,Bayamon,,False,,,,,,,7500
+401874410,2026-12-22,2026-12-22T22:00Z,1,3,True,True,False,290,2649,GA Southern,Toledo,21,13,StaffDNA Cure Bowl,Orlando,FL,False,,,,,,,15167

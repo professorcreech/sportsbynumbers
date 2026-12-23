@@ -1,0 +1,4 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910169,2026-12-22,False,False,True,27,28,109,102,2026-12-23T00:00Z,29|25|24|31,21|35|27|19,Bill Kennedy|CJ Washington|Matt Myers,18498,
+401910170,2026-12-22,False,False,True,25,8,117,127,2026-12-23T01:00Z,32|28|35|22,32|37|35|23,James Williams|Natalie Sago|Kladji Mulla,18203,
+401910171,2026-12-22,False,False,True,9,6,118,128,2026-12-23T03:30Z,32|26|32|28,34|32|37|25,J.T. Orr|J.B. DeRosa|John Butler,18064,
