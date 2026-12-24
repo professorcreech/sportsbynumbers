@@ -1,0 +1,11 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401920577,2026-12-23,False,True,True,2550,2599,68,75,2026-12-24T01:00Z,32|36,47|28,Ron Groover|Roger Ayers|Evon Burroughs,11153,
+401920578,2026-12-23,False,True,True,41,46,87,63,2026-12-23T20:00Z,41|46,20|43,Tony Chiazza|Joe Lindsay|Matt Potter,15495,
+401920874,2026-12-23,False,False,True,2681,2885,71,69,2026-12-23T18:00Z,40|31,28|41,Clarence Armstrong|Mike Evans|Janice Araneta,493,
+401928827,2026-12-23,False,False,True,2523,195,74,92,2026-12-23T19:00Z,29|45,37|55,Amy Bonner|Jourdan Love|Kevin Raher,1114,
+401929173,2026-12-23,True,False,True,68,167,61,73,2026-12-23T20:30Z,23|38,33|40,Kipp Kissinger|Chance Moore|Jason Garretson,1063,
+401920576,2026-12-23,False,True,True,2086,269,77,80,2026-12-23T23:00Z,32|45,38|42,Brian  O'Connell|John Gaffney|Tony Henderson,7223,
+401917589,2026-12-23,True,False,True,204,2541,85,100,2026-12-23T23:00Z,46|39,37|63,Tony Padilla|Gregory Nixon|Nomi Kidwai,959,
+401920863,2026-12-23,False,False,True,276,2706,105,60,2026-12-24T00:00Z,54|51,29|31,Josh White|Jesse Joseph|Tariq Lucas,3850,
+401911194,2026-12-23,False,False,True,2168,2545,71,54,2026-12-24T00:00Z,35|36,28|26,Bert Smith|Brent Hampton|Nick Terry,13407,
+401921738,2026-12-23,False,False,True,9,70,72,60,2026-12-24T01:00Z,26|46,28|32,Deron White|Doug Sirmons|James Ford,5315,
