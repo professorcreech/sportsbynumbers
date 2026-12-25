@@ -1,0 +1,3 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401874415,2026-12-24,2026-12-24T19:30Z,1,3,True,True,False,2655,2751,Tulane,Wyoming,26,34,Isleta New Mexico Bowl,Albuquerque,NM,False,,,,,,,15373
+401874416,2026-12-24,2026-12-25T00:00Z,1,3,True,True,False,2439,21,UNLV,San Diego St,47,25,Sheraton Hawaiʻi Bowl,Honolulu,HI,False,,,,,,,7390
