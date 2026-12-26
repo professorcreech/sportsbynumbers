@@ -1,0 +1,4 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401873141,2026-12-25,2026-12-25T18:00Z,16,2,True,False,False,3,9,Bears,Packers,21,19,,Chicago,IL,False,,,,,Greg Wilson|Clay Martin|Eugene Hall|Steven Woods|Jerod Phillips|Alonzo Ramsey III|Brian Perry,Clay Martin,60188
+401873142,2026-12-25,2026-12-25T21:30Z,16,2,True,False,False,7,2,Broncos,Bills,20,24,,Denver,CO,False,,,,,Max Causey|Frank Steratore|Craig Wrolstad|Rich Martinez|Brandon Cruse|Jeff Shears|Stephen Ray,Craig Wrolstad,77053
+401873143,2026-12-25,2026-12-26T01:15Z,16,2,True,False,False,26,14,Seahawks,Rams,20,13,,Seattle,WA,False,,,,,Trawick Boger|Adrian Hill|Greg Steed|Roy Ellison|Julian Mapp|Mike Carr|Anthony Jeffries,Adrian Hill,68691
