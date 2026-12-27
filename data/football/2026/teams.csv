@@ -19,11 +19,11 @@ team_id,conf,name,abbr,short,div,color
 228,acc,Clemson Tigers,CLEM,Clemson,FBS,f56600
 24,acc,Stanford Cardinal,STAN,Stanford,FBS,8c1515
 2567,acc,SMU Mustangs,SMU,SMU,FBS,a80000
-258,acc,Virginia Cavaliers,UVA,Virginia,FBS,232d4b
 150,acc,Duke Blue Devils,DUKE,Duke,FBS,00539b
+258,acc,Virginia Cavaliers,UVA,Virginia,FBS,232d4b
+259,acc,Virginia Tech Hokies,VT,Virginia Tech,FBS,6a2c3e
 153,acc,North Carolina Tar Heels,UNC,North Carolina,FBS,7bafd4
 221,acc,Pittsburgh Panthers,PITT,Pitt,FBS,003594
-259,acc,Virginia Tech Hokies,VT,Virginia Tech,FBS,6a2c3e
 52,acc,Florida State Seminoles,FSU,Florida St,FBS,782f40
 103,acc,Boston College Eagles,BC,Boston College,FBS,8c2232
 183,acc,Syracuse Orange,SYR,Syracuse,FBS,000e54
@@ -36,8 +36,8 @@ team_id,conf,name,abbr,short,div,color
 12,big12,Arizona Wildcats,ARIZ,Arizona,FBS,cc0033
 248,big12,Houston Cougars,HOU,Houston,FBS,c8102e
 197,big12,Oklahoma State Cowboys,OKST,Oklahoma St,FBS,fe5c00
-239,big12,Baylor Bears,BAY,Baylor,FBS,154734
 2116,big12,UCF Knights,UCF,UCF,FBS,000000
+239,big12,Baylor Bears,BAY,Baylor,FBS,154734
 66,big12,Iowa State Cyclones,ISU,Iowa State,FBS,ae192d
 9,big12,Arizona State Sun Devils,ASU,Arizona St,FBS,ffc627
 2132,big12,Cincinnati Bearcats,CIN,Cincinnati,FBS,000000
@@ -54,12 +54,12 @@ team_id,conf,name,abbr,short,div,color
 194,big10,Ohio State Buckeyes,OSU,Ohio State,FBS,ba0c2f
 2483,big10,Oregon Ducks,ORE,Oregon,FBS,00934b
 275,big10,Wisconsin Badgers,WIS,Wisconsin,FBS,a00000
-158,big10,Nebraska Cornhuskers,NEB,Nebraska,FBS,e31937
 77,big10,Northwestern Wildcats,NU,Northwestern,FBS,492f92
+158,big10,Nebraska Cornhuskers,NEB,Nebraska,FBS,e31937
 213,big10,Penn State Nittany Lions,PSU,Penn State,FBS,061440
 356,big10,Illinois Fighting Illini,ILL,Illinois,FBS,ff5f05
-135,big10,Minnesota Golden Gophers,MINN,Minnesota,FBS,5e0a2f
 130,big10,Michigan Wolverines,MICH,Michigan,FBS,00274c
+135,big10,Minnesota Golden Gophers,MINN,Minnesota,FBS,5e0a2f
 120,big10,Maryland Terrapins,MD,Maryland,FBS,ce1126
 127,big10,Michigan State Spartans,MSU,Michigan St,FBS,173f35
 2509,big10,Purdue Boilermakers,PUR,Purdue,FBS,ceb888
@@ -81,8 +81,8 @@ team_id,conf,name,abbr,short,div,color
 195,midam,Ohio Bobcats,OHIO,Ohio,FBS,154734
 2084,midam,Buffalo Bulls,BUF,Buffalo,FBS,005bbb
 2711,midam,Western Michigan Broncos,WMU,W Michigan,FBS,532e1f
-2117,midam,Central Michigan Chippewas,CMU,C Michigan,FBS,4c0027
 113,midam,Massachusetts Minutemen,MASS,UMass,FBS,881c1c
+2117,midam,Central Michigan Chippewas,CMU,C Michigan,FBS,4c0027
 2199,midam,Eastern Michigan Eagles,EMU,E Michigan,FBS,006938
 189,midam,Bowling Green Falcons,BGSU,Bowling Green,FBS,fd5000
 2309,midam,Kent State Golden Flashes,KENT,Kent State,FBS,002664

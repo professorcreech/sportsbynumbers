@@ -1,0 +1,9 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910187,2026-12-26,False,False,True,27,22,123,113,2026-12-26T18:00Z,36|28|31|28,22|34|28|29,Eric Dalen|Mitchell Ervin|Evan Scott,20028,
+401910188,2026-12-26,False,False,True,1,30,107,111,2026-12-26T20:30Z,37|29|23|18,36|26|30|19,Curtis Blair|Gediminas Petraitis|Intae Hwang,16401,
+401910189,2026-12-26,False,False,True,26,11,114,118,2026-12-26T22:00Z,17|32|34|31,27|34|36|21,Tyler Ford|Jenna Schroeder|Brandon Schwab,17867,
+401910190,2026-12-26,False,False,True,17,3,113,110,2026-12-26T23:00Z,28|29|24|32,27|28|22|33,Marat Kogut|Nick Buchert|Biniam Maru,17751,
+401910191,2026-12-26,False,False,True,19,28,94,84,2026-12-27T00:00Z,25|18|28|23,22|31|13|18,J.T. Orr|Andy Nagy|Justin Van Duyne,19072,
+401910192,2026-12-26,False,False,True,4,8,106,115,2026-12-27T01:00Z,30|28|25|23,36|27|28|24,Eric Lewis|Mark Lindsay|Chelisa Painter,21137,
+401910193,2026-12-26,False,False,True,6,21,117,109,2026-12-27T01:00Z,29|23|32|33,29|26|34|20,Ben Taylor|Jonathan Sterling|Jenna Reneau,20161,
+401910194,2026-12-26,False,False,True,12,29,100,122,2026-12-27T03:30Z,19|28|31|22,32|36|31|23,Bill Kennedy|Scott Twardoski|Ashley Moyer-Gleich,17032,

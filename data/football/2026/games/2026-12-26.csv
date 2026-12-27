@@ -1,0 +1,6 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401874417,2026-12-26,2026-12-26T17:00Z,1,3,True,True,False,77,258,Northwestern,Virginia,20,14,Bad Boy Mowers Pinstripe Bowl,Bronx,NY,False,,,,,,,30011
+401874418,2026-12-26,2026-12-26T19:00Z,1,3,True,True,False,221,256,Pitt,James Madison,17,31,Wasabi Fenway Bowl,Boston,MA,False,,,,,,,12831
+401874419,2026-12-26,2026-12-26T20:30Z,1,3,True,True,False,153,356,North Carolina,Illinois,14,35,Duke's Mayo Bowl,Charlotte,NC,False,,,,,,,29818
+401874420,2026-12-26,2026-12-26T22:30Z,1,3,True,True,False,2117,276,C Michigan,Marshall,24,41,68 Ventures Bowl,Mobile,AL,False,,,,,,,17101
+401874422,2026-12-26,2026-12-27T00:30Z,1,3,True,True,False,2116,135,UCF,Minnesota,24,3,Cactus Bowl,Tempe,AZ,False,,,,,,,30173
