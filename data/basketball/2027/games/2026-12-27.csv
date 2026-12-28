@@ -1,0 +1,5 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401925784,2026-12-27,False,False,True,2184,128438,100,77,2026-12-27T19:00Z,47|53,43|34,Ron Tyburski|Tony Chiazza|Adam Flore,1958,
+401911260,2026-12-27,False,False,True,139,2880,104,62,2026-12-27T20:00Z,46|58,31|31,Brent Hampton|Ed Crenshaw Jr.|Jeff  Pon,6205,
+401928799,2026-12-27,False,False,True,2534,3158,94,70,2026-12-27T20:30Z,51|43,37|33,Shaun Seales|Damien Richard|John Johnson,703,
+401920083,2026-12-27,False,False,True,2244,14632,93,33,2026-12-27T21:00Z,45|48,18|15,Mike Millione|Ryan Sassano|Joe Switzer,4046,

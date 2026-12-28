@@ -1,0 +1,13 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910195,2026-12-27,False,False,True,10,25,102,119,2026-12-27T20:30Z,27|33|19|23,31|25|32|31,Derrick Collins|Courtney Kirkland|Dedric Taylor,18055,
+401910196,2026-12-27,False,False,True,5,27,123,104,2026-12-27T23:00Z,30|23|39|31,29|23|20|32,Brent Barnaky|Sean Corbin|Simone Jelks,19432,
+401910197,2026-12-27,False,False,True,14,30,123,129,2026-12-27T23:00Z,38|30|19|36,27|37|38|27,J.T. Orr|Andy Nagy|Justin Van Duyne,20147,
+401910198,2026-12-27,False,False,True,18,17,115,106,2026-12-27T23:00Z,29|27|31|28,36|24|22|24,Curtis Blair|Tyler Ricks|John Butler,19812,
+401910199,2026-12-27,False,False,True,19,15,113,92,2026-12-27T23:00Z,31|23|34|25,24|23|19|26,Jacyn Goble|Dannica Baroody|Sha'Rae Mitchell,17918,
+401910200,2026-12-27,False,False,True,23,26,117,122,2026-12-27T23:00Z,26|34|33|24,39|36|22|25,Ed Malloy|Tre Maddox|Nate Cearley,15552,
+401910201,2026-12-27,False,False,True,8,22,104,97,2026-12-28T00:00Z,34|31|22|17,14|26|25|32,J.B. DeRosa|Ray Acosta|Suyash Mehta,20178,
+401910202,2026-12-27,False,False,True,24,1,132,96,2026-12-28T00:00Z,28|37|38|29,19|22|31|24,Scott Foster|Brandon Adair|Jonathan Sterling,19144,
+401910203,2026-12-27,False,False,True,7,11,125,102,2026-12-28T01:00Z,38|20|30|37,23|19|29|31,Kevin Cutler|CJ Washington|Robert Hussey,19820,
+401910204,2026-12-27,False,False,True,9,16,105,104,2026-12-28T01:30Z,33|22|20|30,16|32|31|25,James Williams|Brett Nansel|Natalie Sago,18064,
+401910205,2026-12-27,False,False,True,12,20,117,119,2026-12-28T02:00Z,30|28|27|32,34|27|28|30,Brian Forte|Jason Goldenberg|Jenna Schroeder,17927,
+401910206,2026-12-27,False,False,True,13,29,110,98,2026-12-28T02:00Z,25|24|36|25,30|27|16|25,Sean Wright|John Conley|Mousa Dagher,19057,

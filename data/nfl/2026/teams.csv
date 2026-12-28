@@ -1,15 +1,15 @@
 team_id,conf,name,abbr,short,div,color
 2,AFC,Buffalo Bills,BUF,Bills,NFL,00338d
 30,AFC,Jacksonville Jaguars,JAX,Jaguars,NFL,007487
-34,AFC,Houston Texans,HOU,Texans,NFL,021018
-13,AFC,Las Vegas Raiders,LV,Raiders,NFL,000000
+7,AFC,Denver Broncos,DEN,Broncos,NFL,0a2343
 20,AFC,New York Jets,NYJ,Jets,NFL,115740
+13,AFC,Las Vegas Raiders,LV,Raiders,NFL,000000
+34,AFC,Houston Texans,HOU,Texans,NFL,021018
 33,AFC,Baltimore Ravens,BAL,Ravens,NFL,29126f
 11,AFC,Indianapolis Colts,IND,Colts,NFL,003b75
-10,AFC,Tennessee Titans,TEN,Titans,NFL,4495d2
 24,AFC,Los Angeles Chargers,LAC,Chargers,NFL,0080c6
+10,AFC,Tennessee Titans,TEN,Titans,NFL,4495d2
 15,AFC,Miami Dolphins,MIA,Dolphins,NFL,008e97
-7,AFC,Denver Broncos,DEN,Broncos,NFL,0a2343
 4,AFC,Cincinnati Bengals,CIN,Bengals,NFL,fb4f14
 12,AFC,Kansas City Chiefs,KC,Chiefs,NFL,e31837
 23,AFC,Pittsburgh Steelers,PIT,Steelers,NFL,000000
@@ -20,10 +20,10 @@ team_id,conf,name,abbr,short,div,color
 3,NFC,Chicago Bears,CHI,Bears,NFL,0b1c3a
 8,NFC,Detroit Lions,DET,Lions,NFL,0076b6
 27,NFC,Tampa Bay Buccaneers,TB,Buccaneers,NFL,bd1c36
+18,NFC,New Orleans Saints,NO,Saints,NFL,d3bc8d
 6,NFC,Dallas Cowboys,DAL,Cowboys,NFL,002a5c
 1,NFC,Atlanta Falcons,ATL,Falcons,NFL,a71930
 22,NFC,Arizona Cardinals,ARI,Cardinals,NFL,a40227
-18,NFC,New Orleans Saints,NO,Saints,NFL,d3bc8d
 21,NFC,Philadelphia Eagles,PHI,Eagles,NFL,06424d
 16,NFC,Minnesota Vikings,MIN,Vikings,NFL,4f2683
 26,NFC,Seattle Seahawks,SEA,Seahawks,NFL,002a5c
