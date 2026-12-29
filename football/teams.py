@@ -73,7 +73,7 @@ def fit(games: pd.DataFrame, teams: pd.DataFrame, prior: dict | None = None, as_
     O, D, H = coef[:n], coef[n:2 * n], coef[2 * n]
 
     # Margin spread from how far games landed from their fitted margins (actual, undamped scores)
-    hi, ai = g.home_id.map(idx).to_numpy(), g.away_id.map(idx).to_numpy()
+    hi, ai = g.home_id.map(idx).to_numpy(dtype=int), g.away_id.map(idx).to_numpy(dtype=int)
     pred = (O[hi] + D[ai] + hflag * H / 2) - (O[ai] + D[hi] - hflag * H / 2)
     act = (g.home_pts - g.away_pts).to_numpy(float)
     sd = float(np.sqrt(np.average((act - pred) ** 2, weights=rec)) * 1.08) if len(g) > 300 else config.MARGIN_SD
