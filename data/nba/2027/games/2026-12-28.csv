@@ -1,0 +1,5 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910207,2026-12-28,False,False,True,28,3,108,95,2026-12-29T00:30Z,27|28|31|22,26|26|17|26,James Capers|Eric Lewis|John Butler,19800,
+401910208,2026-12-28,False,False,True,2,5,134,120,2026-12-29T01:00Z,31|29|35|39,26|30|37|27,Karl Lane|Mitchell Ervin|Intae Hwang,19156,
+401910209,2026-12-28,False,False,True,21,9,110,107,2026-12-29T02:00Z,21|39|31|19,26|21|33|27,Tyler Ford|John Conley|Ashley Moyer-Gleich,17071,
+401910210,2026-12-28,False,False,True,7,16,101,113,2026-12-29T03:30Z,22|27|24|28,31|37|18|27,Nick Buchert|Brandon Adair|Nate Green,19854,

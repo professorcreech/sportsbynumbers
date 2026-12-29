@@ -2,10 +2,10 @@ team_id,conf,name,abbr,short,div,color
 2636,American,UTSA Roadrunners,UTSA,UTSA,FBS,0c2340
 235,American,Memphis Tigers,MEM,Memphis,FBS,004991
 249,American,North Texas Mean Green,UNT,North Texas,FBS,068f33
+349,American,Army Black Knights,ARMY,Army,FBS,000000
 2226,American,Florida Atlantic Owls,FAU,FAU,FBS,003366
 202,American,Tulsa Golden Hurricane,TLSA,Tulsa,FBS,003595
 151,American,East Carolina Pirates,ECU,East Carolina,FBS,582c83
-349,American,Army Black Knights,ARMY,Army,FBS,000000
 58,American,South Florida Bulls,USF,South Florida,FBS,006747
 5,American,UAB Blazers,UAB,UAB,FBS,1a5632
 2655,American,Tulane Green Wave,TULN,Tulane,FBS,006747
@@ -19,11 +19,11 @@ team_id,conf,name,abbr,short,div,color
 228,acc,Clemson Tigers,CLEM,Clemson,FBS,f56600
 24,acc,Stanford Cardinal,STAN,Stanford,FBS,8c1515
 2567,acc,SMU Mustangs,SMU,SMU,FBS,a80000
-150,acc,Duke Blue Devils,DUKE,Duke,FBS,00539b
 258,acc,Virginia Cavaliers,UVA,Virginia,FBS,232d4b
-259,acc,Virginia Tech Hokies,VT,Virginia Tech,FBS,6a2c3e
+150,acc,Duke Blue Devils,DUKE,Duke,FBS,00539b
 153,acc,North Carolina Tar Heels,UNC,North Carolina,FBS,7bafd4
 221,acc,Pittsburgh Panthers,PITT,Pitt,FBS,003594
+259,acc,Virginia Tech Hokies,VT,Virginia Tech,FBS,6a2c3e
 52,acc,Florida State Seminoles,FSU,Florida St,FBS,782f40
 103,acc,Boston College Eagles,BC,Boston College,FBS,8c2232
 183,acc,Syracuse Orange,SYR,Syracuse,FBS,000e54
