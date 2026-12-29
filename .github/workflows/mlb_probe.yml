@@ -1,0 +1,25 @@
+name: MLB probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests
+      - run: |
+          python - <<'PY'
+          import requests, json
+          S="https://site.api.espn.com/apis/site/v2/sports/baseball/mlb"
+          t=requests.get(S+"/teams",timeout=30).json()
+          teams=t["sports"][0]["leagues"][0]["teams"]; print("teams",len(teams), [x["team"]["abbreviation"] for x in teams][:5])
+          tid=teams[0]["team"]["id"]
+          r=requests.get(f"{S}/teams/{tid}/roster",timeout=30).json()
+          print("roster keys", list(r.keys()), "season", r.get("season"))
+          groups=r.get("athletes",[])
+          a=groups[0]["items"][0] if groups and isinstance(groups[0],dict) and "items" in groups[0] else groups[0]
+          print(json.dumps(a)[:1800])
+          print("has contract:", sum(1 for g in groups for i in g.get("items",[]) if i.get("contract") or i.get("contracts")), "of", sum(len(g.get("items",[])) for g in groups))
+          for d in ("20260928","20260401"):
+              sb=requests.get(S+"/scoreboard?dates="+d,timeout=30).json(); print(d,"events",len(sb.get("events",[])))
+          st=requests.get("https://site.api.espn.com/apis/v2/sports/baseball/mlb/standings?season=2026",timeout=30).json()
+          print("standings keys", list(st.keys())[:6])
+          PY
