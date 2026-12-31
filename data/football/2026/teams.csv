@@ -55,8 +55,8 @@ team_id,conf,name,abbr,short,div,color
 194,big10,Ohio State Buckeyes,OSU,Ohio State,FBS,ba0c2f
 275,big10,Wisconsin Badgers,WIS,Wisconsin,FBS,a00000
 77,big10,Northwestern Wildcats,NU,Northwestern,FBS,492f92
-158,big10,Nebraska Cornhuskers,NEB,Nebraska,FBS,e31937
 213,big10,Penn State Nittany Lions,PSU,Penn State,FBS,061440
+158,big10,Nebraska Cornhuskers,NEB,Nebraska,FBS,e31937
 356,big10,Illinois Fighting Illini,ILL,Illinois,FBS,ff5f05
 130,big10,Michigan Wolverines,MICH,Michigan,FBS,00274c
 135,big10,Minnesota Golden Gophers,MINN,Minnesota,FBS,5e0a2f
@@ -111,11 +111,11 @@ team_id,conf,name,abbr,short,div,color
 251,sec,Texas Longhorns,TEX,Texas,FBS,af5c37
 2633,sec,Tennessee Volunteers,TENN,Tennessee,FBS,ff8200
 333,sec,Alabama Crimson Tide,ALA,Alabama,FBS,9e1b32
-201,sec,Oklahoma Sooners,OU,Oklahoma,FBS,990000
 2,sec,Auburn Tigers,AUB,Auburn,FBS,002b5c
+201,sec,Oklahoma Sooners,OU,Oklahoma,FBS,990000
 57,sec,Florida Gators,FLA,Florida,FBS,0021a5
-96,sec,Kentucky Wildcats,UK,Kentucky,FBS,0033a0
 145,sec,Ole Miss Rebels,MISS,Ole Miss,FBS,13294b
+96,sec,Kentucky Wildcats,UK,Kentucky,FBS,0033a0
 99,sec,LSU Tigers,LSU,LSU,FBS,461d76
 142,sec,Missouri Tigers,MIZ,Missouri,FBS,f1b82d
 2579,sec,South Carolina Gamecocks,SC,South Carolina,FBS,73000a

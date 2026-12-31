@@ -1,0 +1,7 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910220,2026-12-30,False,False,True,8,3,115,97,2026-12-31T00:00Z,31|23|34|27,23|34|14|26,Jason Goldenberg|Karl Lane|Pat O'Connell,20178,
+401910221,2026-12-30,False,False,True,28,27,113,100,2026-12-31T00:30Z,36|28|24|25,26|32|16|26,Phenizee Ransom|Gediminas Petraitis|Natalie Sago,19800,
+401910222,2026-12-30,False,False,True,4,2,100,115,2026-12-31T01:00Z,26|25|32|17,28|29|38|20,Scott Foster|Tre Maddox|Suyash Mehta,21879,
+401910223,2026-12-30,False,False,True,21,20,123,117,2026-12-31T02:00Z,26|29|35|33,33|25|32|27,J.T. Orr|Mitchell Ervin|Nate Green,17071,
+401910224,2026-12-30,False,False,True,26,18,111,115,2026-12-31T02:00Z,29|28|32|22,44|23|17|31,Nick Buchert|Brandon Adair|Ashley Moyer-Gleich,17867,
+401910225,2026-12-30,False,False,True,9,10,106,105,2026-12-31T03:00Z,30|27|26|23,30|24|30|21,John Goble|JD Ralls|Brandon Schwab,18064,
