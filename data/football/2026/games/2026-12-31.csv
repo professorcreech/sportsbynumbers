@@ -1,0 +1,5 @@
+game_id,date,start,week,season_type,completed,neutral,conference_game,home_id,away_id,home_name,away_name,home_pts,away_pts,note,city,state,indoor,wx_temp,wx_gust,wx_sky,wx_precip,officials,referee,attendance
+401874430,2026-12-31,2026-12-31T20:45Z,1,3,True,True,False,145,30,Ole Miss,USC,35,24,Las Vegas Bowl Presented by AWM,Las Vegas,NV,True,,,,,,,37453
+401874396,2026-12-31,2026-12-31T19:00Z,1,3,True,True,False,26,2567,UCLA,SMU,30,0,Old El Paso Sun Bowl,El Paso,TX,False,,,,,,,45212
+401874429,2026-12-31,2026-12-31T17:00Z,1,3,True,True,False,158,57,Nebraska,Florida,22,18,ReliaQuest Bowl,Tampa,FL,False,,,,,,,49487
+401874431,2026-12-31,2027-01-01T00:30Z,1,3,True,True,False,142,239,Missouri,Baylor,31,28,Kinder's Texas Bowl,Houston,TX,True,,,,,,,37926

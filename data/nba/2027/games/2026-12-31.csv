@@ -1,0 +1,10 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910226,2026-12-31,False,False,True,30,24,93,115,2026-12-31T18:00Z,29|29|14|21,24|31|27|33,Zach Zarba|Kevin Cutler|Robert Hussey,19682,
+401910227,2026-12-31,False,False,True,1,15,128,111,2026-12-31T20:00Z,31|25|37|35,26|20|34|31,Kevin Scott|Andy Nagy|Chelisa Painter,16592,
+401910228,2026-12-31,False,False,True,5,12,135,123,2026-12-31T20:00Z,35|30|36|34,24|39|22|38,Eric Dalen|Ray Acosta|Brent Haskill,0,
+401910229,2026-12-31,False,False,True,11,19,110,135,2026-12-31T20:00Z,19|27|26|38,32|29|36|38,Eric Lewis|Josh Tiven|Tyler Ricks,0,
+401910230,2026-12-31,False,False,True,16,7,114,123,2026-12-31T21:00Z,25|28|30|31,32|21|38|32,James Capers|Matt Myers|Sha'Rae Mitchell,18978,
+401910231,2026-12-31,False,False,True,23,17,105,129,2026-12-31T23:00Z,31|21|24|29,25|41|31|32,Brian Forte|Tyler Ford|Jenna Schroeder,15455,
+401910232,2026-12-31,False,False,True,3,13,111,116,2027-01-01T01:00Z,28|31|19|33,32|37|21|26,Derrick Collins|Jacyn Goble|J.B. DeRosa,16470,
+401910233,2026-12-31,False,False,True,25,14,114,109,2027-01-01T01:00Z,23|33|30|28,24|30|33|22,Bill Kennedy|Mitchell Ervin|Intae Hwang,18203,
+401910234,2026-12-31,False,False,True,21,18,121,102,2027-01-01T02:00Z,33|38|23|27,25|27|29|21,Justin Van Duyne|Dannica Baroody|Brandon Schwab,17071,
