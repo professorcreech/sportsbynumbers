@@ -1,0 +1,7 @@
+game_id,date,neutral,conference_game,completed,home_id,away_id,home_pts,away_pts,start,home_periods,away_periods,officials,attendance,indoor
+401910235,2027-01-01,False,False,True,27,24,101,120,2027-01-01T22:00Z,31|22|20|28,38|24|37|21,Jason Goldenberg|Ray Acosta|Tyler Ricks,20028,
+401910236,2027-01-01,False,False,True,8,19,119,104,2027-01-02T00:30Z,34|31|32|22,23|31|32|18,Phenizee Ransom|Gediminas Petraitis|Natalie Sago,20178,
+401910237,2027-01-01,False,False,True,28,12,130,95,2027-01-02T00:30Z,33|27|28|42,29|18|25|23,Tre Maddox|Karl Lane|Simone Jelks,18606,
+401910238,2027-01-01,False,False,True,15,20,101,113,2027-01-02T01:00Z,19|32|29|21,29|24|30|30,Marc Davis|Jonathan Sterling|Biniam Maru,17341,
+401910239,2027-01-01,False,False,True,10,6,104,114,2027-01-02T01:30Z,20|27|31|26,26|38|26|24,James Williams|Nate Green|Ashley Moyer-Gleich,18055,
+401910240,2027-01-01,False,False,True,26,2,107,121,2027-01-02T02:30Z,28|36|24|19,35|39|23|24,John Goble|JD Ralls|John Butler,17867,

@@ -31,8 +31,8 @@ team_id,conf,name,abbr,short,div,color
 25,acc,California Golden Bears,CAL,California,FBS,041e42
 59,acc,Georgia Tech Yellow Jackets,GT,Georgia Tech,FBS,b3a369
 254,big12,Utah Utes,UTAH,Utah,FBS,be0000
-252,big12,BYU Cougars,BYU,BYU,FBS,0047ba
 2641,big12,Texas Tech Red Raiders,TTU,Texas Tech,FBS,da291c
+252,big12,BYU Cougars,BYU,BYU,FBS,0047ba
 12,big12,Arizona Wildcats,ARIZ,Arizona,FBS,cc0033
 248,big12,Houston Cougars,HOU,Houston,FBS,c8102e
 197,big12,Oklahoma State Cowboys,OKST,Oklahoma St,FBS,fe5c00
@@ -46,8 +46,8 @@ team_id,conf,name,abbr,short,div,color
 277,big12,West Virginia Mountaineers,WVU,West Virginia,FBS,eaaa00
 2305,big12,Kansas Jayhawks,KU,Kansas,FBS,0051ba
 2306,big12,Kansas State Wildcats,KSU,Kansas St,FBS,330a57
-2294,big10,Iowa Hawkeyes,IOWA,Iowa,FBS,231f20
 84,big10,Indiana Hoosiers,IU,Indiana,FBS,970310
+2294,big10,Iowa Hawkeyes,IOWA,Iowa,FBS,231f20
 26,big10,UCLA Bruins,UCLA,UCLA,FBS,2774ae
 2483,big10,Oregon Ducks,ORE,Oregon,FBS,00934b
 30,big10,USC Trojans,USC,USC,FBS,9d2235
